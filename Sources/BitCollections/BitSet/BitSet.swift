@@ -68,7 +68,13 @@ extension BitSet {
   }
 
   internal mutating func _shrink() {
-    let suffix = _read { $0._emptySuffix() }
+    let suffix = _read { handle in
+      var i = handle.wordCount - 1
+      while i >= 0, handle._words[i].isEmpty {
+        i -= 1
+      }
+      return handle.wordCount - 1 - i
+    }
     if suffix > 0 { _storage.removeLast(suffix) }
   }
 

@@ -27,13 +27,6 @@ extension _UnsafeBitSet {
 }
 
 extension _UnsafeBitSet {
-  internal func _emptySuffix() -> Int {
-    var i = wordCount - 1
-    while i >= 0, _words[i].isEmpty {
-      i -= 1
-    }
-    return wordCount - 1 - i
-  }
 }
 
 extension _UnsafeBitSet {
