@@ -125,6 +125,11 @@ extension _HashNode {
 
   @inlinable
   internal func hasFreeSpace(_ bytes: Int) -> Bool {
+    return hasFreeSpaceImplementation(bytes)
+  }
+
+  @inlinable
+  internal func hasFreeSpaceImplementation(_ bytes: Int) -> Bool {
     bytes <= self.raw.storage.header.bytesFree
   }
 
