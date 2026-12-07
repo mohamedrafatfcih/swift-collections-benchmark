@@ -23,7 +23,7 @@ extension TreeDictionary: Sequence {
     // before any items within children.
 
     @usableFromInline
-    internal typealias _UnsafeHandle = _Node.UnsafeHandle
+    internal typealias _IteratorHandle = _Node.UnsafeHandle
 
     @usableFromInline
     internal var _it: _HashTreeIterator
@@ -69,6 +69,6 @@ extension TreeDictionary.Iterator: IteratorProtocol {
   @inlinable
   public mutating func next() -> Element? {
     guard let (node, slot) = _it.next() else { return nil }
-    return _UnsafeHandle.read(node) { $0[item: slot] }
+    return _IteratorHandle.read(node) { $0[item: slot] }
   }
 }
