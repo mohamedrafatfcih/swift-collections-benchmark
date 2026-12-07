@@ -28,7 +28,7 @@ extension _HashTable.UnsafeHandle: CustomStringConvertible {
   internal func _description(type: String) -> String {
     var d = """
       \(type)\(_header.pointee._description)
-        load factor: \(debugLoadFactor())
+        load factor: \(Double(debugOccupiedCount()) / Double(bucketCount))
       """
     if bucketCount < 128 {
       d += "\n  "

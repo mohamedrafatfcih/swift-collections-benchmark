@@ -28,9 +28,6 @@ extension _UnsafeHashTable {
     return count
   }
 
-  internal func debugLoadFactor() -> Double {
-    return Double(debugOccupiedCount()) / Double(bucketCount)
-  }
 
   internal func debugContents() -> [Int?] {
     var result: [Int?] = []
