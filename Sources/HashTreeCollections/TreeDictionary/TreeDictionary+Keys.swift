@@ -19,7 +19,7 @@ extension TreeDictionary {
   @frozen
   public struct Keys {
     @usableFromInline
-    internal typealias _Node = _HashNode<Key, Value>
+    internal typealias _KeyNode = _HashNode<Key, Value>
 
     @usableFromInline
     internal var _base: TreeDictionary
