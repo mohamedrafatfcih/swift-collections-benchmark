@@ -22,6 +22,11 @@ extension BitSet {
 extension _UnsafeBitSet {
   @inline(__always)
   internal func _isReachable(_ index: Index) -> Bool {
+    return _isReachableImplementation(index)
+  }
+
+  @inlinable
+  internal func _isReachableImplementation(_ index: Index) -> Bool {
     index == endIndex || contains(index.value)
   }
 }
