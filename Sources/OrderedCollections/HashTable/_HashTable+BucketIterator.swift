@@ -98,14 +98,6 @@ extension _HashTable.UnsafeHandle {
     BucketIterator(hashTable: self, startingAt: bucket)
   }
 
-  @usableFromInline
-  @_effects(releasenone)
-  internal func startFind(
-    _ startBucket: Bucket
-  ) -> (iterator: BucketIterator, currentValue: Int?) {
-    let iterator = bucketIterator(startingAt: startBucket)
-    return (iterator, iterator.currentValue)
-  }
 
   @_effects(readonly)
   @usableFromInline

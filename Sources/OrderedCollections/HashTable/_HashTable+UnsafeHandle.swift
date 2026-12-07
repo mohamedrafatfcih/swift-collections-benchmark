@@ -299,7 +299,8 @@ extension _UnsafeHashTable {
   ) -> (index: Int?, bucket: Bucket)
   where Base.Element: Hashable {
     let start = idealBucket(for: item)
-    var (iterator, value) = startFind(start)
+    var iterator = bucketIterator(startingAt: start)
+    var value = iterator.currentValue
     while let index = value {
       if elements[_offset: index] == item {
         return (index, iterator.currentBucket)
