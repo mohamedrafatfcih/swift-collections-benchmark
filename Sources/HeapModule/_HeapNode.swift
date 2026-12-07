@@ -60,11 +60,6 @@ extension _HeapNode {
   }
 
 
-  @inlinable @inline(__always)
-  internal static func lastNode(onLevel level: Int) -> _HeapNode {
-    assert(level >= 0)
-    return _HeapNode(offset: (1 &<< (level &+ 1)) &- 2, level: level)
-  }
 
   @inlinable @inline(__always)
   internal static func isMinLevel(_ level: Int) -> Bool {
@@ -144,7 +139,8 @@ extension _HeapNode {
     assert(level >= 0)
     let first = _HeapNode(offset: (1 &<< level) &- 1, level: level)
     guard first.offset < limit else { return nil }
-    var last = self.lastNode(onLevel: level)
+    assert(level >= 0)
+    var last = _HeapNode(offset: (1 &<< (level &+ 1)) &- 2, level: level)
     if last.offset >= limit {
       last.offset = limit &- 1
     }
