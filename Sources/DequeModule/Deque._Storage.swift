@@ -161,15 +161,6 @@ extension Deque._Storage {
   @inline(__always)
   internal static var growthFactor: Double { 1.5 }
 
-  @usableFromInline
-  internal func _growCapacity(
-    to minimumCapacity: Int,
-    linearly: Bool
-  ) -> Int {
-    if linearly { return Swift.max(capacity, minimumCapacity) }
-    return Swift.max(Int((Self.growthFactor * Double(capacity)).rounded(.up)),
-                     minimumCapacity)
-  }
 
   /// Ensure that we have a uniquely referenced buffer with enough space to
   /// store at least `minimumCapacity` elements.
@@ -205,7 +196,9 @@ extension Deque._Storage {
       return
     }
 
-    let minimumCapacity = _growCapacity(to: minimumCapacity, linearly: linearGrowth)
+    let minimumCapacity = linearGrowth
+      ? Swift.max(capacity, minimumCapacity)
+      : Swift.max(Int((Self.growthFactor * Double(capacity)).rounded(.up)), minimumCapacity)
     if isUnique {
       self = self.update { source in
         source.moveElements(minimumCapacity: minimumCapacity)
