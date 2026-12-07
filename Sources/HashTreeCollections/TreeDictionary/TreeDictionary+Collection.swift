@@ -123,7 +123,7 @@ extension TreeDictionary: Collection {
   @inlinable
   public var startIndex: Index {
     var path = _UnsafePath(root: _root.raw)
-    path.descendToLeftMostItem()
+    while path.isOnChild { path.descend() }
     return Index(_root: _root.unmanaged, version: _version, path: path)
   }
 

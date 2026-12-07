@@ -405,20 +405,6 @@ extension _UnsafePath {
 }
 
 extension _UnsafePath {
-  /// If this path addresses a child node, descend into the leftmost item
-  /// within the subtree under it (i.e., the first item that would be visited
-  /// by a preorder walk within that subtree). Do nothing if the path addresses
-  /// an item or the end position.
-  ///
-  /// - Note: It is undefined behavior to call this on a path that is no longer
-  ///    valid.
-  @usableFromInline
-  @_effects(releasenone)
-  internal mutating func descendToLeftMostItem() {
-    while isOnChild {
-      descend()
-    }
-  }
 
   /// Given a path addressing a child node, descend into the rightmost item
   /// within the subtree under it (i.e., the last item that would be visited
@@ -449,7 +435,7 @@ extension _UnsafePath {
     guard isOnItem else { return false }
     if selectNextItem() { return true }
     if node.hasChildren {
-      descendToLeftMostItem()
+      while isOnChild { descend() }
       assert(isOnItem)
       return true
     }
@@ -458,7 +444,7 @@ extension _UnsafePath {
     ) {
       let r = selectNextChild()
       assert(r)
-      descendToLeftMostItem()
+      while isOnChild { descend() }
       assert(isOnItem)
       return true
     }
