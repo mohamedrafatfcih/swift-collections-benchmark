@@ -78,7 +78,7 @@ extension _HashNode.UnsafeHandle {
 
   @inlinable @inline(__always)
   static func read<R>(
-    _ storage: _RawHashStorage,
+    _ storage: _RawNodeStorage,
     _ body: (Self) throws -> R
   ) rethrows -> R {
     try storage.withUnsafeMutablePointers { header, elements in
@@ -100,7 +100,7 @@ extension _HashNode.UnsafeHandle {
 
   @inlinable @inline(__always)
   static func update<R>(
-    _ storage: _RawHashStorage,
+    _ storage: _RawNodeStorage,
     _ body: (Self) throws -> R
   ) rethrows -> R {
     try storage.withUnsafeMutablePointers { header, elements in

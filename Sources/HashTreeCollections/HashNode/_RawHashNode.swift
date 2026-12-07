@@ -20,13 +20,13 @@
 @frozen
 internal struct _RawHashNode {
   @usableFromInline
-  internal var storage: _RawHashStorage
+  internal var storage: _RawNodeStorage
 
   @usableFromInline
   internal var count: Int
 
   @inlinable
-  internal init(storage: _RawHashStorage, count: Int) {
+  internal init(storage: _RawNodeStorage, count: Int) {
     self.storage = storage
     self.count = count
   }

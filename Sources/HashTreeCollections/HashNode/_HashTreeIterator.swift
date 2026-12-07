@@ -31,7 +31,7 @@ internal struct _HashTreeIterator {
   }
 
   @usableFromInline
-  internal let root: _RawHashStorage
+  internal let root: _RawNodeStorage
 
   @usableFromInline
   internal var node: _UnmanagedHashNode

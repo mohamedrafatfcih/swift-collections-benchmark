@@ -17,17 +17,17 @@ import InternalCollectionsUtilities
 /// A base representation of a hash tree node, capturing functionality
 /// independent of the `Key` and `Value` types.
 @usableFromInline
-internal typealias _RawHashStorage = ManagedBuffer<_HashNodeHeader, _RawHashNode>
+internal typealias _RawNodeStorage = ManagedBuffer<_HashNodeHeader, _RawHashNode>
 
 /// Type-punned storage for the singleton root node used in empty hash trees
 /// (of all `Key` and `Value` types).
 ///
-/// `_HashNode` is carefully defined to use a `_RawHashStorage` reference as its
+/// `_HashNode` is carefully defined to use a `_RawNodeStorage` reference as its
 /// storage variable, so that this can work. (The only reason we need the
 /// `_HashNode.Storage` subclass is to allow storage instances to properly
 /// clean up after themselves in their `deinit` method.)
 @usableFromInline
-internal let _emptySingleton: _RawHashStorage = _RawHashStorage.create(
+internal let _emptySingleton: _RawNodeStorage = _RawNodeStorage.create(
   minimumCapacity: 0,
   makingHeaderWith: { _ in _HashNodeHeader(byteCapacity: 0) })
 
@@ -35,7 +35,7 @@ extension _HashNode {
   /// Instances of this class hold (tail-allocated) storage for individual
   /// nodes in a hash tree.
   @usableFromInline
-  internal final class Storage: _RawHashStorage {
+  internal final class Storage: _RawNodeStorage {
     @usableFromInline
     internal typealias Element = (key: Key, value: Value)
 

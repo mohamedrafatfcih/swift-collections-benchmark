@@ -56,7 +56,7 @@ internal struct _HashNode<Key: Hashable, Value> {
   internal var raw: _RawHashNode
 
   @inlinable
-  internal init(storage: _RawHashStorage, count: Int) {
+  internal init(storage: _RawNodeStorage, count: Int) {
     self.raw = _RawHashNode(storage: storage, count: count)
   }
 }

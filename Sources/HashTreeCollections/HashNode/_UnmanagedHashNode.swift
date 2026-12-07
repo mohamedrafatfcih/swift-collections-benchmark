@@ -15,7 +15,7 @@ import InternalCollectionsUtilities
 #endif
 
 /// An unsafe, unowned, type-erased reference to a hash tree node; essentially
-/// just a lightweight wrapper around `Unmanaged<_RawHashStorage>`.
+/// just a lightweight wrapper around `Unmanaged<_RawNodeStorage>`.
 ///
 /// Because such a reference may outlive the underlying object, use sites must
 /// be extraordinarily careful to never dereference an invalid
@@ -24,10 +24,10 @@ import InternalCollectionsUtilities
 @frozen
 internal struct _UnmanagedHashNode {
   @usableFromInline
-  internal var ref: Unmanaged<_RawHashStorage>
+  internal var ref: Unmanaged<_RawNodeStorage>
 
   @inlinable @inline(__always)
-  internal init(_ storage: _RawHashStorage) {
+  internal init(_ storage: _RawNodeStorage) {
     self.ref = .passUnretained(storage)
   }
 }
@@ -54,7 +54,7 @@ extension _UnmanagedHashNode: CustomStringConvertible {
 
 extension _UnmanagedHashNode {
   @inlinable @inline(__always)
-  internal func withRaw<R>(_ body: (_RawHashStorage) -> R) -> R {
+  internal func withRaw<R>(_ body: (_RawNodeStorage) -> R) -> R {
     ref._withUnsafeGuaranteedRef(body)
   }
 
