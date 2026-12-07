@@ -49,7 +49,7 @@ internal struct _ChunkedBitsForwardIteratorInternal {
   }
 }
 
-internal struct _ChunkedBitsBackwardIterator {
+internal struct _ChunkedBitsBackwardIteratorInternal {
   internal typealias _BitPosition = _UnsafeBitSet.Index
 
   internal let words: UnsafeBufferPointer<_Word>

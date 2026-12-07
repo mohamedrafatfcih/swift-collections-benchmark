@@ -140,7 +140,7 @@ extension BitArray._UnsafeHandle {
       assert(dst.value == target + range.count)
     } else {
       // Copy backward from a non-following overlapping range.
-      var src = _ChunkedBitsBackwardIterator(words: source, range: range)
+      var src = _ChunkedBitsBackwardIteratorInternal(words: source, range: range)
       var dst = _HandleBitPosition(target + range.count)
       while let (bits, count) = src.next() {
         dst.value -= count
