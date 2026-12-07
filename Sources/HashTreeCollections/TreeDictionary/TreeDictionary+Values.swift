@@ -19,10 +19,10 @@ extension TreeDictionary {
   @frozen
   public struct Values {
     @usableFromInline
-    internal typealias _Node = TreeDictionary._Node
+    internal typealias _ValueNode = TreeDictionary._Node
 
     @usableFromInline
-    internal typealias _UnsafeHandle = _Node.UnsafeHandle
+    internal typealias _UnsafeHandle = _ValueNode.UnsafeHandle
 
     @usableFromInline
     internal var _base: TreeDictionary
