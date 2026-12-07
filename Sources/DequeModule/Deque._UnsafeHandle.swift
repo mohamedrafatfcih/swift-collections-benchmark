@@ -51,7 +51,7 @@ extension Deque._UnsafeHandle {
 
 extension Deque._UnsafeHandle {
   @usableFromInline
-  internal typealias Slot = _DequeSlot
+  internal typealias StorageSlot = _DequeSlot
 
   @inlinable
   @inline(__always)
@@ -74,14 +74,14 @@ extension Deque._UnsafeHandle {
 
   @inlinable
   @inline(__always)
-  var startSlot: Slot {
+  var startSlot: StorageSlot {
     get { _header.pointee.startSlot }
     nonmutating set { _header.pointee.startSlot = newValue }
   }
 
   @inlinable
   @inline(__always)
-  func ptr(at slot: Slot) -> UnsafeMutablePointer<Element> {
+  func ptr(at slot: StorageSlot) -> UnsafeMutablePointer<Element> {
     assert(slot.position >= 0 && slot.position <= capacity)
     return _elements + slot.position
   }
@@ -96,14 +96,14 @@ extension Deque._UnsafeHandle {
   }
 
   @inlinable
-  internal func buffer(for range: Range<Slot>) -> UnsafeBufferPointer<Element> {
+  internal func buffer(for range: Range<StorageSlot>) -> UnsafeBufferPointer<Element> {
     assert(range.upperBound.position <= capacity)
     return .init(start: _elements + range.lowerBound.position, count: range._count)
   }
 
   @inlinable
   @inline(__always)
-  internal func mutableBuffer(for range: Range<Slot>) -> UnsafeMutableBufferPointer<Element> {
+  internal func mutableBuffer(for range: Range<StorageSlot>) -> UnsafeMutableBufferPointer<Element> {
     assertMutable()
     return .init(mutating: buffer(for: range))
   }
@@ -115,49 +115,49 @@ extension Deque._UnsafeHandle {
   /// entirely.)
   @inlinable
   @inline(__always)
-  internal var limSlot: Slot {
-    Slot(at: capacity)
+  internal var limSlot: StorageSlot {
+    StorageSlot(at: capacity)
   }
 
   @inlinable
-  internal func slot(after slot: Slot) -> Slot {
+  internal func slot(after slot: StorageSlot) -> StorageSlot {
     assert(slot.position < capacity)
     let position = slot.position + 1
     if position >= capacity {
-      return Slot(at: 0)
+      return StorageSlot(at: 0)
     }
-    return Slot(at: position)
+    return StorageSlot(at: position)
   }
 
   @inlinable
-  internal func slot(before slot: Slot) -> Slot {
+  internal func slot(before slot: StorageSlot) -> StorageSlot {
     assert(slot.position < capacity)
-    if slot.position == 0 { return Slot(at: capacity - 1) }
-    return Slot(at: slot.position - 1)
+    if slot.position == 0 { return StorageSlot(at: capacity - 1) }
+    return StorageSlot(at: slot.position - 1)
   }
 
   @inlinable
-  internal func slot(_ slot: Slot, offsetBy delta: Int) -> Slot {
+  internal func slot(_ slot: StorageSlot, offsetBy delta: Int) -> StorageSlot {
     assert(slot.position <= capacity)
     let position = slot.position + delta
     if delta >= 0 {
-      if position >= capacity { return Slot(at: position - capacity) }
+      if position >= capacity { return StorageSlot(at: position - capacity) }
     } else {
-      if position < 0 { return Slot(at: position + capacity) }
+      if position < 0 { return StorageSlot(at: position + capacity) }
     }
-    return Slot(at: position)
+    return StorageSlot(at: position)
   }
 
   @inlinable
   @inline(__always)
-  internal var endSlot: Slot {
+  internal var endSlot: StorageSlot {
     slot(startSlot, offsetBy: count)
   }
 
   /// Return the storage slot corresponding to the specified offset, which may
   /// or may not address an existing element.
   @inlinable
-  internal func slot(forOffset offset: Int) -> Slot {
+  internal func slot(forOffset offset: Int) -> StorageSlot {
     assert(offset >= 0)
     assert(offset <= capacity) // Not `count`!
 
@@ -166,8 +166,8 @@ extension Deque._UnsafeHandle {
     // Eliminating the overflow checks leads to a measurable speedup for
     // random-access subscript operations. (Up to 2x on some microbenchmarks.)
     let position = startSlot.position &+ offset
-    guard position < capacity else { return Slot(at: position &- capacity) }
-    return Slot(at: position)
+    guard position < capacity else { return StorageSlot(at: position &- capacity) }
+    return StorageSlot(at: position)
   }
 }
 
@@ -231,36 +231,36 @@ extension Deque._UnsafeHandle {
   @inlinable
   @discardableResult
   func initialize(
-    at start: Slot,
+    at start: StorageSlot,
     from source: UnsafeBufferPointer<Element>
-  ) -> Slot {
+  ) -> StorageSlot {
     assert(start.position + source.count <= capacity)
     guard source.count > 0 else { return start }
     ptr(at: start).initialize(from: source.baseAddress!, count: source.count)
-    return Slot(at: start.position + source.count)
+    return StorageSlot(at: start.position + source.count)
   }
 
   @inlinable
   @inline(__always)
   @discardableResult
   func moveInitialize(
-    at start: Slot,
+    at start: StorageSlot,
     from source: UnsafeMutableBufferPointer<Element>
-  ) -> Slot {
+  ) -> StorageSlot {
     assert(start.position + source.count <= capacity)
     guard source.count > 0 else { return start }
     ptr(at: start).moveInitialize(from: source.baseAddress!, count: source.count)
-    return Slot(at: start.position + source.count)
+    return StorageSlot(at: start.position + source.count)
   }
 
   @inlinable
   @inline(__always)
   @discardableResult
   public func move(
-    from source: Slot,
-    to target: Slot,
+    from source: StorageSlot,
+    to target: StorageSlot,
     count: Int
-  ) -> (source: Slot, target: Slot) {
+  ) -> (source: StorageSlot, target: StorageSlot) {
     assert(count >= 0)
     assert(source.position + count <= self.capacity)
     assert(target.position + count <= self.capacity)
@@ -497,8 +497,8 @@ extension Deque._UnsafeHandle {
 
   @inlinable
   internal func mutableWrappedBuffer(
-    between start: Slot,
-    and end: Slot
+    between start: StorageSlot,
+    and end: StorageSlot
   ) -> _UnsafeMutableWrappedBuffer<Element> {
     assert(start.position <= capacity)
     assert(end.position <= capacity)
@@ -561,7 +561,7 @@ extension Deque._UnsafeHandle {
         //   1) .̲..EFGH......ABC̲D̲
         //   2) .̲CDEFGH......AB.̲.̲
         assert(startSlot > originalEnd.orIfZero(capacity))
-        move(from: .zero, to: Slot.zero.advanced(by: gapSize), count: originalEnd.position)
+        move(from: .zero, to: StorageSlot.zero.advanced(by: gapSize), count: originalEnd.position)
         move(from: gapStart, to: gapEnd, count: capacity - gapStart.position)
       } else if sourceIsContiguous {
         // Opening the gap pushes subsequent elements across the wrap.
@@ -582,7 +582,7 @@ extension Deque._UnsafeHandle {
         //   1) ...GH......AB̲C̲D̲EF
         //   2) DEFGH......AB̲C̲.̲..
         //   3) DEFGH......A.̲.̲.̲BC
-        move(from: .zero, to: Slot.zero.advanced(by: gapSize), count: originalEnd.position)
+        move(from: .zero, to: StorageSlot.zero.advanced(by: gapSize), count: originalEnd.position)
         move(from: limSlot.advanced(by: -gapSize), to: .zero, count: gapSize)
         move(from: gapStart, to: gapEnd, count: tailCount - gapSize - originalEnd.position)
       }
@@ -628,7 +628,7 @@ extension Deque._UnsafeHandle {
       //   1) ...̲C̲D̲EFGH.......AB
       //   2) CD.̲.̲.̲EFGH.......AB
       move(from: originalStart, to: newStart, count: capacity - newStart.position)
-      move(from: Slot.zero.advanced(by: gapSize), to: .zero, count: gapStart.position)
+      move(from: StorageSlot.zero.advanced(by: gapSize), to: .zero, count: gapStart.position)
     } else {
       // The preceding of the items are wrapped, and will remain so.
 
@@ -639,7 +639,7 @@ extension Deque._UnsafeHandle {
       //   3) F.̲.̲.̲GHIJKL......ABCDE
       move(from: originalStart, to: newStart, count: capacity - originalStart.position)
       move(from: .zero, to: limSlot.advanced(by: -gapSize), count: gapSize)
-      move(from: Slot.zero.advanced(by: gapSize), to: .zero, count: gapStart.position)
+      move(from: StorageSlot.zero.advanced(by: gapSize), to: .zero, count: gapStart.position)
     }
     startSlot = newStart
     count += gapSize
@@ -823,7 +823,7 @@ extension Deque._UnsafeHandle {
         //   1) ...̲F̲G̲HIJKLMNO....ABCDE
         //   2) CDE̲F̲G̲HIJKLMNO....AB...
         //   3) CDE̲F̲G̲HIJKLMNO.......AB
-        move(from: .zero, to: Slot.zero.advanced(by: gapSize), count: gapStart.position)
+        move(from: .zero, to: StorageSlot.zero.advanced(by: gapSize), count: gapStart.position)
         move(from: limSlot.advanced(by: -gapSize), to: .zero, count: gapSize)
         move(from: startSlot, to: newStart, count: headCount - gapEnd.position)
       }
