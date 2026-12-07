@@ -190,6 +190,11 @@ extension _HashNode.UnsafeHandle {
 
   @inlinable
   internal func childBucket(at slot: _HashSlot) -> _Bucket {
+    return childBucketImplementation(at: slot)
+  }
+
+  @inlinable
+  internal func childBucketImplementation(at slot: _HashSlot) -> _Bucket {
     guard !isCollisionNode else { return .invalid }
     return childMap.bucket(at: slot)
   }
