@@ -371,7 +371,9 @@ extension Deque: RandomAccessCollection {
       precondition(index >= 0 && index < count, "Index out of bounds")
       var (slot, value) = _prepareForModify(at: index)
       defer {
-        _finalizeModify(slot, value)
+        _storage.update { handle in
+          handle.ptr(at: slot).initialize(to: value)
+        }
       }
       yield &value
     }
@@ -389,12 +391,6 @@ extension Deque: RandomAccessCollection {
     }
   }
 
-  @inlinable
-  internal mutating func _finalizeModify(_ slot: _Slot, _ value: Element) {
-    _storage.update { handle in
-      handle.ptr(at: slot).initialize(to: value)
-    }
-  }
 
   /// Accesses a contiguous subrange of the deque's elements.
   ///
