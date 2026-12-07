@@ -128,6 +128,11 @@ extension _HeapNode {
 
   @inlinable @inline(__always)
   internal func firstGrandchild() -> Self {
+    return firstGrandchildImplementation()
+  }
+
+  @inlinable
+  internal func firstGrandchildImplementation() -> Self {
     Self(offset: offset &* 4 &+ 3, level: level &+ 2)
   }
 
