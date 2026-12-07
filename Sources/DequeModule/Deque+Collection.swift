@@ -27,13 +27,13 @@ extension Deque: Sequence {
     internal var _storage: Deque._Storage
 
     @usableFromInline
-    internal var _nextSlot: _Slot
+    internal var _nextSlot: _StorageSlot
 
     @usableFromInline
-    internal var _endSlot: _Slot
+    internal var _endSlot: _StorageSlot
 
     @inlinable
-    internal init(_storage: Deque._Storage, start: _Slot, end: _Slot) {
+    internal init(_storage: Deque._Storage, start: _StorageSlot, end: _StorageSlot) {
       self._storage = _storage
       self._nextSlot = start
       self._endSlot = end
@@ -380,7 +380,7 @@ extension Deque: RandomAccessCollection {
   }
 
   @inlinable
-  internal mutating func _prepareForModify(at index: Int) -> (_Slot, Element) {
+  internal mutating func _prepareForModify(at index: Int) -> (_StorageSlot, Element) {
     _storage.ensureUnique()
     // We technically aren't supposed to escape storage pointers out of a
     // managed buffer, so we escape a `(slot, value)` pair instead, leaving
@@ -619,7 +619,7 @@ extension Deque: RangeReplaceableCollection {
     self._storage = _Storage(minimumCapacity: c)
     _storage.update { handle in
       assert(handle.startSlot == .zero)
-      let target = handle.mutableBuffer(for: .zero ..< _Slot(at: c))
+      let target = handle.mutableBuffer(for: .zero ..< _StorageSlot(at: c))
       let done: Void? = elements.withContiguousStorageIfAvailable { source in
         target.initializeAll(fromContentsOf: source)
       }

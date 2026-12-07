@@ -66,7 +66,7 @@ extension Deque {
     precondition(capacity >= 0)
     precondition(startSlot >= 0 && (startSlot < capacity || (capacity == 0 && startSlot == 0)))
     precondition(contents.count <= capacity)
-    let startSlot = _Slot(at: startSlot)
+    let startSlot = _StorageSlot(at: startSlot)
     let buffer = _DequeBuffer<Element>.create(minimumCapacity: capacity) { _ in
       _DequeBufferHeader(capacity: capacity, count: contents.count, startSlot: startSlot)
     }

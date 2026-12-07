@@ -50,11 +50,11 @@ extension Deque {
     try _storage.update { handle in
       handle.startSlot = .zero
       var count = 0
-      var buffer = handle.mutableBuffer(for: .zero ..< _Slot(at: capacity))
+      var buffer = handle.mutableBuffer(for: .zero ..< _StorageSlot(at: capacity))
       defer {
         precondition(count <= capacity,
           "Initialized count set to greater than specified capacity")
-        let b = handle.mutableBuffer(for: .zero ..< _Slot(at: capacity))
+        let b = handle.mutableBuffer(for: .zero ..< _StorageSlot(at: capacity))
         precondition(buffer.baseAddress == b.baseAddress && buffer.count == b.count,
           "Initializer relocated Deque storage")
         handle.count = count
