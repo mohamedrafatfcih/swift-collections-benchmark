@@ -72,6 +72,11 @@ extension _HashTable.UnsafeHandle {
   @inlinable
   @inline(__always)
   internal func idealBucket(forHashValue hashValue: Int) -> Bucket {
+    return idealBucketImplementation(forHashValue: hashValue)
+  }
+
+  @inlinable
+  internal func idealBucketImplementation(forHashValue hashValue: Int) -> Bucket {
     return Bucket(offset: hashValue & (bucketCount - 1))
   }
 
