@@ -19,10 +19,10 @@ internal struct _DequeBufferHeader {
   var count: Int
 
   @usableFromInline
-  var startSlot: _DequeSlot
+  var startSlot: _DequeSlotInternal
 
   @usableFromInline
-  init(capacity: Int, count: Int, startSlot: _DequeSlot) {
+  init(capacity: Int, count: Int, startSlot: _DequeSlotInternal) {
     self.capacity = capacity
     self.count = count
     self.startSlot = startSlot

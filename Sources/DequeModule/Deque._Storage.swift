@@ -94,7 +94,7 @@ extension Deque._Storage {
 
   @inlinable
   @inline(__always)
-  internal var startSlot: _DequeSlot {
+  internal var startSlot: _DequeSlotInternal {
     _buffer.withUnsafeMutablePointerToHeader { $0.pointee.startSlot
     }
   }

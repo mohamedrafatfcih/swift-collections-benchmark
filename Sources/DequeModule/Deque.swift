@@ -83,7 +83,7 @@
 @frozen
 public struct Deque<Element> {
   @usableFromInline
-  internal typealias _StorageSlot = _DequeSlot
+  internal typealias _StorageSlot = _DequeSlotInternal
 
   @usableFromInline
   internal var _storage: _Storage

@@ -12,7 +12,7 @@
 
 @usableFromInline
 @frozen
-internal struct _DequeSlot {
+internal struct _DequeSlotInternal {
   @usableFromInline
   internal var position: Int
 
@@ -24,7 +24,7 @@ internal struct _DequeSlot {
   }
 }
 
-extension _DequeSlot {
+extension _DequeSlotInternal {
   @inlinable
   @inline(__always)
   internal static var zero: Self { Self(at: 0) }
@@ -43,14 +43,14 @@ extension _DequeSlot {
   }
 }
 
-extension _DequeSlot: CustomStringConvertible {
+extension _DequeSlotInternal: CustomStringConvertible {
   @usableFromInline
   internal var description: String {
     "@\(position)"
   }
 }
 
-extension _DequeSlot: Equatable {
+extension _DequeSlotInternal: Equatable {
   @inlinable
   @inline(__always)
   static func ==(left: Self, right: Self) -> Bool {
@@ -58,7 +58,7 @@ extension _DequeSlot: Equatable {
   }
 }
 
-extension _DequeSlot: Comparable {
+extension _DequeSlotInternal: Comparable {
   @inlinable
   @inline(__always)
   static func <(left: Self, right: Self) -> Bool {
@@ -66,7 +66,7 @@ extension _DequeSlot: Comparable {
   }
 }
 
-extension Range where Bound == _DequeSlot {
+extension Range where Bound == _DequeSlotInternal {
   @inlinable
   @inline(__always)
   internal var _count: Int { upperBound.position - lowerBound.position }

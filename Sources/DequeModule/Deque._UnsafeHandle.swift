@@ -51,7 +51,7 @@ extension Deque._UnsafeHandle {
 
 extension Deque._UnsafeHandle {
   @usableFromInline
-  internal typealias StorageSlot = _DequeSlot
+  internal typealias StorageSlot = _DequeSlotInternal
 
   @inlinable
   @inline(__always)
