@@ -509,7 +509,7 @@ extension OrderedDictionary {
       assert(index == _values.count)
       _values.append(defaultValue())
     }
-    let value: Value = _values.withUnsafeMutableBufferPointer { buffer in
+    let value = _values.withUnsafeMutableBufferPointer { buffer in
       assert(index < buffer.count)
       return (buffer.baseAddress! + index).move()
     }
