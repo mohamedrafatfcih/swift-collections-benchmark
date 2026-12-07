@@ -93,6 +93,11 @@ extension _AncestorHashSlots {
   /// specified level, otherwise returns false.
   @inlinable
   internal func hasDataBelow(_ level: _HashLevel) -> Bool {
+    return hasDataBelowImplementation(level)
+  }
+
+  @inlinable
+  internal func hasDataBelowImplementation(_ level: _HashLevel) -> Bool {
     guard level.shift < UInt.bitWidth else { return false }
     return (path &>> level.shift) != 0
   }
