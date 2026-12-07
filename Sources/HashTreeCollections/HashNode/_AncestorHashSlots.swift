@@ -20,7 +20,7 @@
 /// node. (See `_Path` if you need to address a particular item.)
 @usableFromInline
 @frozen
-struct _AncestorHashSlots {
+struct _AncestorHashSlotsInternal {
   @usableFromInline
   internal var path: UInt
 
@@ -30,19 +30,19 @@ struct _AncestorHashSlots {
   }
 }
 
-extension _AncestorHashSlots: Equatable {
+extension _AncestorHashSlotsInternal: Equatable {
   @inlinable @inline(__always)
   internal static func ==(left: Self, right: Self) -> Bool {
     left.path == right.path
   }
 }
 
-extension _AncestorHashSlots {
+extension _AncestorHashSlotsInternal {
   @inlinable @inline(__always)
   internal static var empty: Self { Self(0) }
 }
 
-extension _AncestorHashSlots {
+extension _AncestorHashSlotsInternal {
   /// Return or set the slot value at the specified level.
   /// If this is used to mutate the collection, then the original value
   /// on the given level must be zero.
@@ -83,10 +83,10 @@ extension _AncestorHashSlots {
   /// Truncate this path to the specified level.
   /// Slots at or beyond the specified level are cleared.
   @inlinable
-  internal func truncating(to level: _HashLevel) -> _AncestorHashSlots {
+  internal func truncating(to level: _HashLevel) -> _AncestorHashSlotsInternal {
     assert(level.shift <= UInt.bitWidth)
     guard level.shift < UInt.bitWidth else { return self }
-    return _AncestorHashSlots(path & ((1 &<< level.shift) &- 1))
+    return _AncestorHashSlotsInternal(path & ((1 &<< level.shift) &- 1))
   }
 
   /// Returns true if this path contains non-zero slots at or beyond the

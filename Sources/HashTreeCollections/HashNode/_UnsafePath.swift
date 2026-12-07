@@ -38,7 +38,7 @@
 @frozen
 internal struct _UnsafePath {
   @usableFromInline
-  internal var ancestors: _AncestorHashSlots
+  internal var ancestors: _AncestorHashSlotsInternal
 
   @usableFromInline
   internal var node: _UnmanagedHashNode
@@ -65,7 +65,7 @@ internal struct _UnsafePath {
 extension _UnsafePath {
   internal init(
     _ level: _HashLevel,
-    _ ancestors: _AncestorHashSlots,
+    _ ancestors: _AncestorHashSlotsInternal,
     _ node: _UnmanagedHashNode,
     childSlot: _HashSlot
   ) {
@@ -80,7 +80,7 @@ extension _UnsafePath {
   @inlinable
   internal init(
     _ level: _HashLevel,
-    _ ancestors: _AncestorHashSlots,
+    _ ancestors: _AncestorHashSlotsInternal,
     _ node: _UnmanagedHashNode,
     itemSlot: _HashSlot
   ) {
@@ -664,7 +664,7 @@ extension _HashNode {
   ) -> _UnsafePath? {
     var node = unmanaged
     var level: _HashLevel = .top
-    var ancestors: _AncestorHashSlots = .empty
+    var ancestors: _AncestorHashSlotsInternal = .empty
     while true {
       let r = UnsafeHandle.read(node) { $0.find(level, key, hash) }
       guard let r = r else { break }

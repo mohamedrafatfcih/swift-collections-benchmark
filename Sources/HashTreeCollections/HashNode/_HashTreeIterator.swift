@@ -15,7 +15,7 @@
 internal struct _HashTreeIterator {
   @usableFromInline
   internal struct _Opaque {
-    internal var ancestorSlots: _AncestorHashSlots
+    internal var ancestorSlots: _AncestorHashSlotsInternal
     internal var ancestorNodes: _HashStack<_UnmanagedHashNode>
     internal var level: _HashLevel
     internal var isAtEnd: Bool
