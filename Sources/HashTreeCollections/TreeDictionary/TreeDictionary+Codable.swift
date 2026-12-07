@@ -145,7 +145,7 @@ where Key: Decodable, Value: Decodable
             debugDescription: "Could not convert key to type \(Key.self)"
           )
         }
-        let value: Value = try container.decode(Value.self, forKey: codingKey)
+        let value = try container.decode(Value.self, forKey: codingKey)
         self[key] = value
       }
       return
