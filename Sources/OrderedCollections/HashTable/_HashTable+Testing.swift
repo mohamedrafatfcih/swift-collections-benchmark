@@ -15,7 +15,7 @@ extension _HashTable.Bucket: CustomStringConvertible {
   public var description: String { "Bucket(@\(offset))"}
 }
 
-extension _UnsafeHashTable {
+extension _UnsafeTableHandle {
   internal func debugOccupiedCount() -> Int {
     var count = 0
     var it = bucketIterator(startingAt: Bucket(offset: 0))
@@ -41,7 +41,7 @@ extension _UnsafeHashTable {
   }
 }
 
-extension _UnsafeHashTable.BucketIterator: CustomStringConvertible {
+extension _UnsafeTableHandle.BucketIterator: CustomStringConvertible {
   @usableFromInline
   var description: String {
     func pad(_ s: String, to length: Int, by padding: Character = " ") -> String {

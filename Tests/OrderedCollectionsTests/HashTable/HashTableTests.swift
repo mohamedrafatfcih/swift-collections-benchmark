@@ -263,7 +263,7 @@ class HashTableTests: CollectionTestCase {
     chainLength: Int,
     holeLength: Int,
     startingAt startOffset: Int,
-    body: (_UnsafeHashTable, [Int?]) throws -> R
+    body: (_UnsafeTableHandle, [Int?]) throws -> R
   ) rethrows -> R {
     let (storage, contents) = sampleTable(
       scale: scale,
@@ -291,7 +291,7 @@ class HashTableTests: CollectionTestCase {
   /// This is useful for testing all possible bucket values.
   func withSampleHashTable<R>(
     scale: Int,
-    body: (_UnsafeHashTable, [Int?]) throws -> R
+    body: (_UnsafeTableHandle, [Int?]) throws -> R
   ) rethrows -> R {
     let (table, contents) = sampleTable(scale: scale)
     return try table.update { hashTable in

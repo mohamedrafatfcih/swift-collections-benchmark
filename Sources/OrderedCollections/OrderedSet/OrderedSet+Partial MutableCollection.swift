@@ -118,7 +118,7 @@ extension OrderedSet {
 extension MutableCollection where Self: RandomAccessCollection, Element: Hashable {
   @inlinable
   internal mutating func _partition(
-    with hashTable: _UnsafeHashTable,
+    with hashTable: _UnsafeTableHandle,
     by belongsInSecondPartition: (Element) throws -> Bool,
     callback: (Int, Int) -> Void
   ) rethrows -> Index {
@@ -158,7 +158,7 @@ extension MutableCollection where Self: RandomAccessCollection, Element: Hashabl
   }
 }
 
-extension _UnsafeHashTable {
+extension _UnsafeTableHandle {
   @inlinable
   @inline(__always)
   func swapBucketValues<Element: Hashable>(

@@ -146,9 +146,9 @@ extension _HashTable {
   ///    the closure call. The closure must not escape it outside the call.
   @inlinable
   @inline(__always)
-  internal func read<R>(_ body: (_UnsafeHashTable) throws -> R) rethrows -> R {
+  internal func read<R>(_ body: (_UnsafeTableHandle) throws -> R) rethrows -> R {
     try _storage.withUnsafeMutablePointers { header, elements in
-      let handle = _UnsafeHashTable(header: header, buckets: elements, readonly: true)
+      let handle = _UnsafeTableHandle(header: header, buckets: elements, readonly: true)
       return try body(handle)
     }
   }
@@ -159,9 +159,9 @@ extension _HashTable {
   ///    the closure call. The closure must not escape it outside the call.
   @inlinable
   @inline(__always)
-  internal func update<R>(_ body: (_UnsafeHashTable) throws -> R) rethrows -> R {
+  internal func update<R>(_ body: (_UnsafeTableHandle) throws -> R) rethrows -> R {
     try _storage.withUnsafeMutablePointers { header, elements in
-      let handle = _UnsafeHashTable(header: header, buckets: elements, readonly: false)
+      let handle = _UnsafeTableHandle(header: header, buckets: elements, readonly: false)
       return try body(handle)
     }
   }

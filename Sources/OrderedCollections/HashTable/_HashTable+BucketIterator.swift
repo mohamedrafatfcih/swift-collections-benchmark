@@ -33,7 +33,7 @@ extension _HashTable {
     internal typealias Bucket = _HashTable.Bucket
 
     /// The hash table we are iterating over.
-    internal let _hashTable: _UnsafeHashTable
+    internal let _hashTable: _UnsafeTableHandle
 
     /// The current position within the hash table.
     @usableFromInline
@@ -53,7 +53,7 @@ extension _HashTable {
     /// Create a new iterator starting at the specified bucket.
     @_effects(releasenone)
     @usableFromInline
-    internal init(hashTable: _UnsafeHashTable, startingAt bucket: Bucket) {
+    internal init(hashTable: _UnsafeTableHandle, startingAt bucket: Bucket) {
       assert(hashTable.scale >= _HashTable.minimumScale)
       assert(bucket.offset >= 0 && bucket.offset < hashTable.bucketCount)
       self._hashTable = hashTable

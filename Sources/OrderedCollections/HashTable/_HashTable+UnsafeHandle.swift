@@ -15,13 +15,13 @@ import InternalCollectionsUtilities
 #endif
 
 @usableFromInline
-internal typealias _UnsafeHashTable = _HashTable.UnsafeHandle
+internal typealias _UnsafeTableHandle = _HashTable.UnsafeHandle
 
 extension _HashTable {
   /// A non-owning handle to hash table storage, implementing higher-level
   /// table operations.
   ///
-  /// - Warning: `_UnsafeHashTable` values do not have ownership of their
+  /// - Warning: `_UnsafeTableHandle` values do not have ownership of their
   ///    underlying storage buffer. You must not escape these handles outside
   ///    the closure call that produced them.
   @usableFromInline
@@ -291,7 +291,7 @@ extension _HashTable.UnsafeHandle {
   }
 }
 
-extension _UnsafeHashTable {
+extension _UnsafeTableHandle {
   @inlinable
   internal func _find<Base: RandomAccessCollection>(
     _ item: Base.Element,
@@ -312,7 +312,7 @@ extension _UnsafeHashTable {
   }
 }
 
-extension _UnsafeHashTable {
+extension _UnsafeTableHandle {
   @usableFromInline
   internal func firstOccupiedBucketInChain(with bucket: Bucket) -> Bucket {
     var bucket = bucket
@@ -365,7 +365,7 @@ extension _UnsafeHashTable {
   }
 }
 
-extension _UnsafeHashTable {
+extension _UnsafeTableHandle {
   @inlinable
   internal func adjustContents<Base: RandomAccessCollection>(
     preparingForInsertionOfElementAtOffset offset: Int,
@@ -414,7 +414,7 @@ extension _UnsafeHashTable {
   }
 }
 
-extension _UnsafeHashTable {
+extension _UnsafeTableHandle {
   @inlinable
   @inline(__always)
   internal func adjustContents<Base: RandomAccessCollection>(
@@ -487,7 +487,7 @@ extension _UnsafeHashTable {
   }
 }
 
-extension _UnsafeHashTable {
+extension _UnsafeTableHandle {
   @usableFromInline
   internal func clear() {
     assertMutable()
@@ -495,7 +495,7 @@ extension _UnsafeHashTable {
   }
 }
 
-extension _UnsafeHashTable {
+extension _UnsafeTableHandle {
   /// Fill an empty hash table by populating it with data from `elements`.
   ///
   /// - Parameter elements: A random-access collection for which this table is being generated.
