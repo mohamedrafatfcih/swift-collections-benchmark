@@ -27,14 +27,14 @@ extension _RawHashNode {
   @frozen
   internal struct UnsafeHandle {
     @usableFromInline
-    internal let _header: UnsafePointer<_HashNodeHeader>
+    internal let _header: UnsafePointer<_HashNodeHeaderInternal>
 
     @usableFromInline
     internal let _memory: UnsafeRawPointer
 
     @inlinable
     internal init(
-      _ header: UnsafePointer<_HashNodeHeader>,
+      _ header: UnsafePointer<_HashNodeHeaderInternal>,
       _ memory: UnsafeRawPointer
     ) {
       self._header = header

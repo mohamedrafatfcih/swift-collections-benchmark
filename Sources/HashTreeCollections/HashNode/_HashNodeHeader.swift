@@ -15,7 +15,7 @@
 /// information about the currently occupied hash table buckets.
 @usableFromInline
 @frozen
-internal struct _HashNodeHeader {
+internal struct _HashNodeHeaderInternal {
   @usableFromInline
   internal var itemMap: _Bitmap
 
@@ -38,7 +38,7 @@ internal struct _HashNodeHeader {
   }
 }
 
-extension _HashNodeHeader {
+extension _HashNodeHeaderInternal {
   @inlinable @inline(__always)
   internal var byteCapacity: Int {
     get { Int(truncatingIfNeeded: _byteCapacity) }
@@ -55,7 +55,7 @@ extension _HashNodeHeader {
   }
 }
 
-extension _HashNodeHeader {
+extension _HashNodeHeaderInternal {
   @inlinable @inline(__always)
   internal var isEmpty: Bool {
     return itemMap.isEmpty && childMap.isEmpty
@@ -126,7 +126,7 @@ extension _HashNodeHeader {
   }
 }
 
-extension _HashNodeHeader {
+extension _HashNodeHeaderInternal {
   @inlinable
   internal mutating func clear() {
     itemMap = .empty

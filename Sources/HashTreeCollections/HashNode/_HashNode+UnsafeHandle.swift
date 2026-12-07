@@ -28,7 +28,7 @@ extension _HashNode {
     internal typealias Element = (key: Key, value: Value)
 
     @usableFromInline
-    internal let _header: UnsafeMutablePointer<_HashNodeHeader>
+    internal let _header: UnsafeMutablePointer<_HashNodeHeaderInternal>
 
     @usableFromInline
     internal let _memory: UnsafeMutableRawPointer
@@ -40,7 +40,7 @@ extension _HashNode {
 
     @inlinable
     internal init(
-      _ header: UnsafeMutablePointer<_HashNodeHeader>,
+      _ header: UnsafeMutablePointer<_HashNodeHeaderInternal>,
       _ memory: UnsafeMutableRawPointer,
       isMutable: Bool
     ) {

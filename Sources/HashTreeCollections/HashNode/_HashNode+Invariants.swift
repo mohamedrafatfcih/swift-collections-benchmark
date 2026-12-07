@@ -10,7 +10,7 @@
 //
 //===----------------------------------------------------------------------===//
 
-extension _HashNodeHeader {
+extension _HashNodeHeaderInternal {
 #if COLLECTIONS_INTERNAL_CHECKS
   @usableFromInline @inline(never)
   internal func _invariantCheck() {
