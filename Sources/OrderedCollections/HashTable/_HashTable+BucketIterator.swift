@@ -245,6 +245,11 @@ extension _HashTable.BucketIterator {
   @inlinable
   @_effects(releasenone)
   internal mutating func advanceToNextUnoccupiedBucket() {
+    advanceToNextUnoccupiedBucketImplementation()
+  }
+
+  @inlinable
+  internal mutating func advanceToNextUnoccupiedBucketImplementation() {
     while isOccupied {
       advance()
     }
