@@ -422,7 +422,7 @@ extension _HashNode {
     itemSlot: _HashSlot
   ) {
     let c = self.count
-    let node: _HashNode = update { src in
+    let node = update { src in
       assert(!src.isCollisionNode)
       assert(src.itemMap.contains(bucket))
       assert(!src.childMap.contains(bucket))
