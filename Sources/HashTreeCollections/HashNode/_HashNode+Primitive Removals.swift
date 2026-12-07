@@ -110,7 +110,7 @@ extension _HashNode {
     at bucket: _Bucket, _ slot: _HashSlot
   ) -> _HashNode {
     assert(!isCollisionNode)
-    let child: _HashNode = update {
+    let child = update {
       assert($0.childMap.contains(bucket))
       assert($0.childMap.slot(of: bucket) == slot)
       let child = $0._removeChild(at: slot)
