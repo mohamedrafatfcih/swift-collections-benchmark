@@ -237,12 +237,6 @@ extension _HashTable.BucketIterator {
     _remainingBitCount = c - (_scale - _remainingBitCount)
   }
 
-  @usableFromInline
-  @_effects(releasenone)
-  internal mutating func findNext() -> Int? {
-    advance()
-    return currentValue
-  }
 
   /// Advance this iterator until it points to an occupied bucket with the
   /// specified value, or an unoccupied bucket -- whichever comes first.

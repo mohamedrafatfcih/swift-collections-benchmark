@@ -304,7 +304,8 @@ extension _UnsafeHashTable {
       if elements[_offset: index] == item {
         return (index, iterator.currentBucket)
       }
-      value = iterator.findNext()
+      iterator.advance()
+      value = iterator.currentValue
     }
     return (nil, iterator.currentBucket)
   }
