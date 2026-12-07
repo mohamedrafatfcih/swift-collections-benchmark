@@ -130,11 +130,6 @@ extension _HeapNode {
     Self(offset: offset &* 2 &+ 1, level: level &+ 1)
   }
 
-  /// Returns the right child of this node.
-  @inlinable @inline(__always)
-  internal func rightChild() -> Self {
-    Self(offset: offset &* 2 &+ 2, level: level &+ 1)
-  }
 
   @inlinable @inline(__always)
   internal func firstGrandchild() -> Self {

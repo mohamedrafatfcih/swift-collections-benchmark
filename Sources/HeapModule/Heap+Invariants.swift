@@ -47,7 +47,7 @@ extension Heap {
                    "Element \(value) at \(node) is greater than max \(max)")
     }
     let left = node.leftChild()
-    let right = node.rightChild()
+    let right = _HeapNode(offset: node.offset &* 2 &+ 2, level: node.level &+ 1)
     if node.isMinLevel {
       if left.offset < count {
         _checkInvariants(node: left, min: value, max: max)
