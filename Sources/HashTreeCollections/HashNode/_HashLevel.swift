@@ -82,6 +82,11 @@ extension _HashLevel {
 
   @inlinable @inline(__always)
   internal func ascend() -> _HashLevel {
+    return ascendImplementation()
+  }
+
+  @inlinable
+  internal func ascendImplementation() -> _HashLevel {
     assert(!isAtRoot)
     return _HashLevel(_shift: _shift &- Self._step)
   }
