@@ -21,7 +21,7 @@ extension BitArray {
   @frozen
   internal struct _UnsafeHandle {
     @usableFromInline
-    internal typealias _BitPosition = _UnsafeBitSet.Index
+    internal typealias _HandleBitPosition = _UnsafeBitSet.Index
 
     @usableFromInline
     internal let _words: UnsafeBufferPointer<_Word>
@@ -84,34 +84,34 @@ extension BitArray._UnsafeHandle {
     Int(_count)
   }
 
-  internal var end: _BitPosition {
-    _BitPosition(_count)
+  internal var end: _HandleBitPosition {
+    _HandleBitPosition(_count)
   }
 
   internal func set(at position: Int) {
     ensureMutable()
     assert(position >= 0 && position < _count)
-    let (word, bit) = _BitPosition(UInt(position)).split
+    let (word, bit) = _HandleBitPosition(UInt(position)).split
     _mutableWords[word].insert(bit)
   }
 
   internal func clear(at position: Int) {
     ensureMutable()
     assert(position >= 0 && position < _count)
-    let (word, bit) = _BitPosition(UInt(position)).split
+    let (word, bit) = _HandleBitPosition(UInt(position)).split
     _mutableWords[word].remove(bit)
   }
 
   internal subscript(position: Int) -> Bool {
     get {
       assert(position >= 0 && position < _count)
-      let (word, bit) = _BitPosition(UInt(position)).split
+      let (word, bit) = _HandleBitPosition(UInt(position)).split
       return _words[word].contains(bit)
     }
     set {
       ensureMutable()
       assert(position >= 0 && position < _count)
-      let (word, bit) = _BitPosition(UInt(position)).split
+      let (word, bit) = _HandleBitPosition(UInt(position)).split
       if newValue {
         _mutableWords[word].insert(bit)
       } else {
@@ -128,8 +128,8 @@ extension BitArray._UnsafeHandle {
       range.lowerBound >= 0 && range.upperBound <= count,
       "Range out of bounds")
     guard range.count > 0 else { return }
-    let (lw, lb) = _BitPosition(range.lowerBound).split
-    let (uw, ub) = _BitPosition(range.upperBound).endSplit
+    let (lw, lb) = _HandleBitPosition(range.lowerBound).split
+    let (uw, ub) = _HandleBitPosition(range.upperBound).endSplit
     let words = _mutableWords
     guard lw != uw else {
       words[lw].formUnion(_Word(from: lb, to: ub))
@@ -148,8 +148,8 @@ extension BitArray._UnsafeHandle {
       range.lowerBound >= 0 && range.upperBound <= count,
       "Range out of bounds")
     guard range.count > 0 else { return }
-    let (lw, lb) = _BitPosition(range.lowerBound).split
-    let (uw, ub) = _BitPosition(range.upperBound).endSplit
+    let (lw, lb) = _HandleBitPosition(range.lowerBound).split
+    let (uw, ub) = _HandleBitPosition(range.upperBound).endSplit
     let words = _mutableWords
     guard lw != uw else {
       words[lw].subtract(_Word(from: lb, to: ub))

@@ -61,13 +61,13 @@ extension BitArray {
 
 extension BitArray._UnsafeHandle {
   internal mutating func _copy(
-    bits: _Word, count: UInt, to target: _BitPosition
+    bits: _Word, count: UInt, to target: _HandleBitPosition
   ) {
     assert(count <= _Word.capacity)
     assert(count == _Word.capacity || bits.shiftedDown(by: count).isEmpty)
     assert(target.value + count <= _count)
     let start = target.split
-    let end = _BitPosition(target.value + count).endSplit
+    let end = _HandleBitPosition(target.value + count).endSplit
     let words = _mutableWords
     if start.word == end.word {
       let mask = _Word(from: start.bit, to: end.bit)
@@ -108,9 +108,9 @@ extension BitArray._UnsafeHandle {
     guard !range.isEmpty else { return }
     
     func goForward() -> Bool {
-      let target = _BitPosition(target).split
-      let lowerSource = _BitPosition(range.lowerBound).split
-      let upperSource = _BitPosition(range.upperBound).endSplit
+      let target = _HandleBitPosition(target).split
+      let lowerSource = _HandleBitPosition(range.lowerBound).split
+      let upperSource = _HandleBitPosition(range.upperBound).endSplit
 
       
       let targetPtr = _words._ptr(at: target.word)
@@ -132,7 +132,7 @@ extension BitArray._UnsafeHandle {
     if goForward() {
       // Copy forward from a disjoint or following overlapping range.
       var src = _ChunkedBitsForwardIterator(words: source, range: range)
-      var dst = _BitPosition(target)
+      var dst = _HandleBitPosition(target)
       while let (bits, count) = src.next() {
         _copy(bits: bits, count: count, to: dst)
         dst.value += count
@@ -141,7 +141,7 @@ extension BitArray._UnsafeHandle {
     } else {
       // Copy backward from a non-following overlapping range.
       var src = _ChunkedBitsBackwardIterator(words: source, range: range)
-      var dst = _BitPosition(target + range.count)
+      var dst = _HandleBitPosition(target + range.count)
       while let (bits, count) = src.next() {
         dst.value -= count
         _copy(bits: bits, count: count, to: dst)
@@ -157,7 +157,7 @@ extension BitArray._UnsafeHandle {
     to range: Range<Int>
   ) {
     assert(range.lowerBound >= 0 && range.upperBound <= self.count)
-    var pos = _BitPosition(range.lowerBound)
+    var pos = _HandleBitPosition(range.lowerBound)
     var it = source.makeIterator()
     if pos.bit > 0 {
       let (bits, count) = it._nextChunk(

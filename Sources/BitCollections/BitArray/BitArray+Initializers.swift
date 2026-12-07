@@ -49,7 +49,7 @@ extension BitArray {
     if words.isEmpty {
       precondition(count == 0, "Inconsistent bitWidth")
     } else {
-      let (w, b) = _UnsafeHandle._BitPosition(count).endSplit
+      let (w, b) = _UnsafeHandle._HandleBitPosition(count).endSplit
       precondition(words.count == w + 1, "Inconsistent bitWidth")
       words[w].formIntersection(_Word(upTo: b))
     }
