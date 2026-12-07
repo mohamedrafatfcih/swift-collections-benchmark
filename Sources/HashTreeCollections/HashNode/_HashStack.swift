@@ -14,7 +14,7 @@
 /// `TreeDictionary`.
 @usableFromInline
 @frozen
-internal struct _HashStack<Element> {
+internal struct _HashStackInternal<Element> {
 #if arch(x86_64) || arch(arm64)
   @inlinable
   @inline(__always)

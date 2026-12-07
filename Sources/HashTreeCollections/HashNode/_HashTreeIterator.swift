@@ -16,7 +16,7 @@ internal struct _HashTreeIterator {
   @usableFromInline
   internal struct _Opaque {
     internal var ancestorSlots: _AncestorHashSlotsInternal
-    internal var ancestorNodes: _HashStack<_UnmanagedHashNode>
+    internal var ancestorNodes: _HashStackInternal<_UnmanagedHashNode>
     internal var level: _HashLevel
     internal var isAtEnd: Bool
 
@@ -24,7 +24,7 @@ internal struct _HashTreeIterator {
     @_effects(releasenone)
     internal init(_ root: _UnmanagedHashNode) {
       self.ancestorSlots = .empty
-      self.ancestorNodes = _HashStack(filledWith: root)
+      self.ancestorNodes = _HashStackInternal(filledWith: root)
       self.level = .top
       self.isAtEnd = false
     }
