@@ -138,6 +138,11 @@ extension _HeapNode {
 
   @inlinable @inline(__always)
   internal func lastGrandchild() -> Self {
+    return lastGrandchildImplementation()
+  }
+
+  @inlinable
+  internal func lastGrandchildImplementation() -> Self {
     Self(offset: offset &* 4 &+ 6, level: level &+ 2)
   }
 
