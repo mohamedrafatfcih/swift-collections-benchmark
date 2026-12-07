@@ -89,7 +89,7 @@ extension OrderedSet.SubSequence: Sequence {
     initializing ptr: UnsafeMutableBufferPointer<Element>
   ) -> (Iterator, UnsafeMutableBufferPointer<Element>.Index) {
     guard !isEmpty else { return (makeIterator(), 0) }
-    let copied: Int = _slice.withUnsafeBufferPointer { buffer in
+    let copied = _slice.withUnsafeBufferPointer { buffer in
       guard let p = ptr.baseAddress else {
         preconditionFailure("Attempt to copy contents into nil buffer pointer")
       }
