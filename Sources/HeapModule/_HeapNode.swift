@@ -110,6 +110,11 @@ extension _HeapNode {
   /// no grandparent.
   @inlinable @inline(__always)
   internal func grandParent() -> Self? {
+    return grandParentImplementation()
+  }
+
+  @inlinable
+  internal func grandParentImplementation() -> Self? {
     guard offset > 2 else { return nil }
     return Self(offset: (offset &- 3) / 4, level: level &- 2)
   }
