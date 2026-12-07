@@ -97,7 +97,7 @@ extension BitSet {
   ///
   /// - Complexity: Equivalent to two invocations of `index(after:)`.
   public subscript(members bounds: Range<Int>) -> Slice<BitSet> {
-    let bounds: Range<Index> = _read { handle in
+    let bounds = _read { handle in
       let bounds = bounds._clampedToUInt()
       var lower = _UnsafeBitSet.Index(bounds.lowerBound)
       if lower >= handle.endIndex {
