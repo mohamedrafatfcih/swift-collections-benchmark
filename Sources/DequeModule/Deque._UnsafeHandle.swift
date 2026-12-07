@@ -173,7 +173,7 @@ extension Deque._UnsafeHandle {
 
 extension Deque._UnsafeHandle {
   @inlinable
-  internal func segments() -> _UnsafeWrappedBuffer<Element> {
+  internal func segments() -> _UnsafeWrappedBufferInternal<Element> {
     let wrap = capacity - startSlot.position
     if count <= wrap {
       return .init(start: ptr(at: startSlot), count: count)
@@ -185,7 +185,7 @@ extension Deque._UnsafeHandle {
   @inlinable
   internal func segments(
     forOffsets offsets: Range<Int>
-  ) -> _UnsafeWrappedBuffer<Element> {
+  ) -> _UnsafeWrappedBufferInternal<Element> {
     assert(offsets.lowerBound >= 0 && offsets.upperBound <= count)
     let lower = slot(forOffset: offsets.lowerBound)
     let upper = slot(forOffset: offsets.upperBound)

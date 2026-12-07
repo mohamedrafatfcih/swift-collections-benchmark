@@ -16,7 +16,7 @@ import InternalCollectionsUtilities
 
 @frozen
 @usableFromInline
-internal struct _UnsafeWrappedBuffer<Element> {
+internal struct _UnsafeWrappedBufferInternal<Element> {
   @usableFromInline
   internal let first: UnsafeBufferPointer<Element>
 
@@ -118,7 +118,7 @@ internal struct _UnsafeMutableWrappedBuffer<Element> {
 
   @inlinable
   @inline(__always)
-  internal init(mutating buffer: _UnsafeWrappedBuffer<Element>) {
+  internal init(mutating buffer: _UnsafeWrappedBufferInternal<Element>) {
     self.init(.init(mutating: buffer.first),
               buffer.second.map { .init(mutating: $0) })
   }
