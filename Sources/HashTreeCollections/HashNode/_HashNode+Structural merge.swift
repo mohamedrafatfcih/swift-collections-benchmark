@@ -312,7 +312,7 @@ extension _HashNode {
       }
       if self.read({ $0.childMap.contains(bucket) }) {
         self.ensureUnique(isUnique: isUnique)
-        let delta: Int = try self.update { l in
+        let delta = try self.update { l in
           let lslot = l.childMap.slot(of: bucket)
           let lchild = l.childPtr(at: lslot)
           return try lchild.pointee._merge(level.descend(), other, combine)
