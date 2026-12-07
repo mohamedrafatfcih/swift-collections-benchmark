@@ -95,7 +95,7 @@ extension OrderedSet {
     }
     _ensureUnique()
     let result = try _table!.update { hashTable in
-      let maybeOffset: Int? = try _elements.withContiguousMutableStorageIfAvailable { buffer in
+      let maybeOffset = try _elements.withContiguousMutableStorageIfAvailable { buffer in
         let pivot = try buffer._partition(
           with: hashTable,
           by: belongsInSecondPartition,
