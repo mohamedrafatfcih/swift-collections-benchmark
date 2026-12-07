@@ -59,11 +59,6 @@ extension _HeapNode {
     (offset &+ 1)._binaryLogarithm()
   }
 
-  @inlinable @inline(__always)
-  internal static func firstNode(onLevel level: Int) -> _HeapNode {
-    assert(level >= 0)
-    return _HeapNode(offset: (1 &<< level) &- 1, level: level)
-  }
 
   @inlinable @inline(__always)
   internal static func lastNode(onLevel level: Int) -> _HeapNode {
@@ -146,7 +141,8 @@ extension _HeapNode {
     onLevel level: Int,
     limit: Int
   ) -> ClosedRange<Self>? {
-    let first = Self.firstNode(onLevel: level)
+    assert(level >= 0)
+    let first = _HeapNode(offset: (1 &<< level) &- 1, level: level)
     guard first.offset < limit else { return nil }
     var last = self.lastNode(onLevel: level)
     if last.offset >= limit {
