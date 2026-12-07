@@ -98,7 +98,7 @@ extension OrderedSet {
   public __consuming func intersection(
     _ other: some Sequence<Element>
   ) -> Self {
-    _UnsafeBitSet.withTemporaryBitSet(capacity: self.count) { bitset in
+    _UnsafeSetStorage.withTemporaryBitSet(capacity: self.count) { bitset in
       for item in other {
         if let index = self._find_inlined(item).index {
           bitset.insert(index)

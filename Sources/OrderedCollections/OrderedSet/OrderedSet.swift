@@ -486,7 +486,7 @@ extension OrderedSet {
   @inlinable
   @inline(never)
   internal __consuming func _extractSubset(
-    using bitset: _UnsafeBitSet,
+    using bitset: _UnsafeSetStorage,
     count: Int? = nil,
     extraCapacity: Int = 0
   ) -> Self {
@@ -557,7 +557,7 @@ extension OrderedSet {
   public func filter(
     _ isIncluded: (Element) throws -> Bool
   ) rethrows -> Self {
-    try _UnsafeBitSet.withTemporaryBitSet(capacity: self.count) { bitset in
+    try _UnsafeSetStorage.withTemporaryBitSet(capacity: self.count) { bitset in
       for i in _elements.indices where try isIncluded(_elements[i]) {
         bitset.insert(i)
       }

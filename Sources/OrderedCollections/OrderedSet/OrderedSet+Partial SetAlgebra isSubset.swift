@@ -136,7 +136,7 @@ extension OrderedSet {
       return true
     }
 
-    return _UnsafeBitSet.withTemporaryBitSet(capacity: count) { seen in
+    return _UnsafeSetStorage.withTemporaryBitSet(capacity: count) { seen in
       // Mark elements in `self` that we've seen in `other`.
       var c = 0
       for item in other {

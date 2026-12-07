@@ -139,7 +139,7 @@ extension OrderedSet {
       return !other.allSatisfy { self.contains($0) }
     }
 
-    return _UnsafeBitSet.withTemporaryBitSet(capacity: count) { seen in
+    return _UnsafeSetStorage.withTemporaryBitSet(capacity: count) { seen in
       // Mark elements in `self` that we've seen in `other`.
       var isKnownStrict = false
       var c = 0

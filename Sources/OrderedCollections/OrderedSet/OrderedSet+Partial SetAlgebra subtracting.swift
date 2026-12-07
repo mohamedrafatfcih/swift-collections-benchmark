@@ -91,7 +91,7 @@ extension OrderedSet {
   @inlinable
   __consuming func _subtracting(_ other: some Sequence<Element>) -> Self {
     guard count > 0 else { return Self() }
-    return _UnsafeBitSet.withTemporaryBitSet(capacity: count) { difference in
+    return _UnsafeSetStorage.withTemporaryBitSet(capacity: count) { difference in
       difference.insertAll(upTo: count)
       var c = count
       for item in other {

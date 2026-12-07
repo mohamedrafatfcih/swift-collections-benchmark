@@ -14,5 +14,5 @@
 import InternalCollectionsUtilities
 
 @usableFromInline
-internal typealias _UnsafeBitSet = InternalCollectionsUtilities._UnsafeBitSet
+internal typealias _UnsafeSetStorage = InternalCollectionsUtilities._UnsafeBitSet
 #endif

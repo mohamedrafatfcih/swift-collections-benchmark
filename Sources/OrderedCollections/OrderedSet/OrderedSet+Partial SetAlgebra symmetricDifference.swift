@@ -42,8 +42,8 @@ extension OrderedSet {
   ///    `Element` implements high-quality hashing.
   @inlinable
   public __consuming func symmetricDifference(_ other: __owned Self) -> Self {
-    _UnsafeBitSet.withTemporaryBitSet(capacity: self.count) { bitset1 in
-      _UnsafeBitSet.withTemporaryBitSet(capacity: other.count) { bitset2 in
+    _UnsafeSetStorage.withTemporaryBitSet(capacity: self.count) { bitset1 in
+      _UnsafeSetStorage.withTemporaryBitSet(capacity: other.count) { bitset2 in
         bitset1.insertAll(upTo: self.count)
         for item in other {
           if let index = self._find(item).index {
@@ -117,7 +117,7 @@ extension OrderedSet {
   public __consuming func symmetricDifference(
     _ other: __owned some Sequence<Element>
   ) -> Self {
-    _UnsafeBitSet.withTemporaryBitSet(capacity: self.count) { bitset in
+    _UnsafeSetStorage.withTemporaryBitSet(capacity: self.count) { bitset in
       var new = Self()
       bitset.insertAll(upTo: self.count)
       for item in other {

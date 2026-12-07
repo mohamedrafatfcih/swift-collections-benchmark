@@ -71,7 +71,7 @@ extension OrderedSet {
       return seen == self.count
     }
 
-    return _UnsafeBitSet.withTemporaryBitSet(capacity: count) { seen in
+    return _UnsafeSetStorage.withTemporaryBitSet(capacity: count) { seen in
       var c = 0
       for item in other {
         guard let index = _find(item).index else { return false }
