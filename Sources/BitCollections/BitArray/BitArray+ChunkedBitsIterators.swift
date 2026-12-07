@@ -14,7 +14,7 @@
 import InternalCollectionsUtilities
 #endif
 
-internal struct _ChunkedBitsForwardIterator {
+internal struct _ChunkedBitsForwardIteratorInternal {
   internal typealias _BitPosition = _UnsafeBitSet.Index
 
   internal let words: UnsafeBufferPointer<_Word>

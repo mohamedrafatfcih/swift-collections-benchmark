@@ -131,7 +131,7 @@ extension BitArray._UnsafeHandle {
     
     if goForward() {
       // Copy forward from a disjoint or following overlapping range.
-      var src = _ChunkedBitsForwardIterator(words: source, range: range)
+      var src = _ChunkedBitsForwardIteratorInternal(words: source, range: range)
       var dst = _HandleBitPosition(target)
       while let (bits, count) = src.next() {
         _copy(bits: bits, count: count, to: dst)
