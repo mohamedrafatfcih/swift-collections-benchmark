@@ -59,7 +59,7 @@ internal struct _UnsafeWrappedBufferInternal<Element> {
 
 @frozen
 @usableFromInline
-internal struct _UnsafeMutableWrappedBuffer<Element> {
+internal struct _UnsafeMutableWrappedBufferInternal<Element> {
   @usableFromInline
   internal let first: UnsafeMutableBufferPointer<Element>
 
@@ -124,7 +124,7 @@ internal struct _UnsafeMutableWrappedBuffer<Element> {
   }
 }
 
-extension _UnsafeMutableWrappedBuffer {
+extension _UnsafeMutableWrappedBufferInternal {
   @inlinable
   @inline(__always)
   internal var count: Int { first.count + (second?.count ?? 0) }
@@ -157,7 +157,7 @@ extension _UnsafeMutableWrappedBuffer {
   }
 }
 
-extension _UnsafeMutableWrappedBuffer {
+extension _UnsafeMutableWrappedBufferInternal {
   @inlinable
   internal func deinitialize() {
     first.deinitialize()

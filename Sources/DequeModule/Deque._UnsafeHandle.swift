@@ -198,7 +198,7 @@ extension Deque._UnsafeHandle {
 
   @inlinable
   @inline(__always)
-  internal func mutableSegments() -> _UnsafeMutableWrappedBuffer<Element> {
+  internal func mutableSegments() -> _UnsafeMutableWrappedBufferInternal<Element> {
     assertMutable()
     return .init(mutating: segments())
   }
@@ -207,7 +207,7 @@ extension Deque._UnsafeHandle {
   @inline(__always)
   internal func mutableSegments(
     forOffsets range: Range<Int>
-  ) -> _UnsafeMutableWrappedBuffer<Element> {
+  ) -> _UnsafeMutableWrappedBufferInternal<Element> {
     assertMutable()
     return .init(mutating: segments(forOffsets: range))
   }
@@ -215,7 +215,7 @@ extension Deque._UnsafeHandle {
 
 extension Deque._UnsafeHandle {
   @inlinable
-  internal func availableSegments() -> _UnsafeMutableWrappedBuffer<Element> {
+  internal func availableSegments() -> _UnsafeMutableWrappedBufferInternal<Element> {
     assertMutable()
     let endSlot = self.endSlot
     guard count < capacity else { return .init(start: ptr(at: endSlot), count: 0) }
@@ -499,7 +499,7 @@ extension Deque._UnsafeHandle {
   internal func mutableWrappedBuffer(
     between start: StorageSlot,
     and end: StorageSlot
-  ) -> _UnsafeMutableWrappedBuffer<Element> {
+  ) -> _UnsafeMutableWrappedBufferInternal<Element> {
     assert(start.position <= capacity)
     assert(end.position <= capacity)
     if start < end {
@@ -524,7 +524,7 @@ extension Deque._UnsafeHandle {
   internal func openGap(
     ofSize gapSize: Int,
     atOffset offset: Int
-  ) -> _UnsafeMutableWrappedBuffer<Element> {
+  ) -> _UnsafeMutableWrappedBufferInternal<Element> {
     assertMutable()
     assert(offset >= 0 && offset <= self.count)
     assert(self.count + gapSize <= capacity)
