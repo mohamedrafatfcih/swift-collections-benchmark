@@ -53,7 +53,7 @@ internal struct _UnsafePath {
   internal var _isItem: Bool
 
   @inlinable
-  internal init(root: __shared _RawHashNode) {
+  internal init(root: __shared _RawHashNodeInternal) {
     self.level = .top
     self.ancestors = .empty
     self.node = root.unmanaged
@@ -350,7 +350,7 @@ extension _UnsafePath {
   /// - Note: It is undefined behavior to call this on a path that is no longer
   ///    valid.
   internal mutating func ascendToNearestAncestor(
-    under root: _RawHashNode,
+    under root: _RawHashNodeInternal,
     where test: (_UnmanagedHashNode, _HashSlot) -> Bool
   ) -> Bool {
     if self.level.isAtRoot { return false }
@@ -431,7 +431,7 @@ extension _UnsafePath {
   /// path does not currently address an item.
   @usableFromInline
   @_effects(releasenone)
-  internal mutating func findSuccessorItem(under root: _RawHashNode) -> Bool {
+  internal mutating func findSuccessorItem(under root: _RawHashNodeInternal) -> Bool {
     guard isOnItem else { return false }
     if selectNextItem() { return true }
     if node.hasChildren {
@@ -458,7 +458,7 @@ extension _UnsafePath {
   /// Return false if there is no previous item.
   @usableFromInline
   @_effects(releasenone)
-  internal mutating func findPredecessorItem(under root: _RawHashNode) -> Bool {
+  internal mutating func findPredecessorItem(under root: _RawHashNodeInternal) -> Bool {
     switch (isOnItem, nodeSlot > .zero) {
     case (true, true):
       selectItem(at: nodeSlot.previous())
@@ -494,7 +494,7 @@ extension _UnsafePath {
   }
 }
 
-extension _RawHashNode {
+extension _RawHashNodeInternal {
   /// Return the integer position of the item addressed by the given path
   /// within a preorder walk of the tree. If the path addresses the end
   /// position, then return the number of items in the tree.
@@ -563,7 +563,7 @@ extension _UnsafePath {
   }
 }
 
-extension _RawHashNode {
+extension _RawHashNodeInternal {
   /// Return the number of steps between two paths within a preorder walk of the
   /// tree. The two paths must not address a child node.
   ///
@@ -679,7 +679,7 @@ extension _HashNode {
   }
 }
 
-extension _RawHashNode {
+extension _RawHashNodeInternal {
   @usableFromInline
   @_effects(releasenone)
   internal func seek(

@@ -47,7 +47,7 @@ internal struct _HashTreeIteratorInternal {
 
   @usableFromInline
   @_effects(releasenone)
-  internal init(root: __shared _RawHashNode) {
+  internal init(root: __shared _RawHashNodeInternal) {
     self.root = root.storage
     self.node = root.unmanaged
     self.slot = .zero

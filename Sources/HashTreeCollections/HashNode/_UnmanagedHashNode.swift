@@ -59,10 +59,10 @@ extension _UnmanagedHashNode {
   }
 
   @inline(__always)
-  internal func read<R>(_ body: (_RawHashNode.UnsafeHandle) -> R) -> R {
+  internal func read<R>(_ body: (_RawHashNodeInternal.UnsafeHandle) -> R) -> R {
     ref._withUnsafeGuaranteedRef { storage in
       storage.withUnsafeMutablePointers { header, elements in
-        body(_RawHashNode.UnsafeHandle(header, UnsafeRawPointer(elements)))
+        body(_RawHashNodeInternal.UnsafeHandle(header, UnsafeRawPointer(elements)))
       }
     }
   }

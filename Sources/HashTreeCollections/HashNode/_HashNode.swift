@@ -38,13 +38,13 @@
 @usableFromInline
 @frozen
 internal struct _HashNode<Key: Hashable, Value> {
-  // Warning: This struct must be kept layout-compatible with _RawHashNode.
+  // Warning: This struct must be kept layout-compatible with _RawHashNodeInternal.
   // Do not add any new stored properties to this type.
   //
   // Swift guarantees that frozen structs with a single stored property will
   // be layout-compatible with the type they are wrapping.
   //
-  // (_RawHashNode is used as the Element type of the ManagedBuffer underlying
+  // (_RawHashNodeInternal is used as the Element type of the ManagedBuffer underlying
   // node storage, and the memory is then rebound to `_HashNode` later.
   // This will not work correctly unless `_HashNode` has the exact same alignment
   // and stride as `RawNode`.)
@@ -53,11 +53,11 @@ internal struct _HashNode<Key: Hashable, Value> {
   internal typealias Element = (key: Key, value: Value)
 
   @usableFromInline
-  internal var raw: _RawHashNode
+  internal var raw: _RawHashNodeInternal
 
   @inlinable
   internal init(storage: _RawNodeStorage, count: Int) {
-    self.raw = _RawHashNode(storage: storage, count: count)
+    self.raw = _RawHashNodeInternal(storage: storage, count: count)
   }
 }
 

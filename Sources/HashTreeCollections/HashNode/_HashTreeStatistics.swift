@@ -112,7 +112,7 @@ extension _HashNode {
       stats.capacityBytes += $0.byteCapacity
       stats.freeBytes += $0.bytesFree
       stats.itemBytes += $0.itemCount * (keyStride + valueStride)
-      stats.childBytes += $0.childCount * MemoryLayout<_RawHashNode>.stride
+      stats.childBytes += $0.childCount * MemoryLayout<_RawHashNodeInternal>.stride
 
       let objectHeaderSize = 2 * MemoryLayout<Int>.stride
 
@@ -120,7 +120,7 @@ extension _HashNode {
       // the object header and the storage header.
       let start = _getUnsafePointerToStoredProperties(self.raw.storage)
       let capacity = self.raw.storage.capacity
-      let end = $0._memory + capacity * MemoryLayout<_RawHashNode>.stride
+      let end = $0._memory + capacity * MemoryLayout<_RawHashNodeInternal>.stride
       stats.grossBytes += objectHeaderSize + (end - start)
 
       for child in $0.children {

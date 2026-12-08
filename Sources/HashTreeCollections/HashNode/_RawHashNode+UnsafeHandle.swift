@@ -10,7 +10,7 @@
 //
 //===----------------------------------------------------------------------===//
 
-extension _RawHashNode {
+extension _RawHashNodeInternal {
   /// An unsafe, non-generic view of the data stored inside a node in the
   /// hash tree, hiding the mechanics of accessing storage from the code that
   /// uses it.
@@ -43,7 +43,7 @@ extension _RawHashNode {
   }
 }
 
-extension _RawHashNode.UnsafeHandle {
+extension _RawHashNodeInternal.UnsafeHandle {
   @inlinable @inline(__always)
   static func read<R>(
     _ node: _UnmanagedHashNode,
@@ -57,7 +57,7 @@ extension _RawHashNode.UnsafeHandle {
   }
 }
 
-extension _RawHashNode.UnsafeHandle {
+extension _RawHashNodeInternal.UnsafeHandle {
   @inline(__always)
   internal var isCollisionNode: Bool {
     _header.pointee.isCollisionNode
@@ -100,18 +100,18 @@ extension _RawHashNode.UnsafeHandle {
   }
 
   @inline(__always)
-  internal var _childrenStart: UnsafePointer<_RawHashNode> {
-    _memory.assumingMemoryBound(to: _RawHashNode.self)
+  internal var _childrenStart: UnsafePointer<_RawHashNodeInternal> {
+    _memory.assumingMemoryBound(to: _RawHashNodeInternal.self)
   }
 
-  internal subscript(child slot: _HashSlot) -> _RawHashNode {
+  internal subscript(child slot: _HashSlot) -> _RawHashNodeInternal {
     unsafeAddress {
       assert(slot < childrenEndSlot)
       return _childrenStart + slot.value
     }
   }
 
-  internal var children: UnsafeBufferPointer<_RawHashNode> {
+  internal var children: UnsafeBufferPointer<_RawHashNodeInternal> {
     UnsafeBufferPointer(start: _childrenStart, count: childCount)
   }
 }

@@ -17,7 +17,7 @@ import InternalCollectionsUtilities
 /// A base representation of a hash tree node, capturing functionality
 /// independent of the `Key` and `Value` types.
 @usableFromInline
-internal typealias _RawNodeStorage = ManagedBuffer<_HashNodeHeaderInternal, _RawHashNode>
+internal typealias _RawNodeStorage = ManagedBuffer<_HashNodeHeaderInternal, _RawHashNodeInternal>
 
 /// Type-punned storage for the singleton root node used in empty hash trees
 /// (of all `Key` and `Value` types).
@@ -207,7 +207,7 @@ extension _HashNode {
     let itemBytes = count * MemoryLayout<Element>.stride
     let hashBytes = MemoryLayout<_Hash>.stride
     let bytes = itemBytes &+ hashBytes
-    assert(MemoryLayout<_Hash>.alignment <= MemoryLayout<_RawHashNode>.alignment)
+    assert(MemoryLayout<_Hash>.alignment <= MemoryLayout<_RawHashNodeInternal>.alignment)
     let storage = Storage.allocate(byteCapacity: bytes &+ extraBytes)
     var node = _HashNode(storage: storage, count: count)
     let result: R = node.update {

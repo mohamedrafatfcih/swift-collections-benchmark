@@ -29,7 +29,7 @@ extension TreeDictionary: Sequence {
     internal var _it: _HashTreeIteratorInternal
 
     @inlinable
-    internal init(_root: _RawHashNode) {
+    internal init(_root: _RawHashNodeInternal) {
       self._it = _HashTreeIteratorInternal(root: _root)
     }
   }

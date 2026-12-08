@@ -18,7 +18,7 @@
 /// `distance(from:to:)`, `index(_:offsetBy:)` in non-generic code.
 @usableFromInline
 @frozen
-internal struct _RawHashNode {
+internal struct _RawHashNodeInternal {
   @usableFromInline
   internal var storage: _RawNodeStorage
 
@@ -32,7 +32,7 @@ internal struct _RawHashNode {
   }
 }
 
-extension _RawHashNode {
+extension _RawHashNodeInternal {
   @inline(__always)
   internal func read<R>(_ body: (UnsafeHandle) -> R) -> R {
     storage.withUnsafeMutablePointers { header, elements in
@@ -41,7 +41,7 @@ extension _RawHashNode {
   }
 }
 
-extension _RawHashNode {
+extension _RawHashNodeInternal {
   @inlinable @inline(__always)
   internal var unmanaged: _UnmanagedHashNode {
     _UnmanagedHashNode(storage)
@@ -53,7 +53,7 @@ extension _RawHashNode {
   }
 }
 
-extension _RawHashNode {
+extension _RawHashNodeInternal {
   @usableFromInline
   internal func validatePath(_ path: _UnsafePath) {
     var l = _HashLevel.top

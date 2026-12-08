@@ -21,7 +21,7 @@ extension TreeSet: Sequence {
     internal var _it: _HashTreeIteratorInternal
 
     @inlinable
-    internal init(_root: _RawHashNode) {
+    internal init(_root: _RawHashNodeInternal) {
       _it = _HashTreeIteratorInternal(root: _root)
     }
 
