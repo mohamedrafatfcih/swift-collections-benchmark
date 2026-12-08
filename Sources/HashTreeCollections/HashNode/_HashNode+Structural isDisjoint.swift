@@ -81,9 +81,9 @@ extension _HashNode {
       return read { l in
         other.read { r in
           guard l.collisionHash == r.collisionHash else { return true }
-          let litems = l.reverseItems
+          let litemsValue = l.reverseItems
           let ritems = r.reverseItems
-          return litems.allSatisfy { li in
+          return litemsValue.allSatisfy { li in
             !ritems.contains { ri in li.key == ri.key }
           }
         }
