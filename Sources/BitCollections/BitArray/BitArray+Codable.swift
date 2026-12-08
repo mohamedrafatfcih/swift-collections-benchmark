@@ -18,8 +18,8 @@ extension BitArray: Codable {
   /// UInt64-sized pieces of the underlying bitmap.
   ///
   /// - Parameter encoder: The encoder to write data to.
-  public func encode(to encoder: Encoder) throws {
-    var container = encoder.unkeyedContainer()
+  public func encode(to encoderArgument: Encoder) throws {
+    var container = encoderArgument.unkeyedContainer()
     try container.encode(UInt64(truncatingIfNeeded: _count))
     try _storage._encodeAsUInt64(to: &container)
   }
