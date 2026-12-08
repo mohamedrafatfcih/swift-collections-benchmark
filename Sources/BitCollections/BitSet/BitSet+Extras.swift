@@ -161,8 +161,8 @@ extension BitSet {
   ///    set (named *max*). Otherwise the complexity is at worst O(*max*).
   @discardableResult
   public mutating func remove(at index: Index) -> Element {
-    let removed = _remove(index._value)
-    precondition(removed, "Invalid index")
+    let removedValue = _remove(index._value)
+    precondition(removedValue, "Invalid index")
     return Int(bitPattern: index._value)
   }
 
