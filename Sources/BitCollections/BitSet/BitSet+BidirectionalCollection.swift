@@ -158,8 +158,8 @@ extension BitSet: Collection, BidirectionalCollection {
   public func index(after index: Index) -> Index {
     _read { handle in
       assert(handle._isReachable(index._position), "Invalid index")
-      let pos = handle.index(after: index._position)
-      return Index(_position: pos)
+      let posValue = handle.index(after: index._position)
+      return Index(_position: posValue)
     }
   }
   
