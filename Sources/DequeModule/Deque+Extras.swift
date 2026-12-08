@@ -111,10 +111,10 @@ extension Deque {
   ///
   /// - SeeAlso: `append(_:)`
   @inlinable
-  public mutating func prepend(_ newElement: Element) {
+  public mutating func prepend(_ newElementArgument: Element) {
     _storage.ensureUnique(minimumCapacity: count + 1)
     return _storage.update {
-      $0.uncheckedPrepend(newElement)
+      $0.uncheckedPrepend(newElementArgument)
     }
   }
 
