@@ -59,7 +59,7 @@ extension _HashTable {
       self._hashTable = hashTable
       self._currentBucket = bucket
       (self._currentRawValue, self._nextBits, self._remainingBitCount)
-        = hashTable._startIterator(bucket: bucket)
+        = hashTable._startIteratorInternal(bucket: bucket)
     }
   }
 }
@@ -106,7 +106,7 @@ extension _HashTable.UnsafeHandle {
 
   @_effects(readonly)
   @usableFromInline
-  internal func _startIterator(
+  internal func _startIteratorInternal(
     bucket: Bucket
   ) -> (currentBits: UInt64, nextBits: UInt64, remainingBitCount: Int) {
     // The `scale == 5` case is special because the last word is only half filled there,
