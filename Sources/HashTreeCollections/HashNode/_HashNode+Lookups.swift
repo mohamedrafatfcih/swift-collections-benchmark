@@ -27,7 +27,7 @@ extension _HashNode.UnsafeHandle {
     _ level: _HashLevel, _ key: Key, _ hash: _Hash
   ) -> (descend: Bool, slot: _HashSlot)? {
     guard !isCollisionNode else {
-      let r = _findInCollision(level, key, hash)
+      let r = _findInCollisionInternal(level, key, hash)
       guard r.code == 0 else { return nil }
       return (false, r.slot)
     }
@@ -45,7 +45,7 @@ extension _HashNode.UnsafeHandle {
   }
 
   @inlinable @inline(never)
-  internal func _findInCollision(
+  internal func _findInCollisionInternal(
     _ level: _HashLevel, _ key: Key, _ hash: _Hash
   ) -> (code: Int, slot: _HashSlot) {
     assert(isCollisionNode)
@@ -144,7 +144,7 @@ extension _HashNode.UnsafeHandle {
     _ level: _HashLevel, _ key: Key, _ hash: _Hash
   ) -> _FindResult {
     guard !isCollisionNode else {
-      let r = _findInCollision(level, key, hash)
+      let r = _findInCollisionInternal(level, key, hash)
       if r.code == 0 {
         return .found(.invalid, r.slot)
       }
