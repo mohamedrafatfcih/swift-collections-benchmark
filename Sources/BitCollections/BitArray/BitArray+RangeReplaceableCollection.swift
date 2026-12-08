@@ -106,7 +106,7 @@ extension BitArray {
 }
 
 extension BitArray {
-  internal mutating func _prepareForReplaceSubrange(
+  internal mutating func _prepareForReplaceSubrangeInternal(
     _ range: Range<Int>, replacementCount c: Int
   ) {
     precondition(range.lowerBound >= 0 && range.upperBound <= self.count)
@@ -154,7 +154,7 @@ extension BitArray {
     with newElements: __owned some Collection<Bool>
   ) {
     let c = newElements.count
-    _prepareForReplaceSubrange(range, replacementCount: c)
+    _prepareForReplaceSubrangeInternal(range, replacementCount: c)
     if let newElements = _specialize(newElements, for: BitArray.self) {
       _copy(from: newElements, to: range.lowerBound)
     } else if let newElements = _specialize(
@@ -230,7 +230,7 @@ extension BitArray {
     _ range: Range<Int>,
     with newElements: __owned BitArray.SubSequence
   ) {
-    _prepareForReplaceSubrange(range, replacementCount: newElements.count)
+    _prepareForReplaceSubrangeInternal(range, replacementCount: newElements.count)
     _copy(from: newElements, to: range.lowerBound)
     _checkInvariants()
   }
