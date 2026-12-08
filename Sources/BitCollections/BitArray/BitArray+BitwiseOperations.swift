@@ -165,13 +165,13 @@ extension BitArray {
     _checkInvariants()
   }
 
-  public mutating func toggleAll(in range: Range<Int>) {
-    precondition(range.upperBound <= count, "Range out of bounds")
-    guard !range.isEmpty else { return }
+  public mutating func toggleAll(in rangeArgument: Range<Int>) {
+    precondition(rangeArgument.upperBound <= count, "Range out of bounds")
+    guard !rangeArgument.isEmpty else { return }
     _update { handle in
       let words = handle._mutableWords
-      let start = _BitPosition(range.lowerBound)
-      let end = _BitPosition(range.upperBound)
+      let start = _BitPosition(rangeArgument.lowerBound)
+      let end = _BitPosition(rangeArgument.upperBound)
       if start.word == end.word {
         let bits = _Word(from: start.bit, to: end.bit)
         words[start.word].formSymmetricDifference(bits)
