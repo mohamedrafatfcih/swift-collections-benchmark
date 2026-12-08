@@ -64,7 +64,7 @@ extension Deque: Sequence {
 
     @inlinable
     @inline(never)
-    internal mutating func _swapSegment() -> Bool {
+    internal mutating func _swapSegmentInternal() -> Bool {
       assert(_nextSlot == _endSlot)
       return _storage.read { handle in
         let end = handle.endSlot
@@ -84,7 +84,7 @@ extension Deque: Sequence {
     @inlinable
     public mutating func next() -> Element? {
       if _nextSlot == _endSlot {
-        guard _swapSegment() else { return nil }
+        guard _swapSegmentInternal() else { return nil }
       }
       assert(_nextSlot < _endSlot)
       let slot = _nextSlot
