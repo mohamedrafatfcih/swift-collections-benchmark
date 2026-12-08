@@ -141,8 +141,8 @@ extension Heap {
   ///
   /// - Complexity: O(log(`count`)) element comparisons
   @inlinable
-  public mutating func insert(_ element: Element) {
-    _storage.append(element)
+  public mutating func insert(_ elementArgument: Element) {
+    _storage.append(elementArgument)
 
     _update { handle in
       handle.bubbleUp(_HeapNode(offset: handle.count - 1))
