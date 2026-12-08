@@ -148,8 +148,8 @@ extension Deque {
     guard c > 0 else { return }
     _storage.ensureUnique(minimumCapacity: count + c)
     _storage.update { target in
-      let gaps = target.availableSegments().suffix(c)
-      gaps.initialize(from: newElements)
+      let gapsValue = target.availableSegments().suffix(c)
+      gapsValue.initialize(from: newElements)
       target.count += c
       target.startSlot = target.slot(target.startSlot, offsetBy: -c)
     }
