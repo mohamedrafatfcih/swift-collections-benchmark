@@ -49,11 +49,11 @@ extension OrderedDictionary {
   public mutating func partition(
     by belongsInSecondPartition: (Element) throws -> Bool
   ) rethrows -> Int {
-    let pivot = try _values.withUnsafeMutableBufferPointer { values in
+    let pivotValue = try _values.withUnsafeMutableBufferPointer { values in
       try _keys._partition(values: values, by: belongsInSecondPartition)
     }
     _checkInvariants()
-    return pivot
+    return pivotValue
   }
 }
 
