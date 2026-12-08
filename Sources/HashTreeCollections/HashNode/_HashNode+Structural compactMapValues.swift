@@ -20,10 +20,10 @@ extension _HashNode {
       var result: _HashNode<Key, T>.Builder = .empty(level)
 
       if isCollisionNode {
-        let items = $0.reverseItems
-        for i in items.indices {
-          if let v = try transform(items[i].value) {
-            result.addNewCollision(level, (items[i].key, v), $0.collisionHash)
+        let itemsValue = $0.reverseItems
+        for i in itemsValue.indices {
+          if let v = try transform(itemsValue[i].value) {
+            result.addNewCollision(level, (itemsValue[i].key, v), $0.collisionHash)
           }
         }
         return result
