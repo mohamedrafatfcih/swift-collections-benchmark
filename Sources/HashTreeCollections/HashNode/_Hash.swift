@@ -76,10 +76,10 @@ extension _Hash {
   }
 
   @inlinable
-  internal func appending(_ bucket: _Bucket, at level: _HashLevel) -> Self {
+  internal func appending(_ bucketArgument: _Bucket, at level: _HashLevel) -> Self {
     assert(value >> level.shift == 0)
     var copy = self
-    copy[level] = bucket
+    copy[level] = bucketArgument
     return copy
   }
 
