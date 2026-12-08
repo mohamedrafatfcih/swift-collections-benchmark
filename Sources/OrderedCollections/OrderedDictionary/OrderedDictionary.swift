@@ -737,7 +737,7 @@ extension OrderedDictionary {
     if let existingIndex = existingIndex {
       return try body(&_values[existingIndex])
     }
-    _keys._insertNew(key, at: index, in: bucket)
+    _keys._insertNewInternal(key, at: index, in: bucket)
     _values.insert(defaultValue(), at: index)
     return try body(&_values[index])
   }

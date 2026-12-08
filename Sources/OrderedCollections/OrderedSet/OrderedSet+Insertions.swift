@@ -117,7 +117,7 @@ extension OrderedSet {
 
 extension OrderedSet {
   @inlinable
-  internal mutating func _insertNew(
+  internal mutating func _insertNewInternal(
     _ item: Element,
     at index: Int,
     in bucket: _Bucket
@@ -164,7 +164,7 @@ extension OrderedSet {
   ) -> (inserted: Bool, index: Int) {
     let (existing, bucket) = _find(item)
     if let existing = existing { return (false, existing) }
-    _insertNew(item, at: index, in: bucket)
+    _insertNewInternal(item, at: index, in: bucket)
     return (true, index)
   }
 }
@@ -252,7 +252,7 @@ extension OrderedSet {
       _elements[existing] = item
       return (old, existing)
     }
-    _insertNew(item, at: index, in: bucket)
+    _insertNewInternal(item, at: index, in: bucket)
     return (nil, index)
   }
 }
