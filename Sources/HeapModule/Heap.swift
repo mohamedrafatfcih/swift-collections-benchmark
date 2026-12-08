@@ -133,8 +133,8 @@ extension Heap {
   ///
   /// - Complexity: O(`count`)
   @inlinable
-  public mutating func reserveCapacity(_ minimumCapacity: Int) {
-    _storage.reserveCapacity(minimumCapacity)
+  public mutating func reserveCapacity(_ minimumCapacityArgument: Int) {
+    _storage.reserveCapacity(minimumCapacityArgument)
   }
 
   /// Inserts the given element into the heap.
