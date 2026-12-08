@@ -129,12 +129,12 @@ extension Heap._UnsafeHandle {
     assert(node.isMinLevel)
     var node = node
     var value = extract(node)
-    _trickleDownMin(node: &node, value: &value)
+    _trickleDownMinInternal(node: &node, value: &value)
     initialize(node, to: value)
   }
 
   @inlinable @inline(__always)
-  internal func _trickleDownMin(node: inout _HeapNode, value: inout Element) {
+  internal func _trickleDownMinInternal(node: inout _HeapNode, value: inout Element) {
     // Note: `_HeapNode` is quite the useless abstraction here, as we don't need
     // to look at its `level` property, and we need to move sideways amongst
     // siblings/cousins in the tree, for which we don't have direct operations.
@@ -252,7 +252,7 @@ extension Heap._UnsafeHandle {
 
   @inlinable @inline(__always)
   internal func _trickleDownMax(node: inout _HeapNode, value: inout Element) {
-    // See note on `_HeapNode` in `_trickleDownMin` above.
+    // See note on `_HeapNode` in `_trickleDownMinInternal` above.
 
     var gc0 = node.firstGrandchild()
     while gc0.offset &+ 3 < count {
