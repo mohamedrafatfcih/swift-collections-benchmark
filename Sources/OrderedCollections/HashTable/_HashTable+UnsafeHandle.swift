@@ -133,8 +133,8 @@ extension _HashTable.UnsafeHandle {
   /// The buckets form a cycle, so the last bucket is logically followed by the first.
   @inlinable
   @inline(__always)
-  func bucket(after bucket: Bucket) -> Bucket {
-    var offset = bucket.offset + 1
+  func bucket(after bucketArgument: Bucket) -> Bucket {
+    var offset = bucketArgument.offset + 1
     if offset == bucketCount {
       offset = 0
     }
