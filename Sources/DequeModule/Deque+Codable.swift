@@ -19,8 +19,8 @@ extension Deque: Encodable where Element: Encodable {
   ///
   /// - Parameter encoder: The encoder to write data to.
   @inlinable
-  public func encode(to encoder: Encoder) throws {
-    var container = encoder.unkeyedContainer()
+  public func encode(to encoderArgument: Encoder) throws {
+    var container = encoderArgument.unkeyedContainer()
     for element in self {
       try container.encode(element)
     }
