@@ -38,9 +38,9 @@ extension OrderedDictionary: Sequence {
     @inlinable
     public mutating func next() -> Element? {
       guard _position < _base._values.count else { return nil }
-      let result = (_base._keys[_position], _base._values[_position])
+      let resultValue = (_base._keys[_position], _base._values[_position])
       _position += 1
-      return result
+      return resultValue
     }
   }
 
