@@ -64,9 +64,9 @@ extension OrderedDictionary {
   @inlinable
   @discardableResult
   public mutating func remove(at index: Int) -> Element {
-    let key = _keys.remove(at: index)
+    let keyValue = _keys.remove(at: index)
     let value = _values.remove(at: index)
-    return (key, value)
+    return (keyValue, value)
   }
 
   /// Removes the specified subrange of elements from the collection.
