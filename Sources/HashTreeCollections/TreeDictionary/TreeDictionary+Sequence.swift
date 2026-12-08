@@ -26,11 +26,11 @@ extension TreeDictionary: Sequence {
     internal typealias _IteratorHandle = _Node.UnsafeHandle
 
     @usableFromInline
-    internal var _it: _HashTreeIterator
+    internal var _it: _HashTreeIteratorInternal
 
     @inlinable
     internal init(_root: _RawHashNode) {
-      self._it = _HashTreeIterator(root: _root)
+      self._it = _HashTreeIteratorInternal(root: _root)
     }
   }
 

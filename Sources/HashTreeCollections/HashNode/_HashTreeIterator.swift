@@ -12,7 +12,7 @@
 
 @usableFromInline
 @frozen
-internal struct _HashTreeIterator {
+internal struct _HashTreeIteratorInternal {
   @usableFromInline
   internal struct _Opaque {
     internal var ancestorSlots: _AncestorHashSlotsInternal
@@ -63,7 +63,7 @@ internal struct _HashTreeIterator {
   }
 }
 
-extension _HashTreeIterator: IteratorProtocol {
+extension _HashTreeIteratorInternal: IteratorProtocol {
   @inlinable
   internal mutating func next(
   ) -> (node: _UnmanagedHashNode, slot: _HashSlot)? {
@@ -100,7 +100,7 @@ extension _HashTreeIterator: IteratorProtocol {
   }
 }
 
-extension _HashTreeIterator {
+extension _HashTreeIteratorInternal {
   internal mutating func _descend(toChildSlot childSlot: _HashSlot) {
     assert(childSlot < node.childrenEndSlot)
     _o.ancestorSlots[_o.level] = childSlot

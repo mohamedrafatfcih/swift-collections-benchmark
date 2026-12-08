@@ -18,11 +18,11 @@ extension TreeSet: Sequence {
     internal typealias _IteratorHandle = _Node.UnsafeHandle
 
     @usableFromInline
-    internal var _it: _HashTreeIterator
+    internal var _it: _HashTreeIteratorInternal
 
     @inlinable
     internal init(_root: _RawHashNode) {
-      _it = _HashTreeIterator(root: _root)
+      _it = _HashTreeIteratorInternal(root: _root)
     }
 
     /// Advances to the next element and returns it, or `nil` if no next element
