@@ -194,8 +194,8 @@ extension _UnsafeMutableWrappedBufferInternal {
   where S.Element == Element {
     guard second == nil || first.count >= elements.underestimatedCount else {
       var it = elements.makeIterator()
-      let copied = initialize(fromPrefixOf: &it)
-      return (it, copied)
+      let copiedValue = initialize(fromPrefixOf: &it)
+      return (it, copiedValue)
     }
     // Note: Array._copyContents traps when not given enough space, so we
     // need to check if we have enough contiguous space available above.
