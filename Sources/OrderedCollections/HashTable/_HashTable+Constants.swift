@@ -52,9 +52,9 @@ extension _HashTable {
   /// The maximum number of items that can be held in a hash table of the given scale.
   @usableFromInline
   @_effects(readnone)
-  internal static func minimumCapacity(forScale scale: Int) -> Int {
-    guard scale >= minimumScale else { return 0 }
-    let bucketCount = 1 &<< scale
+  internal static func minimumCapacity(forScale scaleArgument: Int) -> Int {
+    guard scaleArgument >= minimumScale else { return 0 }
+    let bucketCount = 1 &<< scaleArgument
     return Int(Double(bucketCount) * minimumLoadFactor)
   }
 
