@@ -112,7 +112,7 @@ extension TreeSet {
     }
 
     // FIXME: Would making this a BitSet of seen positions be better?
-    var seen: _Node = ._emptyNode()
+    var seen: _Node = ._emptyNodeInternal()
     var doneCollecting = false
     var isStrict = false
     var it = other.makeIterator()
@@ -127,7 +127,7 @@ extension TreeSet {
           if isStrict { return true }
           // Stop collecting seen items -- we just need to decide
           // strictness now.
-          seen = ._emptyNode()
+          seen = ._emptyNodeInternal()
           doneCollecting = true
         }
       } else {

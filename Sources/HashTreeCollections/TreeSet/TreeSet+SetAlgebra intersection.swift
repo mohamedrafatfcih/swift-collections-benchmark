@@ -99,7 +99,7 @@ extension TreeSet {
       return self.filter { other.contains($0) }
     }
 
-    var result: _Node = ._emptyNode()
+    var result: _Node = ._emptyNodeInternal()
     for item in other {
       let hash = _Hash(item)
       if let r = self._root.lookup(.top, item, hash) {

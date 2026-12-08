@@ -131,7 +131,7 @@ extension _HashNode.Builder {
     assert(level.isAtRoot && self.level.isAtRoot)
     switch kind {
     case .empty:
-      return ._emptyNode()
+      return ._emptyNodeInternal()
     case .item(let item, let bucket):
       return ._regularNode(item, bucket)
     case .node(let node):
@@ -151,12 +151,12 @@ extension _HashNode {
     assert(level == replacement.level)
     switch replacement.kind {
     case .empty:
-      self = ._emptyNode()
+      self = ._emptyNodeInternal()
     case .node(let n), .collisionNode(let n):
       self = n
     case .item(let item, let bucket):
       guard level.isAtRoot else {
-        self = ._emptyNode()
+        self = ._emptyNodeInternal()
         return item
       }
       self = ._regularNode(item, bucket)

@@ -16,7 +16,7 @@ import InternalCollectionsUtilities
 
 extension _HashNode {
   @inlinable @inline(__always)
-  internal static func _emptyNode() -> _HashNode {
+  internal static func _emptyNodeInternal() -> _HashNode {
     _HashNode(storage: _emptySingleton, count: 0)
   }
 

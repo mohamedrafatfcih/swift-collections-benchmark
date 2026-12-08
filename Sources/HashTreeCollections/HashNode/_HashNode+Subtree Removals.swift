@@ -242,7 +242,7 @@ extension _HashNode {
     count &-= 1
     if let remainder = remainder {
       if hasSingletonChild, !level.isAtRoot {
-        self = ._emptyNode()
+        self = ._emptyNodeInternal()
         return remainder
       }
       // Child to be inlined has already been cleared, so we need to adjust

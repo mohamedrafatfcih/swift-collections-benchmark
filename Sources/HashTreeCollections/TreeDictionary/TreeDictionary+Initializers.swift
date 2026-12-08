@@ -23,7 +23,7 @@ extension TreeDictionary {
   /// - Complexity: O(1)
   @inlinable
   public init() {
-    self.init(_new: ._emptyNode())
+    self.init(_new: ._emptyNodeInternal())
   }
 
   /// Makes a copy of an existing persistent dictionary.

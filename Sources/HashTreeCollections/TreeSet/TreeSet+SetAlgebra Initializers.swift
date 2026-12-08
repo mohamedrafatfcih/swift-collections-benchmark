@@ -23,7 +23,7 @@ extension TreeSet {
   /// - Complexity: O(1)
   @inlinable
   public init() {
-    self.init(_new: ._emptyNode())
+    self.init(_new: ._emptyNodeInternal())
   }
 
   /// Creates a new set from a finite sequence of items.
