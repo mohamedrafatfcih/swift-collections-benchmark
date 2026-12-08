@@ -66,7 +66,7 @@ extension BitArray {
 
 extension BinaryInteger {
   @inlinable
-  internal static func _convert(
+  internal static func _convertInternal(
     _ source: BitArray
   ) -> (value: Self, isNegative: Bool) {
     var value: Self = .zero
@@ -118,7 +118,7 @@ extension BinaryInteger {
   ///     Int8(truncatingIfNeeded: "111100000001" as BitArray) // 1
   @inlinable
   public init(truncatingIfNeeded source: BitArray) {
-    self = Self._convert(source).value
+    self = Self._convertInternal(source).value
   }
 
   /// Creates a new instance from the bits in the given bit array, if the
@@ -167,7 +167,7 @@ extension BinaryInteger {
   ///     Int8(exactly: "11111111111" as BitArray) // -1
   @inlinable
   public init?(exactly source: BitArray) {
-    let (value, isNegative) = Self._convert(source)
+    let (value, isNegative) = Self._convertInternal(source)
     guard isNegative == (value < 0) else { return nil }
     let words = value.words
     var equal = true
