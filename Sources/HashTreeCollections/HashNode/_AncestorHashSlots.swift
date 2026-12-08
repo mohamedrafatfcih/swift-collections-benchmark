@@ -60,9 +60,9 @@ extension _AncestorHashSlotsInternal {
   }
 
   @inlinable @inline(__always)
-  internal func appending(_ slot: _HashSlot, at level: _HashLevel) -> Self {
+  internal func appending(_ slotArgument: _HashSlot, at level: _HashLevel) -> Self {
     var result = self
-    result[level] = slot
+    result[level] = slotArgument
     return result
   }
 
