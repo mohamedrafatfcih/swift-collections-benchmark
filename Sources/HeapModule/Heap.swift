@@ -188,9 +188,9 @@ extension Heap {
 
     if _storage.count > 0 {
       _update { handle in
-        let minNode = _HeapNode.root
-        handle.swapAt(minNode, with: &removed)
-        handle.trickleDownMin(minNode)
+        let minNodeValue = _HeapNode.root
+        handle.swapAt(minNodeValue, with: &removed)
+        handle.trickleDownMin(minNodeValue)
       }
     }
 
