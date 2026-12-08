@@ -177,7 +177,7 @@ extension Heap._UnsafeHandle {
     if c0.offset >= count {
       return // No more descendants to consider.
     }
-    let min = _minDescendant(c0: c0, gc0: gc0)
+    let min = _minDescendantInternal(c0: c0, gc0: gc0)
     guard self[min] < value else {
       return // We're done.
     }
@@ -206,7 +206,7 @@ extension Heap._UnsafeHandle {
   /// This method is an implementation detail of `trickleDownMin`. Do not call
   /// it directly.
   @inlinable
-  internal func _minDescendant(c0: _HeapNode, gc0: _HeapNode) -> _HeapNode {
+  internal func _minDescendantInternal(c0: _HeapNode, gc0: _HeapNode) -> _HeapNode {
     assert(c0.offset < count)
     assert(gc0.offset + 3 >= count)
 
