@@ -369,7 +369,7 @@ extension OrderedDictionary {
     @inline(__always) // https://github.com/apple/swift-collections/issues/164
     _modify {
       var value: Value?
-      let (index, bucket) = _prepareForKeyingModify(key, &value)
+      let (index, bucket) = _prepareForKeyingModifyInternal(key, &value)
       defer {
         _finalizeKeyingModify(key, index, bucket, &value)
       }
@@ -378,7 +378,7 @@ extension OrderedDictionary {
   }
 
   @inlinable
-  internal mutating func _prepareForKeyingModify(
+  internal mutating func _prepareForKeyingModifyInternal(
     _ key: Key,
     _ value: inout Value?
   ) -> (index: Int?, bucket: _HashTable.Bucket) {
