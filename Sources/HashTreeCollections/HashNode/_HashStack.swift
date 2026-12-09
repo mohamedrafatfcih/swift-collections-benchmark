@@ -67,9 +67,7 @@ internal struct _HashStack<Element> {
   @inline(__always)
   internal var capacity: Int { Self.capacity }
 
-  @inlinable
-  @inline(__always)
-  internal var count: Int { Int(truncatingIfNeeded: _count) }
+
 
   @inlinable
   @inline(__always)
@@ -126,4 +124,10 @@ extension _HashStack {
     assert(count > 0)
     return self[_count &- 1]
   }
+}
+
+extension _HashStack {
+  @inlinable
+  @inline(__always)
+  internal var count: Int { Int(truncatingIfNeeded: _count) }
 }
