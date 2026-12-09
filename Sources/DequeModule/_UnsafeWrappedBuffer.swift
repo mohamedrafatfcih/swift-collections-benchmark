@@ -53,8 +53,7 @@ internal struct _UnsafeWrappedBuffer<Element> {
               UnsafeBufferPointer(start: start2, count: count2))
   }
 
-  @inlinable
-  internal var count: Int { first.count + (second?.count ?? 0) }
+
 }
 
 @frozen
@@ -237,4 +236,9 @@ extension _UnsafeMutableWrappedBuffer {
     deinitialize()
     initialize(from: elements)
   }
+}
+
+extension _UnsafeWrappedBuffer {
+  @inlinable
+  internal var count: Int { first.count + (second?.count ?? 0) }
 }
