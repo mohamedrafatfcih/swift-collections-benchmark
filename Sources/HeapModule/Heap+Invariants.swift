@@ -93,4 +93,10 @@ internal struct _HeapNode {
   internal init(offset: Int) {
     self.init(offset: offset, level: Self.level(forOffset: offset))
   }
+
+  @inlinable
+  @inline(__always)
+  internal static func layoutLevel(_ offset: Int) -> Int {
+    (offset &+ 1)._binaryLogarithm()
+  }
 }

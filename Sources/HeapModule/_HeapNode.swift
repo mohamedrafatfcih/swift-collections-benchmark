@@ -34,7 +34,7 @@ extension _HeapNode: CustomStringConvertible {
 extension _HeapNode {
   @inlinable @inline(__always)
   internal static func level(forOffset offset: Int) -> Int {
-    _HeapIndexArithmetic.layoutLevel(offset)
+    _HeapNode.layoutLevel(offset)
   }
 
   @inlinable @inline(__always)
@@ -154,11 +154,7 @@ extension ClosedRange where Bound == _HeapNode {
 
 @usableFromInline
 internal enum _HeapIndexArithmetic {
-  @inlinable
-  @inline(__always)
-  internal static func layoutLevel(_ offset: Int) -> Int {
-    (offset &+ 1)._binaryLogarithm()
-  }
+
 
   @inlinable
   @inline(__always)
