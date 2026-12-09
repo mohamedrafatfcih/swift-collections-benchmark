@@ -15,7 +15,7 @@
 extension _HashLevel {
   @inlinable @inline(__always)
   internal static var limit: Int {
-    (_Hash.bitWidth + _Bitmap.bitWidth - 1) / _Bitmap.bitWidth
+    _HashLevelArithmetic.levelLimit()
   }
 
   @inlinable @inline(__always)
@@ -42,19 +42,19 @@ extension _HashLevel {
 
   @inlinable @inline(__always)
   internal var depth: Int {
-    (Int(bitPattern: shift) + _Bitmap.bitWidth - 1) / _Bitmap.bitWidth
+    _HashLevelArithmetic.levelDepth(shift)
   }
 
   @inlinable @inline(__always)
   internal func descend() -> _HashLevel {
     // FIXME: Consider returning nil when we run out of bits
-    _HashLevel(_shift: _shift &+ Self._step)
+    _HashLevel(_shift: _HashLevelArithmetic.levelIncrement(_shift, Self._step))
   }
 
   @inlinable @inline(__always)
   internal func ascend() -> _HashLevel {
     assert(!isAtRoot)
-    return _HashLevel(_shift: _shift &- Self._step)
+    return _HashLevel(_shift: _HashLevelArithmetic.levelDecrement(_shift, Self._step))
   }
 }
 
@@ -69,5 +69,32 @@ extension _HashLevel: Comparable {
   @inlinable @inline(__always)
   internal static func <(left: Self, right: Self) -> Bool {
     left._shift < right._shift
+  }
+}
+
+@usableFromInline
+internal enum _HashLevelArithmetic {
+  @inlinable
+  @inline(__always)
+  internal static func levelIncrement(_ shift: UInt8, _ step: UInt8) -> UInt8 {
+    shift &+ step
+  }
+
+  @inlinable
+  @inline(__always)
+  internal static func levelDecrement(_ shift: UInt8, _ step: UInt8) -> UInt8 {
+    shift &- step
+  }
+
+  @inlinable
+  @inline(__always)
+  internal static func levelDepth(_ shift: UInt) -> Int {
+    (Int(bitPattern: shift) + _Bitmap.bitWidth - 1) / _Bitmap.bitWidth
+  }
+
+  @inlinable
+  @inline(__always)
+  internal static func levelLimit() -> Int {
+    (_Hash.bitWidth + _Bitmap.bitWidth - 1) / _Bitmap.bitWidth
   }
 }

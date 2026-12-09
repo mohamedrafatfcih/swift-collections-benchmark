@@ -34,24 +34,24 @@ extension _HeapNode: CustomStringConvertible {
 extension _HeapNode {
   @inlinable @inline(__always)
   internal static func level(forOffset offset: Int) -> Int {
-    (offset &+ 1)._binaryLogarithm()
+    _HeapIndexArithmetic.layoutLevel(offset)
   }
 
   @inlinable @inline(__always)
   internal static func firstNode(onLevel level: Int) -> _HeapNode {
     assert(level >= 0)
-    return _HeapNode(offset: (1 &<< level) &- 1, level: level)
+    return _HeapNode(offset: _HeapIndexArithmetic.layoutFirstOffset(level), level: level)
   }
 
   @inlinable @inline(__always)
   internal static func lastNode(onLevel level: Int) -> _HeapNode {
     assert(level >= 0)
-    return _HeapNode(offset: (1 &<< (level &+ 1)) &- 2, level: level)
+    return _HeapNode(offset: _HeapIndexArithmetic.layoutLastOffset(level), level: level)
   }
 
   @inlinable @inline(__always)
   internal static func isMinLevel(_ level: Int) -> Bool {
-    level & 0b1 == 0
+    _HeapIndexArithmetic.layoutIsMinLevel(level)
   }
 }
 
@@ -91,7 +91,7 @@ extension _HeapNode {
   @inlinable @inline(__always)
   internal func parent() -> Self {
     assert(!isRoot)
-    return Self(offset: (offset &- 1) / 2, level: level &- 1)
+    return Self(offset: _HeapIndexArithmetic.parentOffset(offset), level: level &- 1)
   }
 
   /// Returns the grandparent of this index, or `nil` if the index has
@@ -99,29 +99,29 @@ extension _HeapNode {
   @inlinable @inline(__always)
   internal func grandParent() -> Self? {
     guard offset > 2 else { return nil }
-    return Self(offset: (offset &- 3) / 4, level: level &- 2)
+    return Self(offset: _HeapIndexArithmetic.grandparentOffset(offset), level: level &- 2)
   }
 
   /// Returns the left child of this node.
   @inlinable @inline(__always)
   internal func leftChild() -> Self {
-    Self(offset: offset &* 2 &+ 1, level: level &+ 1)
+    Self(offset: _HeapIndexArithmetic.leftChildOffset(offset), level: level &+ 1)
   }
 
   /// Returns the right child of this node.
   @inlinable @inline(__always)
   internal func rightChild() -> Self {
-    Self(offset: offset &* 2 &+ 2, level: level &+ 1)
+    Self(offset: _HeapIndexArithmetic.rightChildOffset(offset), level: level &+ 1)
   }
 
   @inlinable @inline(__always)
   internal func firstGrandchild() -> Self {
-    Self(offset: offset &* 4 &+ 3, level: level &+ 2)
+    Self(offset: _HeapIndexArithmetic.firstGrandchildOffset(offset), level: level &+ 2)
   }
 
   @inlinable @inline(__always)
   internal func lastGrandchild() -> Self {
-    Self(offset: offset &* 4 &+ 6, level: level &+ 2)
+    Self(offset: _HeapIndexArithmetic.lastGrandchildOffset(offset), level: level &+ 2)
   }
 
   @inlinable
@@ -149,5 +149,68 @@ extension ClosedRange where Bound == _HeapNode {
       body(node)
       node.offset &+= 1
     }
+  }
+}
+
+@usableFromInline
+internal enum _HeapIndexArithmetic {
+  @inlinable
+  @inline(__always)
+  internal static func layoutLevel(_ offset: Int) -> Int {
+    (offset &+ 1)._binaryLogarithm()
+  }
+
+  @inlinable
+  @inline(__always)
+  internal static func layoutIsMinLevel(_ level: Int) -> Bool {
+    level & 0b1 == 0
+  }
+
+  @inlinable
+  @inline(__always)
+  internal static func layoutFirstOffset(_ level: Int) -> Int {
+    (1 &<< level) &- 1
+  }
+
+  @inlinable
+  @inline(__always)
+  internal static func layoutLastOffset(_ level: Int) -> Int {
+    (1 &<< (level &+ 1)) &- 2
+  }
+
+  @inlinable
+  @inline(__always)
+  internal static func parentOffset(_ offset: Int) -> Int {
+    (offset &- 1) / 2
+  }
+
+  @inlinable
+  @inline(__always)
+  internal static func grandparentOffset(_ offset: Int) -> Int {
+    (offset &- 3) / 4
+  }
+
+  @inlinable
+  @inline(__always)
+  internal static func leftChildOffset(_ offset: Int) -> Int {
+    offset &* 2 &+ 1
+  }
+
+  @inlinable
+  @inline(__always)
+  internal static func rightChildOffset(_ offset: Int) -> Int {
+    offset &* 2 &+ 2
+  }
+
+  @inlinable
+  @inline(__always)
+  internal static func firstGrandchildOffset(_ offset: Int) -> Int {
+    offset &* 4 &+ 3
+  }
+
+  @inlinable
+  @inline(__always)
+  internal static func lastGrandchildOffset(_ offset: Int) -> Int {
+    offset &* 4 &+ 6
   }
 }

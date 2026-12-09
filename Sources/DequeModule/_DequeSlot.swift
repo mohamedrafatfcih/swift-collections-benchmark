@@ -20,7 +20,7 @@ extension _DequeSlot {
   @inlinable
   @inline(__always)
   internal func advanced(by delta: Int) -> Self {
-    Self(at: position &+ delta)
+    Self(at: _DequeSlotArithmetic.slotOffset(position, delta))
   }
 
   @inlinable
@@ -58,4 +58,13 @@ extension Range where Bound == _DequeSlot {
   @inlinable
   @inline(__always)
   internal var _count: Int { upperBound.position - lowerBound.position }
+}
+
+@usableFromInline
+internal enum _DequeSlotArithmetic {
+  @inlinable
+  @inline(__always)
+  internal static func slotOffset(_ position: Int, _ delta: Int) -> Int {
+    position &+ delta
+  }
 }

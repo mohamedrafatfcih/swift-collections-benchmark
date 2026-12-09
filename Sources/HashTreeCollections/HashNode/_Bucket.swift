@@ -28,7 +28,7 @@ extension _Bucket {
   static var bitWidth: Int { _Bitmap.capacity.trailingZeroBitCount }
 
   @inlinable @inline(__always)
-  static var bitMask: UInt { UInt(bitPattern: _Bitmap.capacity) &- 1 }
+  static var bitMask: UInt { _BucketArithmetic.bucketMask() }
 
   @inlinable @inline(__always)
   static var invalid: _Bucket { _Bucket(_value: .max) }
@@ -55,5 +55,14 @@ extension _Bucket: CustomStringConvertible {
   @usableFromInline
   internal var description: String {
     String(_value, radix: _Bitmap.capacity)
+  }
+}
+
+@usableFromInline
+internal enum _BucketArithmetic {
+  @inlinable
+  @inline(__always)
+  internal static func bucketMask() -> UInt {
+    UInt(bitPattern: _Bitmap.capacity) &- 1
   }
 }

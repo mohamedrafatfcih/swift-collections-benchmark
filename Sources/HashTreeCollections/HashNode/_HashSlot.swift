@@ -20,7 +20,7 @@ extension _HashSlot {
 extension _HashSlot {
   @inlinable @inline(__always)
   internal var value: Int {
-    Int(truncatingIfNeeded: _value)
+    _HashSlotArithmetic.slotValue(_value)
   }
 }
 
@@ -56,7 +56,7 @@ extension _HashSlot: Strideable {
   @inlinable @inline(__always)
   internal func advanced(by n: Int) -> _HashSlot {
     assert(n >= 0 || value + n >= 0)
-    return _HashSlot(_value &+ UInt32(truncatingIfNeeded: n))
+    return _HashSlot(_HashSlotArithmetic.slotAdvance(_value, n))
   }
 
   @inlinable @inline(__always)
@@ -72,12 +72,39 @@ extension _HashSlot {
   @inlinable @inline(__always)
   internal func next() -> _HashSlot {
     assert(_value < .max)
-    return _HashSlot(_value &+ 1)
+    return _HashSlot(_HashSlotArithmetic.slotIncrement(_value))
   }
 
   @inlinable @inline(__always)
   internal func previous() -> _HashSlot {
     assert(_value > 0)
-    return _HashSlot(_value &- 1)
+    return _HashSlot(_HashSlotArithmetic.slotDecrement(_value))
+  }
+}
+
+@usableFromInline
+internal enum _HashSlotArithmetic {
+  @inlinable
+  @inline(__always)
+  internal static func slotAdvance(_ value: UInt32, _ delta: Int) -> UInt32 {
+    value &+ UInt32(truncatingIfNeeded: delta)
+  }
+
+  @inlinable
+  @inline(__always)
+  internal static func slotIncrement(_ value: UInt32) -> UInt32 {
+    value &+ 1
+  }
+
+  @inlinable
+  @inline(__always)
+  internal static func slotDecrement(_ value: UInt32) -> UInt32 {
+    value &- 1
+  }
+
+  @inlinable
+  @inline(__always)
+  internal static func slotValue(_ value: UInt32) -> Int {
+    Int(truncatingIfNeeded: value)
   }
 }
