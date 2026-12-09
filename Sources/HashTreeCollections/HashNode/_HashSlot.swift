@@ -10,36 +10,7 @@
 //
 //===----------------------------------------------------------------------===//
 
-/// Identifies a position within a contiguous storage region within a hash tree
-/// node. Hash tree nodes have two storage regions, one for items and one for
-/// children; the same `_HashSlot` type is used to refer to positions within both.
-///
-/// We use the term "slot" to refer to internal storage entries, to avoid
-/// confusion with terms that sometimes appear in public API, such as
-/// "index", "position" or "offset".
-@usableFromInline
-@frozen
-internal struct _HashSlot {
-  @usableFromInline
-  internal var _value: UInt32
 
-  @inlinable @inline(__always)
-  internal init(_ value: UInt32) {
-    self._value = value
-  }
-
-  @inlinable @inline(__always)
-  internal init(_ value: UInt) {
-    assert(value <= UInt32.max)
-    self._value = UInt32(truncatingIfNeeded: value)
-  }
-
-  @inlinable @inline(__always)
-  internal init(_ value: Int) {
-    assert(value >= 0 && value <= UInt32.max)
-    self._value = UInt32(truncatingIfNeeded: value)
-  }
-}
 
 extension _HashSlot {
   @inlinable @inline(__always)
