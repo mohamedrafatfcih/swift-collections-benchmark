@@ -99,7 +99,7 @@ extension _HeapNode {
   @inlinable @inline(__always)
   internal func grandParent() -> Self? {
     guard offset > 2 else { return nil }
-    return Self(offset: _HeapIndexArithmetic.grandparentOffset(offset), level: level &- 2)
+    return Self(offset: _HeapIndexArithmetic.Grandparent.grandparentOffset(offset), level: level &- 2)
   }
 
   /// Returns the left child of this node.
@@ -165,11 +165,8 @@ internal enum _HeapIndexArithmetic {
   @usableFromInline
   internal typealias Parent = _HeapParentOffset
 
-  @inlinable
-  @inline(__always)
-  internal static func grandparentOffset(_ offset: Int) -> Int {
-    (offset &- 3) / 4
-  }
+  @usableFromInline
+  internal typealias Grandparent = _HeapGrandparentOffset
 
   @inlinable
   @inline(__always)
@@ -202,5 +199,14 @@ internal enum _HeapParentOffset {
   @inline(__always)
   internal static func parentOffset(_ offset: Int) -> Int {
     (offset &- 1) / 2
+  }
+}
+
+@usableFromInline
+internal enum _HeapGrandparentOffset {
+  @inlinable
+  @inline(__always)
+  internal static func grandparentOffset(_ offset: Int) -> Int {
+    (offset &- 3) / 4
   }
 }
