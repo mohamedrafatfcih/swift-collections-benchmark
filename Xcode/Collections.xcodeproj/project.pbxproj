@@ -70,7 +70,7 @@
 		7DE9204029CA70F3004483EB /* OrderedSet+Partial SetAlgebra isStrictSuperset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91EA929CA70F3004483EB /* OrderedSet+Partial SetAlgebra isStrictSuperset.swift */; };
 		7DE9204129CA70F3004483EB /* _UnsafeBitset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91EAB29CA70F3004483EB /* _UnsafeBitset.swift */; };
 		7DE9204229CA70F3004483EB /* _HashTable+UnsafeHandle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91EAD29CA70F3004483EB /* _HashTable+UnsafeHandle.swift */; };
-		7DE9204329CA70F3004483EB /* _HashTable+Bucket.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91EAE29CA70F3004483EB /* _HashTable+Bucket.swift */; };
+		7DE9204329CA70F3004483EB /* _HashTable+Bucket+Implementation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91EAE29CA70F3004483EB /* _HashTable+Bucket+Implementation.swift */; };
 		7DE9204429CA70F3004483EB /* _HashTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91EAF29CA70F3004483EB /* _HashTable.swift */; };
 		7DE9204529CA70F3004483EB /* _HashTable+Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91EB029CA70F3004483EB /* _HashTable+Constants.swift */; };
 		7DE9204629CA70F3004483EB /* _Hashtable+Header.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91EB129CA70F3004483EB /* _Hashtable+Header.swift */; };
@@ -508,7 +508,7 @@
 		7DE91EA929CA70F3004483EB /* OrderedSet+Partial SetAlgebra isStrictSuperset.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "OrderedSet+Partial SetAlgebra isStrictSuperset.swift"; sourceTree = "<group>"; };
 		7DE91EAB29CA70F3004483EB /* _UnsafeBitset.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = _UnsafeBitset.swift; sourceTree = "<group>"; };
 		7DE91EAD29CA70F3004483EB /* _HashTable+UnsafeHandle.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "_HashTable+UnsafeHandle.swift"; sourceTree = "<group>"; };
-		7DE91EAE29CA70F3004483EB /* _HashTable+Bucket.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "_HashTable+Bucket.swift"; sourceTree = "<group>"; };
+		7DE91EAE29CA70F3004483EB /* _HashTable+Bucket+Implementation.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "_HashTable+Bucket+Implementation.swift"; sourceTree = "<group>"; };
 		7DE91EAF29CA70F3004483EB /* _HashTable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = _HashTable.swift; sourceTree = "<group>"; };
 		7DE91EB029CA70F3004483EB /* _HashTable+Constants.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "_HashTable+Constants.swift"; sourceTree = "<group>"; };
 		7DE91EB129CA70F3004483EB /* _Hashtable+Header.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "_Hashtable+Header.swift"; sourceTree = "<group>"; };
@@ -1040,7 +1040,7 @@
 			isa = PBXGroup;
 			children = (
 				7DE91EAF29CA70F3004483EB /* _HashTable.swift */,
-				7DE91EAE29CA70F3004483EB /* _HashTable+Bucket.swift */,
+				7DE91EAE29CA70F3004483EB /* _HashTable+Bucket+Implementation.swift */,
 				7DE91EB429CA70F3004483EB /* _HashTable+BucketIterator.swift */,
 				7DE91EB029CA70F3004483EB /* _HashTable+Constants.swift */,
 				7DE91EB329CA70F3004483EB /* _HashTable+CustomStringConvertible.swift */,
@@ -1993,7 +1993,7 @@
 				7DE9209A29CA70F4004483EB /* Rope+Append.swift in Sources */,
 				7DE9203F29CA70F3004483EB /* OrderedSet+Partial SetAlgebra isDisjoint.swift in Sources */,
 				7DE9208629CA70F4004483EB /* BigString+LosslessStringConvertible.swift in Sources */,
-				7DE9204329CA70F3004483EB /* _HashTable+Bucket.swift in Sources */,
+				7DE9204329CA70F3004483EB /* _HashTable+Bucket+Implementation.swift in Sources */,
 				7DE9216A29CA70F4004483EB /* TreeDictionary.swift in Sources */,
 				7DEBDB9D29CCE73D00ADC226 /* Collections.swift in Sources */,
 				7DE9215C29CA70F4004483EB /* _Bitmap.swift in Sources */,

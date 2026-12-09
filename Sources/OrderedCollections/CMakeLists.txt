@@ -25,7 +25,7 @@ endif()
 
 target_sources(${module_name} PRIVATE
   "HashTable/_HashTable.swift"
-  "HashTable/_HashTable+Bucket.swift"
+  "HashTable/_HashTable+Bucket+Implementation.swift"
   "HashTable/_HashTable+BucketIterator.swift"
   "HashTable/_HashTable+Constants.swift"
   "HashTable/_HashTable+CustomStringConvertible.swift"
