@@ -75,7 +75,7 @@
 		7DE9204529CA70F3004483EB /* _HashTable+Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91EB029CA70F3004483EB /* _HashTable+Constants.swift */; };
 		7DE9204629CA70F3004483EB /* _Hashtable+Header.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91EB129CA70F3004483EB /* _Hashtable+Header.swift */; };
 		7DE9204729CA70F3004483EB /* _HashTable+Testing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91EB229CA70F3004483EB /* _HashTable+Testing.swift */; };
-		7DE9204829CA70F3004483EB /* _HashTable+CustomStringConvertible.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91EB329CA70F3004483EB /* _HashTable+CustomStringConvertible.swift */; };
+		7DE9204829CA70F3004483EB /* _HashTable+CustomStringConvertible+Implementation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91EB329CA70F3004483EB /* _HashTable+CustomStringConvertible+Implementation.swift */; };
 		7DE9204929CA70F3004483EB /* _HashTable+BucketIterator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91EB429CA70F3004483EB /* _HashTable+BucketIterator.swift */; };
 		7DE9204B29CA70F3004483EB /* _DequeBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91EB729CA70F3004483EB /* _DequeBuffer.swift */; };
 		7DE9204C29CA70F3004483EB /* Deque+Collection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91EB829CA70F3004483EB /* Deque+Collection.swift */; };
@@ -513,7 +513,7 @@
 		7DE91EB029CA70F3004483EB /* _HashTable+Constants.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "_HashTable+Constants.swift"; sourceTree = "<group>"; };
 		7DE91EB129CA70F3004483EB /* _Hashtable+Header.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "_Hashtable+Header.swift"; sourceTree = "<group>"; };
 		7DE91EB229CA70F3004483EB /* _HashTable+Testing.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "_HashTable+Testing.swift"; sourceTree = "<group>"; };
-		7DE91EB329CA70F3004483EB /* _HashTable+CustomStringConvertible.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "_HashTable+CustomStringConvertible.swift"; sourceTree = "<group>"; };
+		7DE91EB329CA70F3004483EB /* _HashTable+CustomStringConvertible+Implementation.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "_HashTable+CustomStringConvertible+Implementation.swift"; sourceTree = "<group>"; };
 		7DE91EB429CA70F3004483EB /* _HashTable+BucketIterator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "_HashTable+BucketIterator.swift"; sourceTree = "<group>"; };
 		7DE91EB529CA70F3004483EB /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
 		7DE91EB729CA70F3004483EB /* _DequeBuffer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = _DequeBuffer.swift; sourceTree = "<group>"; };
@@ -1043,7 +1043,7 @@
 				7DE91EAE29CA70F3004483EB /* _HashTable+Bucket+Implementation.swift */,
 				7DE91EB429CA70F3004483EB /* _HashTable+BucketIterator.swift */,
 				7DE91EB029CA70F3004483EB /* _HashTable+Constants.swift */,
-				7DE91EB329CA70F3004483EB /* _HashTable+CustomStringConvertible.swift */,
+				7DE91EB329CA70F3004483EB /* _HashTable+CustomStringConvertible+Implementation.swift */,
 				7DE91EB129CA70F3004483EB /* _Hashtable+Header.swift */,
 				7DE91EB229CA70F3004483EB /* _HashTable+Testing.swift */,
 				7DE91EAD29CA70F3004483EB /* _HashTable+UnsafeHandle.swift */,
@@ -2226,7 +2226,7 @@
 				7DE9207829CA70F4004483EB /* BigString+Append.swift in Sources */,
 				7DE9217F29CA70F4004483EB /* _HeapNode.swift in Sources */,
 				7DE9202929CA70F3004483EB /* OrderedSet+Codable.swift in Sources */,
-				7DE9204829CA70F3004483EB /* _HashTable+CustomStringConvertible.swift in Sources */,
+				7DE9204829CA70F3004483EB /* _HashTable+CustomStringConvertible+Implementation.swift in Sources */,
 				7DE9213029CA70F4004483EB /* TreeSet+SetAlgebra isSuperset.swift in Sources */,
 				7DE9217529CA70F4004483EB /* TreeDictionary+MapValues.swift in Sources */,
 				7DE9206C29CA70F4004483EB /* BigString+Chunk.swift in Sources */,

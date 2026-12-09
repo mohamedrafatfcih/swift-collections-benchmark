@@ -28,7 +28,7 @@ target_sources(${module_name} PRIVATE
   "HashTable/_HashTable+Bucket+Implementation.swift"
   "HashTable/_HashTable+BucketIterator.swift"
   "HashTable/_HashTable+Constants.swift"
-  "HashTable/_HashTable+CustomStringConvertible.swift"
+  "HashTable/_HashTable+CustomStringConvertible+Implementation.swift"
   "HashTable/_Hashtable+Header.swift"
   "HashTable/_HashTable+Testing.swift"
   "HashTable/_HashTable+UnsafeHandle.swift"
