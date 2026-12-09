@@ -28,5 +28,5 @@ target_sources(${module_name} PRIVATE
   "Heap.swift"
   "Heap+Descriptions.swift"
   "Heap+ExpressibleByArrayLiteral+Implementation.swift"
-  "Heap+Invariants.swift"
+  "Heap+Invariants+Implementation.swift"
   "Heap+UnsafeHandle.swift")

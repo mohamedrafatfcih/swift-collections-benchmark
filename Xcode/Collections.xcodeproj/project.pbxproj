@@ -312,7 +312,7 @@
 		7DE9217729CA70F4004483EB /* TreeDictionary+Keys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE9200129CA70F3004483EB /* TreeDictionary+Keys.swift */; };
 		7DE9217929CA70F4004483EB /* Heap+UnsafeHandle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE9200429CA70F3004483EB /* Heap+UnsafeHandle.swift */; };
 		7DE9217A29CA70F4004483EB /* Heap+Descriptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE9200529CA70F3004483EB /* Heap+Descriptions.swift */; };
-		7DE9217B29CA70F4004483EB /* Heap+Invariants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE9200629CA70F3004483EB /* Heap+Invariants.swift */; };
+		7DE9217B29CA70F4004483EB /* Heap+Invariants+Implementation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE9200629CA70F3004483EB /* Heap+Invariants+Implementation.swift */; };
 		7DE9217D29CA70F4004483EB /* Heap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE9200829CA70F3004483EB /* Heap.swift */; };
 		7DE9217E29CA70F4004483EB /* Heap+ExpressibleByArrayLiteral+Implementation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE9200929CA70F3004483EB /* Heap+ExpressibleByArrayLiteral+Implementation.swift */; };
 		7DE9217F29CA70F4004483EB /* _HeapNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE9200A29CA70F3004483EB /* _HeapNode.swift */; };
@@ -762,7 +762,7 @@
 		7DE9200329CA70F3004483EB /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
 		7DE9200429CA70F3004483EB /* Heap+UnsafeHandle.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Heap+UnsafeHandle.swift"; sourceTree = "<group>"; };
 		7DE9200529CA70F3004483EB /* Heap+Descriptions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Heap+Descriptions.swift"; sourceTree = "<group>"; };
-		7DE9200629CA70F3004483EB /* Heap+Invariants.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Heap+Invariants.swift"; sourceTree = "<group>"; };
+		7DE9200629CA70F3004483EB /* Heap+Invariants+Implementation.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Heap+Invariants+Implementation.swift"; sourceTree = "<group>"; };
 		7DE9200729CA70F3004483EB /* HeapModule.docc */ = {isa = PBXFileReference; lastKnownFileType = folder.documentationcatalog; path = HeapModule.docc; sourceTree = "<group>"; };
 		7DE9200829CA70F3004483EB /* Heap.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Heap.swift; sourceTree = "<group>"; };
 		7DE9200929CA70F3004483EB /* Heap+ExpressibleByArrayLiteral+Implementation.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Heap+ExpressibleByArrayLiteral+Implementation.swift"; sourceTree = "<group>"; };
@@ -1494,7 +1494,7 @@
 				7DE9200829CA70F3004483EB /* Heap.swift */,
 				7DE9200529CA70F3004483EB /* Heap+Descriptions.swift */,
 				7DE9200929CA70F3004483EB /* Heap+ExpressibleByArrayLiteral+Implementation.swift */,
-				7DE9200629CA70F3004483EB /* Heap+Invariants.swift */,
+				7DE9200629CA70F3004483EB /* Heap+Invariants+Implementation.swift */,
 				7DE9200429CA70F3004483EB /* Heap+UnsafeHandle.swift */,
 				7DE9200329CA70F3004483EB /* CMakeLists.txt */,
 				7DE9200729CA70F3004483EB /* HeapModule.docc */,
@@ -2100,7 +2100,7 @@
 				7DE9206E29CA70F4004483EB /* BigString+Chunk+Splitting.swift in Sources */,
 				7DE920D829CA70F4004483EB /* BitSet+SetAlgebra subtracting.swift in Sources */,
 				7DE9209E29CA70F4004483EB /* Rope+ForEachWhile.swift in Sources */,
-				7DE9217B29CA70F4004483EB /* Heap+Invariants.swift in Sources */,
+				7DE9217B29CA70F4004483EB /* Heap+Invariants+Implementation.swift in Sources */,
 				7DE9212F29CA70F4004483EB /* TreeSet+SetAlgebra formIntersection.swift in Sources */,
 				7DE920A329CA70F4004483EB /* Rope+Index.swift in Sources */,
 				7DE9207329CA70F4004483EB /* BigString+RemoveSubrange.swift in Sources */,
