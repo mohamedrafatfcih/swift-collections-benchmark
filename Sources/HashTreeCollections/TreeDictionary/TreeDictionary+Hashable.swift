@@ -17,7 +17,7 @@ extension TreeDictionary: Hashable where Value: Hashable {
   /// Complexity: O(`count`)
   @inlinable
   public func hash(into hasher: inout Hasher) {
-    var commutativeHash = 0
+    var commutativeHash: Int = 0
     for (key, value) in self {
       var elementHasher = hasher
       elementHasher.combine(key)
