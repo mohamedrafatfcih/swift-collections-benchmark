@@ -106,3 +106,17 @@ public struct Deque<Element> {
 }
 
 extension Deque: @unchecked Sendable where Element: Sendable {}
+
+@usableFromInline
+@frozen
+internal struct _DequeSlot {
+  @usableFromInline
+  internal var position: Int
+
+  @inlinable
+  @inline(__always)
+  init(at position: Int) {
+    assert(position >= 0)
+    self.position = position
+  }
+}
