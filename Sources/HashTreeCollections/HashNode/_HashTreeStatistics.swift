@@ -57,10 +57,7 @@ public struct _HashTreeStatistics {
 
 
 
-  public var averageNodeSize: Double {
-    guard nodeCount > 0 else { return 0 }
-    return Double(capacityBytes) / Double(nodeCount)
-  }
+
 
   /// The average number of keys that need to be compared within the tree
   /// to find a member item. This is exactly 1 unless the tree contains hash
@@ -135,5 +132,12 @@ extension _HashTreeStatistics {
   public var memoryEfficiency: Double {
     guard grossBytes > 0 else { return 1 }
     return Double(itemBytes) / Double(grossBytes)
+  }
+}
+
+extension _HashTreeStatistics {
+  public var averageNodeSize: Double {
+    guard nodeCount > 0 else { return 0 }
+    return Double(capacityBytes) / Double(nodeCount)
   }
 }
