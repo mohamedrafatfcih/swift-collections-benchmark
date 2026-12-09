@@ -296,12 +296,7 @@ public struct OrderedSet<Element> where Element: Hashable
     self._elements = _uniqueElements
   }
 
-  @inlinable
-  @inline(__always)
-  internal var _table: _HashTable? {
-    get { __storage.map { _HashTable($0) } }
-    set { __storage = newValue?._storage }
-  }
+
 }
 
 extension OrderedSet {
@@ -563,5 +558,14 @@ extension OrderedSet {
       }
       return self._extractSubset(using: bitset)
     }
+  }
+}
+
+extension OrderedSet {
+  @inlinable
+  @inline(__always)
+  internal var _table: _HashTable? {
+    get { __storage.map { _HashTable($0) } }
+    set { __storage = newValue?._storage }
   }
 }
