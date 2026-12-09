@@ -42,7 +42,7 @@ target_sources(${module_name} PRIVATE
   "HashNode/_HashNode+Structural filter.swift"
   "HashNode/_HashNode+Structural intersection.swift"
   "HashNode/_HashNode+Structural isDisjoint.swift"
-  "HashNode/_HashNode+Structural isEqualSet.swift"
+  "HashNode/_HashNode+Structural isEqualSet+Implementation.swift"
   "HashNode/_HashNode+Structural isSubset.swift"
   "HashNode/_HashNode+Structural mapValues.swift"
   "HashNode/_HashNode+Structural merge.swift"

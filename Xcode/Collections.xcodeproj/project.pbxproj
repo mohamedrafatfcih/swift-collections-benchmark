@@ -263,7 +263,7 @@
 		7DE9214629CA70F4004483EB /* _HashSlot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91FCF29CA70F3004483EB /* _HashSlot.swift */; };
 		7DE9214729CA70F4004483EB /* _HashNode+Primitive Replacement+Implementation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91FD029CA70F3004483EB /* _HashNode+Primitive Replacement+Implementation.swift */; };
 		7DE9214829CA70F4004483EB /* _HashNode+Primitive Removals.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91FD129CA70F3004483EB /* _HashNode+Primitive Removals.swift */; };
-		7DE9214929CA70F4004483EB /* _HashNode+Structural isEqualSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91FD229CA70F3004483EB /* _HashNode+Structural isEqualSet.swift */; };
+		7DE9214929CA70F4004483EB /* _HashNode+Structural isEqualSet+Implementation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91FD229CA70F3004483EB /* _HashNode+Structural isEqualSet+Implementation.swift */; };
 		7DE9214A29CA70F4004483EB /* _HashNode+Subtree Insertions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91FD329CA70F3004483EB /* _HashNode+Subtree Insertions.swift */; };
 		7DE9214B29CA70F4004483EB /* _HashTreeStatistics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91FD429CA70F3004483EB /* _HashTreeStatistics.swift */; };
 		7DE9214C29CA70F4004483EB /* _HashNode+Primitive Insertions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91FD529CA70F3004483EB /* _HashNode+Primitive Insertions.swift */; };
@@ -712,7 +712,7 @@
 		7DE91FCF29CA70F3004483EB /* _HashSlot.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = _HashSlot.swift; sourceTree = "<group>"; };
 		7DE91FD029CA70F3004483EB /* _HashNode+Primitive Replacement+Implementation.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "_HashNode+Primitive Replacement+Implementation.swift"; sourceTree = "<group>"; };
 		7DE91FD129CA70F3004483EB /* _HashNode+Primitive Removals.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "_HashNode+Primitive Removals.swift"; sourceTree = "<group>"; };
-		7DE91FD229CA70F3004483EB /* _HashNode+Structural isEqualSet.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "_HashNode+Structural isEqualSet.swift"; sourceTree = "<group>"; };
+		7DE91FD229CA70F3004483EB /* _HashNode+Structural isEqualSet+Implementation.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "_HashNode+Structural isEqualSet+Implementation.swift"; sourceTree = "<group>"; };
 		7DE91FD329CA70F3004483EB /* _HashNode+Subtree Insertions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "_HashNode+Subtree Insertions.swift"; sourceTree = "<group>"; };
 		7DE91FD429CA70F3004483EB /* _HashTreeStatistics.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = _HashTreeStatistics.swift; sourceTree = "<group>"; };
 		7DE91FD529CA70F3004483EB /* _HashNode+Primitive Insertions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "_HashNode+Primitive Insertions.swift"; sourceTree = "<group>"; };
@@ -1441,7 +1441,7 @@
 				7DE91FD629CA70F3004483EB /* _HashNode+Structural filter.swift */,
 				7DE91FEE29CA70F3004483EB /* _HashNode+Structural intersection.swift */,
 				7DE91FE929CA70F3004483EB /* _HashNode+Structural isDisjoint.swift */,
-				7DE91FD229CA70F3004483EB /* _HashNode+Structural isEqualSet.swift */,
+				7DE91FD229CA70F3004483EB /* _HashNode+Structural isEqualSet+Implementation.swift */,
 				7DE91FE229CA70F3004483EB /* _HashNode+Structural isSubset.swift */,
 				7DE91FE429CA70F3004483EB /* _HashNode+Structural mapValues.swift */,
 				7DE91FEA29CA70F3004483EB /* _HashNode+Structural merge.swift */,
@@ -2161,7 +2161,7 @@
 				7DE9216C29CA70F4004483EB /* TreeDictionary+Descriptions.swift in Sources */,
 				7DE920A229CA70F4004483EB /* Rope+RemoveSubrange.swift in Sources */,
 				7DE920C729CA70F4004483EB /* BitSet+ExpressibleByArrayLiteral.swift in Sources */,
-				7DE9214929CA70F4004483EB /* _HashNode+Structural isEqualSet.swift in Sources */,
+				7DE9214929CA70F4004483EB /* _HashNode+Structural isEqualSet+Implementation.swift in Sources */,
 				7DE9206729CA70F4004483EB /* BigString+Builder.swift in Sources */,
 				7DE9208B29CA70F4004483EB /* RopeMetric.swift in Sources */,
 				7DE9205A29CA70F3004483EB /* Deque+Extras.swift in Sources */,
