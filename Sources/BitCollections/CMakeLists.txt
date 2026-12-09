@@ -30,7 +30,7 @@ target_sources(${module_name} PRIVATE
   "BitArray/BitArray+Collection.swift"
   "BitArray/BitArray+Copy.swift"
   "BitArray/BitArray+CustomReflectable+Implementation.swift"
-  "BitArray/BitArray+Descriptions.swift"
+  "BitArray/BitArray+Descriptions+Implementation.swift"
   "BitArray/BitArray+Equatable.swift"
   "BitArray/BitArray+ExpressibleByArrayLiteral.swift"
   "BitArray/BitArray+ExpressibleByStringLiteral.swift"
