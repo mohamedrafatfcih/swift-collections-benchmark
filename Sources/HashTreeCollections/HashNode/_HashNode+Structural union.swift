@@ -170,7 +170,7 @@ extension _HashNode {
               child2: other.mapValuesToVoid(), r.collisionHash)
             return (true, node)
           }
-          var copied = false
+          var copied: Bool = false
           var node = self.mapValuesToVoid()
           let litems = l.reverseItems
           for rs: _HashSlot in stride(from: .zero, to: r.itemsEndSlot, by: 1) {
