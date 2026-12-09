@@ -28,7 +28,7 @@ extension Array where Element == _Word {
       return
     }
     assert(_Word.capacity == 32, "Unsupported platform")
-    var first = true
+    var first: Bool = true
     var w: UInt64 = 0
     for word in self {
       if first {
