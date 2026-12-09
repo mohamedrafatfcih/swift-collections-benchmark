@@ -119,4 +119,10 @@ internal struct _DequeSlot {
     assert(position >= 0)
     self.position = position
   }
+
+  @inlinable
+  @inline(__always)
+  internal static func slotOffset(_ position: Int, _ delta: Int) -> Int {
+    position &+ delta
+  }
 }
