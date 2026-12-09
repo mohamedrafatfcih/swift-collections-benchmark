@@ -99,11 +99,7 @@ internal struct _HashStack<Element> {
 
 
 
-  @inlinable
-  mutating func peek() -> Element {
-    assert(count > 0)
-    return self[_count &- 1]
-  }
+
 }
 
 extension _HashStack {
@@ -120,6 +116,14 @@ extension _HashStack {
   mutating func pop() -> Element {
     assert(_count > 0)
     defer { _count &-= 1 }
+    return self[_count &- 1]
+  }
+}
+
+extension _HashStack {
+  @inlinable
+  mutating func peek() -> Element {
+    assert(count > 0)
     return self[_count &- 1]
   }
 }
