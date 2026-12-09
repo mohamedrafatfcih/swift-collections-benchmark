@@ -121,7 +121,7 @@ extension _HeapNode {
 
   @inlinable @inline(__always)
   internal func lastGrandchild() -> Self {
-    Self(offset: _HeapIndexArithmetic.lastGrandchildOffset(offset), level: level &+ 2)
+    Self(offset: _HeapIndexArithmetic.LastGrandchild.lastGrandchildOffset(offset), level: level &+ 2)
   }
 
   @inlinable
@@ -177,11 +177,8 @@ internal enum _HeapIndexArithmetic {
   @usableFromInline
   internal typealias FirstGrandchild = _HeapFirstGrandchildOffset
 
-  @inlinable
-  @inline(__always)
-  internal static func lastGrandchildOffset(_ offset: Int) -> Int {
-    offset &* 4 &+ 6
-  }
+  @usableFromInline
+  internal typealias LastGrandchild = _HeapLastGrandchildOffset
 }
 
 @usableFromInline
@@ -226,5 +223,14 @@ internal enum _HeapFirstGrandchildOffset {
   @inline(__always)
   internal static func firstGrandchildOffset(_ offset: Int) -> Int {
     offset &* 4 &+ 3
+  }
+}
+
+@usableFromInline
+internal enum _HeapLastGrandchildOffset {
+  @inlinable
+  @inline(__always)
+  internal static func lastGrandchildOffset(_ offset: Int) -> Int {
+    offset &* 4 &+ 6
   }
 }
