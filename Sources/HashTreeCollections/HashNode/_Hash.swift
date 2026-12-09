@@ -93,3 +93,18 @@ extension _Hash {
     return v1 == v2
   }
 }
+
+/// Identifies an entry in the hash table inside a node.
+/// (Internally, a number between 0 and 31.)
+@usableFromInline
+@frozen
+internal struct _Bucket {
+  @usableFromInline
+  internal var _value: UInt8
+
+  @inlinable @inline(__always)
+  internal init(_value: UInt8) {
+    assert(_value < _Bitmap.capacity || _value == .max)
+    self._value = _value
+  }
+}
