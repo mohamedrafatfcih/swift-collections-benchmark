@@ -54,11 +54,7 @@ public struct _HashTreeStatistics {
   /// by node headers and Swift's object headers.
   public internal(set) var grossBytes: Int = 0
 
-  /// The average level of an item within this tree.
-  public var averageItemDepth: Double {
-    guard nodeCount > 0 else { return 0 }
-    return Double(_sumItemDepth) / Double(itemCount)
-  }
+
   /// An estimate of how efficiently this data structure manages memory.
   /// This is a value between 0 and 1 -- the ratio between how much space
   /// the actual stored data occupies and the overall number of bytes allocated
@@ -127,5 +123,13 @@ extension _HashNode {
         child.gatherStatistics(level.descend(), &stats)
       }
     }
+  }
+}
+
+extension _HashTreeStatistics {
+  /// The average level of an item within this tree.
+  public var averageItemDepth: Double {
+    guard nodeCount > 0 else { return 0 }
+    return Double(_sumItemDepth) / Double(itemCount)
   }
 }
