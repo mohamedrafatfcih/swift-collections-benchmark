@@ -170,7 +170,7 @@ extension _UnsafeMutableWrappedBufferInternal {
     fromPrefixOf iterator: inout I
   ) -> Int
   where I.Element == Element {
-    var copied = 0
+    var copied: Int = 0
     var gap = first
     var wrapped = false
     while true {
