@@ -139,4 +139,10 @@ internal struct _HashLevel {
     assert(depth > 0 && depth < _HashLevel.limit)
     self.init(shift: UInt(bitPattern: depth * _Bitmap.bitWidth))
   }
+
+  @inlinable
+  @inline(__always)
+  internal static func levelIncrement(_ shift: UInt8, _ step: UInt8) -> UInt8 {
+    shift &+ step
+  }
 }

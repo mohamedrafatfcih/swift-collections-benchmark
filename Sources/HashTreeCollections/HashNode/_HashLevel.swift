@@ -48,7 +48,7 @@ extension _HashLevel {
   @inlinable @inline(__always)
   internal func descend() -> _HashLevel {
     // FIXME: Consider returning nil when we run out of bits
-    _HashLevel(_shift: _HashLevelArithmetic.levelIncrement(_shift, Self._step))
+    _HashLevel(_shift: _HashLevel.levelIncrement(_shift, Self._step))
   }
 
   @inlinable @inline(__always)
@@ -74,11 +74,7 @@ extension _HashLevel: Comparable {
 
 @usableFromInline
 internal enum _HashLevelArithmetic {
-  @inlinable
-  @inline(__always)
-  internal static func levelIncrement(_ shift: UInt8, _ step: UInt8) -> UInt8 {
-    shift &+ step
-  }
+
 
   @inlinable
   @inline(__always)
