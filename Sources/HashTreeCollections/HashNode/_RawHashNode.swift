@@ -10,6 +10,10 @@
 //
 //===----------------------------------------------------------------------===//
 
+#if !COLLECTIONS_SINGLE_MODULE
+import InternalCollectionsUtilities
+#endif
+
 /// A type-erased node in a hash tree. This doesn't know about the user data
 /// stored in the tree, but it has access to subtree counts and it can be used
 /// to freely navigate within the tree structure.
@@ -70,5 +74,23 @@ extension _RawHashNode {
     } else {
       precondition(path.nodeSlot <= n.childrenEndSlot)
     }
+  }
+}
+
+/// An unsafe, unowned, type-erased reference to a hash tree node; essentially
+/// just a lightweight wrapper around `Unmanaged<_RawHashStorage>`.
+///
+/// Because such a reference may outlive the underlying object, use sites must
+/// be extraordinarily careful to never dereference an invalid
+/// `_UnmanagedHashNode`. Doing so results in undefined behavior.
+@usableFromInline
+@frozen
+internal struct _UnmanagedHashNode {
+  @usableFromInline
+  internal var ref: Unmanaged<_RawHashStorage>
+
+  @inlinable @inline(__always)
+  internal init(_ storage: _RawHashStorage) {
+    self.ref = .passUnretained(storage)
   }
 }
