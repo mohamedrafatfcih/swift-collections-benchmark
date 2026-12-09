@@ -14,47 +14,7 @@
 import InternalCollectionsUtilities
 #endif
 
-@frozen
-@usableFromInline
-internal struct _UnsafeWrappedBuffer<Element> {
-  @usableFromInline
-  internal let first: UnsafeBufferPointer<Element>
 
-  @usableFromInline
-  internal let second: UnsafeBufferPointer<Element>?
-
-  @inlinable
-  @inline(__always)
-  internal init(
-    _ first: UnsafeBufferPointer<Element>,
-    _ second: UnsafeBufferPointer<Element>? = nil
-  ) {
-    self.first = first
-    self.second = second
-    assert(first.count > 0 || second == nil)
-  }
-
-  @inlinable
-  internal init(
-    start: UnsafePointer<Element>,
-    count: Int
-  ) {
-    self.init(UnsafeBufferPointer(start: start, count: count))
-  }
-
-  @inlinable
-  internal init(
-    first start1: UnsafePointer<Element>,
-    count count1: Int,
-    second start2: UnsafePointer<Element>,
-    count count2: Int
-  ) {
-    self.init(UnsafeBufferPointer(start: start1, count: count1),
-              UnsafeBufferPointer(start: start2, count: count2))
-  }
-
-
-}
 
 @frozen
 @usableFromInline
