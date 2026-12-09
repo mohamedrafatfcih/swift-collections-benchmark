@@ -10,36 +10,7 @@
 //
 //===----------------------------------------------------------------------===//
 
-/// Identifies a particular level within the hash tree.
-///
-/// Hash trees have a maximum depth of ⎡`UInt.bitWidth / _Bucket.bitWidth`⎤, so
-/// the level always fits in an `UInt8` value.
-@usableFromInline
-@frozen
-internal struct _HashLevel {
-  /// The bit position within a hash value that begins the hash slice that is
-  /// associated with this level. For collision nodes, this can be larger than
-  /// `UInt.bitWidth`.
-  @usableFromInline
-  internal var _shift: UInt8
 
-  @inlinable @inline(__always)
-  init(_shift: UInt8) {
-    self._shift = _shift
-  }
-
-  @inlinable @inline(__always)
-  init(shift: UInt) {
-    assert(shift <= UInt8.max)
-    self._shift = UInt8(truncatingIfNeeded: shift)
-  }
-
-  @inlinable @inline(__always)
-  init(depth: Int) {
-    assert(depth > 0 && depth < _HashLevel.limit)
-    self.init(shift: UInt(bitPattern: depth * _Bitmap.bitWidth))
-  }
-}
 
 extension _HashLevel {
   @inlinable @inline(__always)
