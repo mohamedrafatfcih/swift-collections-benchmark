@@ -78,7 +78,7 @@ extension _HashSlot {
   @inlinable @inline(__always)
   internal func previous() -> _HashSlot {
     assert(_value > 0)
-    return _HashSlot(_HashSlotArithmetic.slotDecrement(_value))
+    return _HashSlot(_HashSlot.slotDecrement(_value))
   }
 }
 
@@ -88,11 +88,7 @@ internal enum _HashSlotArithmetic {
 
 
 
-  @inlinable
-  @inline(__always)
-  internal static func slotDecrement(_ value: UInt32) -> UInt32 {
-    value &- 1
-  }
+
 
   @inlinable
   @inline(__always)

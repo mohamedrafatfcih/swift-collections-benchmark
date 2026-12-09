@@ -262,4 +262,10 @@ internal struct _HashSlot {
   internal static func slotIncrement(_ value: UInt32) -> UInt32 {
     value &+ 1
   }
+
+  @inlinable
+  @inline(__always)
+  internal static func slotDecrement(_ value: UInt32) -> UInt32 {
+    value &- 1
+  }
 }
