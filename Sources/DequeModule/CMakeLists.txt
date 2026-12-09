@@ -28,7 +28,7 @@ target_sources(${module_name} PRIVATE
   "Deque+Collection.swift"
   "Deque+CustomReflectable.swift"
   "Deque+Descriptions+Implementation.swift"
-  "Deque+Equatable.swift"
+  "Deque+Equatable+Implementation.swift"
   "Deque+ExpressibleByArrayLiteral.swift"
   "Deque+Extras.swift"
   "Deque+Hashable.swift"
