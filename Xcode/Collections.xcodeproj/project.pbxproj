@@ -209,7 +209,7 @@
 		7DE920E129CA70F4004483EB /* UInt+Tricks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91F6029CA70F3004483EB /* UInt+Tricks.swift */; };
 		7DE920E229CA70F4004483EB /* _Word.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91F6129CA70F3004483EB /* _Word.swift */; };
 		7DE920E629CA70F4004483EB /* BitArray+ChunkedBitsIterators.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91F6629CA70F3004483EB /* BitArray+ChunkedBitsIterators.swift */; };
-		7DE920E729CA70F4004483EB /* BitArray+CustomReflectable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91F6729CA70F3004483EB /* BitArray+CustomReflectable.swift */; };
+		7DE920E729CA70F4004483EB /* BitArray+CustomReflectable+Implementation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91F6729CA70F3004483EB /* BitArray+CustomReflectable+Implementation.swift */; };
 		7DE920E829CA70F4004483EB /* BitArray+BitwiseOperations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91F6829CA70F3004483EB /* BitArray+BitwiseOperations.swift */; };
 		7DE920E929CA70F4004483EB /* BitArray+Invariants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91F6929CA70F3004483EB /* BitArray+Invariants.swift */; };
 		7DE920EA29CA70F4004483EB /* BitArray.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91F6A29CA70F3004483EB /* BitArray.swift */; };
@@ -653,7 +653,7 @@
 		7DE91F6129CA70F3004483EB /* _Word.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = _Word.swift; sourceTree = "<group>"; };
 		7DE91F6229CA70F3004483EB /* BitCollections.docc */ = {isa = PBXFileReference; lastKnownFileType = folder.documentationcatalog; path = BitCollections.docc; sourceTree = "<group>"; };
 		7DE91F6629CA70F3004483EB /* BitArray+ChunkedBitsIterators.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "BitArray+ChunkedBitsIterators.swift"; sourceTree = "<group>"; };
-		7DE91F6729CA70F3004483EB /* BitArray+CustomReflectable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "BitArray+CustomReflectable.swift"; sourceTree = "<group>"; };
+		7DE91F6729CA70F3004483EB /* BitArray+CustomReflectable+Implementation.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "BitArray+CustomReflectable+Implementation.swift"; sourceTree = "<group>"; };
 		7DE91F6829CA70F3004483EB /* BitArray+BitwiseOperations.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "BitArray+BitwiseOperations.swift"; sourceTree = "<group>"; };
 		7DE91F6929CA70F3004483EB /* BitArray+Invariants.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "BitArray+Invariants.swift"; sourceTree = "<group>"; };
 		7DE91F6A29CA70F3004483EB /* BitArray.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BitArray.swift; sourceTree = "<group>"; };
@@ -1340,7 +1340,7 @@
 				7DE91F6F29CA70F3004483EB /* BitArray+Codable.swift */,
 				7DE91F6C29CA70F3004483EB /* BitArray+Collection.swift */,
 				7DE91F7329CA70F3004483EB /* BitArray+Copy.swift */,
-				7DE91F6729CA70F3004483EB /* BitArray+CustomReflectable.swift */,
+				7DE91F6729CA70F3004483EB /* BitArray+CustomReflectable+Implementation.swift */,
 				7D9B859229E4F74400B291CD /* BitArray+Descriptions.swift */,
 				7DE91F7629CA70F3004483EB /* BitArray+Equatable.swift */,
 				7DE91F6E29CA70F3004483EB /* BitArray+ExpressibleByArrayLiteral.swift */,
@@ -2169,7 +2169,7 @@
 				7DE9205129CA70F3004483EB /* Deque+Hashable.swift in Sources */,
 				7DE9209929CA70F4004483EB /* Rope+Extract.swift in Sources */,
 				7DE9202629CA70F3004483EB /* OrderedSet+Partial SetAlgebra isStrictSubset.swift in Sources */,
-				7DE920E729CA70F4004483EB /* BitArray+CustomReflectable.swift in Sources */,
+				7DE920E729CA70F4004483EB /* BitArray+CustomReflectable+Implementation.swift in Sources */,
 				7DE9207B29CA70F4004483EB /* BigSubstring+UnicodeScalarView.swift in Sources */,
 				7DE9209D29CA70F4004483EB /* Rope+Insert.swift in Sources */,
 				7DEBDB0229CBEE5300ADC226 /* _UnsafeBitSet.swift in Sources */,
