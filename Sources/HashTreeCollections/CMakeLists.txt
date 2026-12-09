@@ -36,7 +36,7 @@ target_sources(${module_name} PRIVATE
   "HashNode/_HashNode+Lookups.swift"
   "HashNode/_HashNode+Primitive Insertions.swift"
   "HashNode/_HashNode+Primitive Removals.swift"
-  "HashNode/_HashNode+Primitive Replacement.swift"
+  "HashNode/_HashNode+Primitive Replacement+Implementation.swift"
   "HashNode/_HashNode+Storage.swift"
   "HashNode/_HashNode+Structural compactMapValues.swift"
   "HashNode/_HashNode+Structural filter.swift"
