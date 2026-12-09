@@ -99,4 +99,10 @@ internal struct _HeapNode {
   internal static func layoutLevel(_ offset: Int) -> Int {
     (offset &+ 1)._binaryLogarithm()
   }
+
+  @inlinable
+  @inline(__always)
+  internal static func layoutIsMinLevel(_ level: Int) -> Bool {
+    level & 0b1 == 0
+  }
 }

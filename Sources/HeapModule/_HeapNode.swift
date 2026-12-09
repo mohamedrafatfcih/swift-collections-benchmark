@@ -51,7 +51,7 @@ extension _HeapNode {
 
   @inlinable @inline(__always)
   internal static func isMinLevel(_ level: Int) -> Bool {
-    _HeapIndexArithmetic.layoutIsMinLevel(level)
+    _HeapNode.layoutIsMinLevel(level)
   }
 }
 
@@ -156,11 +156,7 @@ extension ClosedRange where Bound == _HeapNode {
 internal enum _HeapIndexArithmetic {
 
 
-  @inlinable
-  @inline(__always)
-  internal static func layoutIsMinLevel(_ level: Int) -> Bool {
-    level & 0b1 == 0
-  }
+
 
   @inlinable
   @inline(__always)
