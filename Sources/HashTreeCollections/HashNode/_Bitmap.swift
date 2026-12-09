@@ -250,4 +250,10 @@ internal struct _HashSlot {
     assert(value >= 0 && value <= UInt32.max)
     self._value = UInt32(truncatingIfNeeded: value)
   }
+
+  @inlinable
+  @inline(__always)
+  internal static func slotAdvance(_ value: UInt32, _ delta: Int) -> UInt32 {
+    value &+ UInt32(truncatingIfNeeded: delta)
+  }
 }

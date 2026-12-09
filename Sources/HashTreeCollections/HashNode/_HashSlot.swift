@@ -56,7 +56,7 @@ extension _HashSlot: Strideable {
   @inlinable @inline(__always)
   internal func advanced(by n: Int) -> _HashSlot {
     assert(n >= 0 || value + n >= 0)
-    return _HashSlot(_HashSlotArithmetic.slotAdvance(_value, n))
+    return _HashSlot(_HashSlot.slotAdvance(_value, n))
   }
 
   @inlinable @inline(__always)
@@ -84,11 +84,7 @@ extension _HashSlot {
 
 @usableFromInline
 internal enum _HashSlotArithmetic {
-  @inlinable
-  @inline(__always)
-  internal static func slotAdvance(_ value: UInt32, _ delta: Int) -> UInt32 {
-    value &+ UInt32(truncatingIfNeeded: delta)
-  }
+
 
   @inlinable
   @inline(__always)
