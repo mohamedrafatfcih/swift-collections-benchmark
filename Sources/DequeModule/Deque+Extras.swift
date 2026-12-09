@@ -49,7 +49,7 @@ extension Deque {
     self._storage = .init(minimumCapacity: capacity)
     try _storage.update { handle in
       handle.startSlot = .zero
-      var count = 0
+      var count: Int = 0
       var buffer = handle.mutableBuffer(for: .zero ..< _StorageSlot(at: capacity))
       defer {
         precondition(count <= capacity,
