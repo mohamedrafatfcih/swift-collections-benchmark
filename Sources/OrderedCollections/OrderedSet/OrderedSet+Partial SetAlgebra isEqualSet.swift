@@ -59,7 +59,7 @@ extension OrderedSet {
     if other is _UniqueCollection {
       // We don't need to create a temporary set.
       guard other.underestimatedCount <= self.count else { return false }
-      var seen = 0
+      var seen: Int = 0
       for item in other {
         guard self.contains(item) else { return false }
         seen &+= 1
