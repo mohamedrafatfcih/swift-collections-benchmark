@@ -10,29 +10,7 @@
 //
 //===----------------------------------------------------------------------===//
 
-@usableFromInline @frozen
-internal struct _HeapNode {
-  @usableFromInline
-  internal var offset: Int
 
-  @usableFromInline
-  internal var level: Int
-
-  @inlinable
-  internal init(offset: Int, level: Int) {
-    assert(offset >= 0)
-#if COLLECTIONS_INTERNAL_CHECKS
-    assert(level == Self.level(forOffset: offset))
-#endif
-    self.offset = offset
-    self.level = level
-  }
-
-  @inlinable
-  internal init(offset: Int) {
-    self.init(offset: offset, level: Self.level(forOffset: offset))
-  }
-}
 
 extension _HeapNode: Comparable {
   @inlinable @inline(__always)
