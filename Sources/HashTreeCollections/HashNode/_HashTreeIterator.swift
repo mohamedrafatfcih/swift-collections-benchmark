@@ -130,3 +130,93 @@ extension _HashTreeIterator {
     }
   }
 }
+
+/// A fixed-size array of just enough size to hold an ancestor path in a
+/// `TreeDictionary`.
+@usableFromInline
+@frozen
+internal struct _HashStack<Element> {
+#if arch(x86_64) || arch(arm64)
+  @inlinable
+  @inline(__always)
+  internal static var capacity: Int { 13 }
+
+  // xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxx
+  @usableFromInline
+  internal var _contents: (
+    Element, Element, Element, Element,
+    Element, Element, Element, Element,
+    Element, Element, Element, Element,
+    Element
+  )
+#else
+  @inlinable
+  @inline(__always)
+  internal static var capacity: Int { 7 }
+
+  // xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xx
+  @usableFromInline
+  internal var _contents: (
+    Element, Element, Element, Element,
+    Element, Element, Element
+  )
+#endif
+
+  @usableFromInline
+  internal var _count: UInt8
+
+  @inlinable
+  internal init(filledWith value: Element) {
+    assert(Self.capacity == _HashLevel.limit)
+#if arch(x86_64) || arch(arm64)
+    _contents = (
+      value, value, value, value,
+      value, value, value, value,
+      value, value, value, value,
+      value
+    )
+#else
+    _contents = (
+      value, value, value, value,
+      value, value, value
+    )
+#endif
+    self._count = 0
+  }
+
+  @inlinable
+  @inline(__always)
+  internal var capacity: Int { Self.capacity }
+
+
+
+  @inlinable
+  @inline(__always)
+  internal var isEmpty: Bool { _count == 0 }
+
+  @inlinable
+  subscript(level: UInt8) -> Element {
+    mutating get {
+      assert(level < _count)
+      return withUnsafeBytes(of: &_contents) { buffer in
+        // Homogeneous tuples are layout compatible with their element type
+        let start = buffer.baseAddress!.assumingMemoryBound(to: Element.self)
+        return start[Int(truncatingIfNeeded: level)]
+      }
+    }
+    set {
+      assert(level < capacity)
+      withUnsafeMutableBytes(of: &_contents) { buffer in
+        // Homogeneous tuples are layout compatible with their element type
+        let start = buffer.baseAddress!.assumingMemoryBound(to: Element.self)
+        start[Int(truncatingIfNeeded: level)] = newValue
+      }
+    }
+  }
+
+
+
+
+
+
+}
