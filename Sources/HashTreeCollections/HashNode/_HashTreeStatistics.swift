@@ -55,14 +55,7 @@ public struct _HashTreeStatistics {
   public internal(set) var grossBytes: Int = 0
 
 
-  /// An estimate of how efficiently this data structure manages memory.
-  /// This is a value between 0 and 1 -- the ratio between how much space
-  /// the actual stored data occupies and the overall number of bytes allocated
-  /// for the entire data structure. (`itemBytes / grossBytes`)
-  public var memoryEfficiency: Double {
-    guard grossBytes > 0 else { return 1 }
-    return Double(itemBytes) / Double(grossBytes)
-  }
+
 
   public var averageNodeSize: Double {
     guard nodeCount > 0 else { return 0 }
@@ -131,5 +124,16 @@ extension _HashTreeStatistics {
   public var averageItemDepth: Double {
     guard nodeCount > 0 else { return 0 }
     return Double(_sumItemDepth) / Double(itemCount)
+  }
+}
+
+extension _HashTreeStatistics {
+  /// An estimate of how efficiently this data structure manages memory.
+  /// This is a value between 0 and 1 -- the ratio between how much space
+  /// the actual stored data occupies and the overall number of bytes allocated
+  /// for the entire data structure. (`itemBytes / grossBytes`)
+  public var memoryEfficiency: Double {
+    guard grossBytes > 0 else { return 1 }
+    return Double(itemBytes) / Double(grossBytes)
   }
 }
