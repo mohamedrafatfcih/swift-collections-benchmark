@@ -319,7 +319,7 @@ extension TreeDictionary.Keys: Hashable {
     let copy = hasher
     let seed = copy.finalize()
 
-    var hash = 0
+    var hash: Int = 0
     for member in self {
       hash ^= member._rawHashValue(seed: seed)
     }
