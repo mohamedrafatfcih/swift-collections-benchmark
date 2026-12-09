@@ -59,13 +59,7 @@ public struct _HashTreeStatistics {
 
 
 
-  /// The average number of keys that need to be compared within the tree
-  /// to find a member item. This is exactly 1 unless the tree contains hash
-  /// collisions.
-  public var averageLookupChainLength: Double {
-    guard itemCount > 0 else { return 1 }
-    return Double(itemCount + _collisionChainCount) / Double(itemCount)
-  }
+
 
   internal init() {
     // Nothing to do
@@ -139,5 +133,15 @@ extension _HashTreeStatistics {
   public var averageNodeSize: Double {
     guard nodeCount > 0 else { return 0 }
     return Double(capacityBytes) / Double(nodeCount)
+  }
+}
+
+extension _HashTreeStatistics {
+  /// The average number of keys that need to be compared within the tree
+  /// to find a member item. This is exactly 1 unless the tree contains hash
+  /// collisions.
+  public var averageLookupChainLength: Double {
+    guard itemCount > 0 else { return 1 }
+    return Double(itemCount + _collisionChainCount) / Double(itemCount)
   }
 }
