@@ -74,7 +74,7 @@ extension BitSet {
     if other is _UniqueCollection {
       // We don't need to create a temporary set.
       guard other.underestimatedCount <= self.count else { return false }
-      var seen = 0
+      var seen: Int = 0
       for item in other {
         guard let item = UInt(exactly: item) else { return false }
         guard self._contains(item) else { return false}
