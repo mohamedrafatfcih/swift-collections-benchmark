@@ -27,6 +27,6 @@ target_sources(${module_name} PRIVATE
   "_HeapNode.swift"
   "Heap.swift"
   "Heap+Descriptions.swift"
-  "Heap+ExpressibleByArrayLiteral.swift"
+  "Heap+ExpressibleByArrayLiteral+Implementation.swift"
   "Heap+Invariants.swift"
   "Heap+UnsafeHandle.swift")

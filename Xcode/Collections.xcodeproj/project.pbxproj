@@ -314,7 +314,7 @@
 		7DE9217A29CA70F4004483EB /* Heap+Descriptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE9200529CA70F3004483EB /* Heap+Descriptions.swift */; };
 		7DE9217B29CA70F4004483EB /* Heap+Invariants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE9200629CA70F3004483EB /* Heap+Invariants.swift */; };
 		7DE9217D29CA70F4004483EB /* Heap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE9200829CA70F3004483EB /* Heap.swift */; };
-		7DE9217E29CA70F4004483EB /* Heap+ExpressibleByArrayLiteral.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE9200929CA70F3004483EB /* Heap+ExpressibleByArrayLiteral.swift */; };
+		7DE9217E29CA70F4004483EB /* Heap+ExpressibleByArrayLiteral+Implementation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE9200929CA70F3004483EB /* Heap+ExpressibleByArrayLiteral+Implementation.swift */; };
 		7DE9217F29CA70F4004483EB /* _HeapNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE9200A29CA70F3004483EB /* _HeapNode.swift */; };
 		7DE921B929CA81DC004483EB /* _SortedCollection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91F3029CA70F3004483EB /* _SortedCollection.swift */; };
 		7DE921C829CA81DC004483EB /* _UniqueCollection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE91F3829CA70F3004483EB /* _UniqueCollection.swift */; };
@@ -765,7 +765,7 @@
 		7DE9200629CA70F3004483EB /* Heap+Invariants.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Heap+Invariants.swift"; sourceTree = "<group>"; };
 		7DE9200729CA70F3004483EB /* HeapModule.docc */ = {isa = PBXFileReference; lastKnownFileType = folder.documentationcatalog; path = HeapModule.docc; sourceTree = "<group>"; };
 		7DE9200829CA70F3004483EB /* Heap.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Heap.swift; sourceTree = "<group>"; };
-		7DE9200929CA70F3004483EB /* Heap+ExpressibleByArrayLiteral.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Heap+ExpressibleByArrayLiteral.swift"; sourceTree = "<group>"; };
+		7DE9200929CA70F3004483EB /* Heap+ExpressibleByArrayLiteral+Implementation.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Heap+ExpressibleByArrayLiteral+Implementation.swift"; sourceTree = "<group>"; };
 		7DE9200A29CA70F3004483EB /* _HeapNode.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = _HeapNode.swift; sourceTree = "<group>"; };
 		7DE921A529CA782F004483EB /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../README.md; sourceTree = "<group>"; };
 		7DE921A629CA782F004483EB /* CONTRIBUTING.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = CONTRIBUTING.md; path = ../CONTRIBUTING.md; sourceTree = "<group>"; };
@@ -1493,7 +1493,7 @@
 				7DE9200A29CA70F3004483EB /* _HeapNode.swift */,
 				7DE9200829CA70F3004483EB /* Heap.swift */,
 				7DE9200529CA70F3004483EB /* Heap+Descriptions.swift */,
-				7DE9200929CA70F3004483EB /* Heap+ExpressibleByArrayLiteral.swift */,
+				7DE9200929CA70F3004483EB /* Heap+ExpressibleByArrayLiteral+Implementation.swift */,
 				7DE9200629CA70F3004483EB /* Heap+Invariants.swift */,
 				7DE9200429CA70F3004483EB /* Heap+UnsafeHandle.swift */,
 				7DE9200329CA70F3004483EB /* CMakeLists.txt */,
@@ -2200,7 +2200,7 @@
 				7DE9207629CA70F4004483EB /* BigString+Initializers.swift in Sources */,
 				7DE9206129CA70F4004483EB /* BigString.swift in Sources */,
 				7DE9215A29CA70F4004483EB /* _HashNode+Structural subtracting.swift in Sources */,
-				7DE9217E29CA70F4004483EB /* Heap+ExpressibleByArrayLiteral.swift in Sources */,
+				7DE9217E29CA70F4004483EB /* Heap+ExpressibleByArrayLiteral+Implementation.swift in Sources */,
 				7DE9204029CA70F3004483EB /* OrderedSet+Partial SetAlgebra isStrictSuperset.swift in Sources */,
 				7DE920BF29CA70F4004483EB /* BitSet+Codable.swift in Sources */,
 				7DE9203329CA70F3004483EB /* OrderedSet+Testing.swift in Sources */,
