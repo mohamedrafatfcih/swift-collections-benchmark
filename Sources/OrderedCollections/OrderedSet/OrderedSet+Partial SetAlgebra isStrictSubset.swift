@@ -141,7 +141,7 @@ extension OrderedSet {
 
     return _UnsafeSetStorage.withTemporaryBitSet(capacity: count) { seen in
       // Mark elements in `self` that we've seen in `other`.
-      var isKnownStrict = false
+      var isKnownStrict: Bool = false
       var c = 0
       for item in other {
         if let index = _find(item).index {
