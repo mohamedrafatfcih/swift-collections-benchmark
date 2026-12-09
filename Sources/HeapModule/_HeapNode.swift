@@ -40,7 +40,7 @@ extension _HeapNode {
   @inlinable @inline(__always)
   internal static func firstNode(onLevel level: Int) -> _HeapNode {
     assert(level >= 0)
-    return _HeapNode(offset: _HeapIndexArithmetic.layoutFirstOffset(level), level: level)
+    return _HeapNode(offset: _HeapNode.layoutFirstOffset(level), level: level)
   }
 
   @inlinable @inline(__always)
@@ -158,11 +158,7 @@ internal enum _HeapIndexArithmetic {
 
 
 
-  @inlinable
-  @inline(__always)
-  internal static func layoutFirstOffset(_ level: Int) -> Int {
-    (1 &<< level) &- 1
-  }
+
 
   @inlinable
   @inline(__always)

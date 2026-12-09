@@ -105,4 +105,10 @@ internal struct _HeapNode {
   internal static func layoutIsMinLevel(_ level: Int) -> Bool {
     level & 0b1 == 0
   }
+
+  @inlinable
+  @inline(__always)
+  internal static func layoutFirstOffset(_ level: Int) -> Int {
+    (1 &<< level) &- 1
+  }
 }
