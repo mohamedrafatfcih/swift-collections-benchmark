@@ -10,33 +10,7 @@
 //
 //===----------------------------------------------------------------------===//
 
-/// The storage header in a hash tree node. This includes data about the
-/// current size and capacity of the node's storage region, as well as
-/// information about the currently occupied hash table buckets.
-@usableFromInline
-@frozen
-internal struct _HashNodeHeader {
-  @usableFromInline
-  internal var itemMap: _Bitmap
 
-  @usableFromInline
-  internal var childMap: _Bitmap
-
-  @usableFromInline
-  internal var _byteCapacity: UInt32
-
-  @usableFromInline
-  internal var _bytesFree: UInt32
-
-  @inlinable
-  internal init(byteCapacity: Int) {
-    assert(byteCapacity >= 0 && byteCapacity <= UInt32.max)
-    self.itemMap = .empty
-    self.childMap = .empty
-    self._byteCapacity = UInt32(truncatingIfNeeded: byteCapacity)
-    self._bytesFree = self._byteCapacity
-  }
-}
 
 extension _HashNodeHeader {
   @inlinable @inline(__always)
