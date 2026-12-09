@@ -111,7 +111,7 @@ extension _HeapNode {
   /// Returns the right child of this node.
   @inlinable @inline(__always)
   internal func rightChild() -> Self {
-    Self(offset: _HeapIndexArithmetic.rightChildOffset(offset), level: level &+ 1)
+    Self(offset: _HeapIndexArithmetic.RightChild.rightChildOffset(offset), level: level &+ 1)
   }
 
   @inlinable @inline(__always)
@@ -171,11 +171,8 @@ internal enum _HeapIndexArithmetic {
   @usableFromInline
   internal typealias LeftChild = _HeapLeftChildOffset
 
-  @inlinable
-  @inline(__always)
-  internal static func rightChildOffset(_ offset: Int) -> Int {
-    offset &* 2 &+ 2
-  }
+  @usableFromInline
+  internal typealias RightChild = _HeapRightChildOffset
 
   @inlinable
   @inline(__always)
@@ -214,5 +211,14 @@ internal enum _HeapLeftChildOffset {
   @inline(__always)
   internal static func leftChildOffset(_ offset: Int) -> Int {
     offset &* 2 &+ 1
+  }
+}
+
+@usableFromInline
+internal enum _HeapRightChildOffset {
+  @inlinable
+  @inline(__always)
+  internal static func rightChildOffset(_ offset: Int) -> Int {
+    offset &* 2 &+ 2
   }
 }
