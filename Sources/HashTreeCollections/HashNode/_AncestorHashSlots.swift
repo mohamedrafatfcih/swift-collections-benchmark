@@ -145,4 +145,10 @@ internal struct _HashLevel {
   internal static func levelIncrement(_ shift: UInt8, _ step: UInt8) -> UInt8 {
     shift &+ step
   }
+
+  @inlinable
+  @inline(__always)
+  internal static func levelDecrement(_ shift: UInt8, _ step: UInt8) -> UInt8 {
+    shift &- step
+  }
 }

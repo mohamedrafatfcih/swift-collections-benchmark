@@ -54,7 +54,7 @@ extension _HashLevel {
   @inlinable @inline(__always)
   internal func ascend() -> _HashLevel {
     assert(!isAtRoot)
-    return _HashLevel(_shift: _HashLevelArithmetic.levelDecrement(_shift, Self._step))
+    return _HashLevel(_shift: _HashLevel.levelDecrement(_shift, Self._step))
   }
 }
 
@@ -76,11 +76,7 @@ extension _HashLevel: Comparable {
 internal enum _HashLevelArithmetic {
 
 
-  @inlinable
-  @inline(__always)
-  internal static func levelDecrement(_ shift: UInt8, _ step: UInt8) -> UInt8 {
-    shift &- step
-  }
+
 
   @inlinable
   @inline(__always)
