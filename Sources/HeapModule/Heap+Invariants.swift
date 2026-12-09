@@ -111,4 +111,10 @@ internal struct _HeapNode {
   internal static func layoutFirstOffset(_ level: Int) -> Int {
     (1 &<< level) &- 1
   }
+
+  @inlinable
+  @inline(__always)
+  internal static func layoutLastOffset(_ level: Int) -> Int {
+    (1 &<< (level &+ 1)) &- 2
+  }
 }
