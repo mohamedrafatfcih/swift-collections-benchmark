@@ -15,7 +15,7 @@
 extension _HashLevel {
   @inlinable @inline(__always)
   internal static var limit: Int {
-    _HashLevelArithmetic.levelLimit()
+    _HashLevelArithmetic.Limit.levelLimit()
   }
 
   @inlinable @inline(__always)
@@ -81,11 +81,8 @@ internal enum _HashLevelArithmetic {
   @usableFromInline
   internal typealias Depth = _HashLevelDepth
 
-  @inlinable
-  @inline(__always)
-  internal static func levelLimit() -> Int {
-    (_Hash.bitWidth + _Bitmap.bitWidth - 1) / _Bitmap.bitWidth
-  }
+  @usableFromInline
+  internal typealias Limit = _HashLevelLimit
 }
 
 @usableFromInline
@@ -94,5 +91,14 @@ internal enum _HashLevelDepth {
   @inline(__always)
   internal static func levelDepth(_ shift: UInt) -> Int {
     (Int(bitPattern: shift) + _Bitmap.bitWidth - 1) / _Bitmap.bitWidth
+  }
+}
+
+@usableFromInline
+internal enum _HashLevelLimit {
+  @inlinable
+  @inline(__always)
+  internal static func levelLimit() -> Int {
+    (_Hash.bitWidth + _Bitmap.bitWidth - 1) / _Bitmap.bitWidth
   }
 }
