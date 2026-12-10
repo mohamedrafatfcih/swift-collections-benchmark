@@ -1,4 +1,5 @@
 // !$*UTF8*$!
+// This file was modified for the SwiftMiner benchmark.
 {
 	archiveVersion = 1;
 	classes = {

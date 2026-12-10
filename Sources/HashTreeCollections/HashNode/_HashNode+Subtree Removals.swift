@@ -1,3 +1,4 @@
+// This file was modified for the SwiftMiner benchmark.
 //===----------------------------------------------------------------------===//
 //
 // This source file is part of the Swift Collections open source project
