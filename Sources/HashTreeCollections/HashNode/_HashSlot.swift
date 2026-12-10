@@ -20,7 +20,7 @@ extension _HashSlot {
 extension _HashSlot {
   @inlinable @inline(__always)
   internal var value: Int {
-    _HashSlotArithmetic.slotValue(_value)
+    _HashSlotArithmetic.Value.slotValue(_value)
   }
 }
 
@@ -90,6 +90,12 @@ internal enum _HashSlotArithmetic {
 
 
 
+  @usableFromInline
+  internal typealias Value = _HashSlotValue
+}
+
+@usableFromInline
+internal enum _HashSlotValue {
   @inlinable
   @inline(__always)
   internal static func slotValue(_ value: UInt32) -> Int {
