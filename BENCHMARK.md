@@ -1,5 +1,7 @@
 # SwiftMiner benchmark on Swift Collections
 
+[One-page results summary](SWIFTMINER_RESULTS_SUMMARY.md)
+
 This public research fork uses [Swift Collections 1.1.6](https://github.com/apple/swift-collections/tree/1.1.6). Upstream source and attribution are retained under the [Apache License 2.0 with the Runtime Library Exception](LICENSE.txt). Files touched for the benchmark carry a modification notice.
 
 The benchmark consists of 140 behavior-preserving refactoring cases across 14 types. SwiftMiner detected **119 of 140** expected refactorings, giving **85.00% recall**, **99.17% precision**, and **91.54% F1** across the targeted types. Precision across all 448 emitted findings was **86.83–87.05%**, with one unresolved finding. Precision for `inlineFunction` is undefined because there were no predictions of that type.
