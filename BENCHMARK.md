@@ -65,7 +65,7 @@ The ambiguous finding in SC-007 maps `startFind(start)` to `bucketIterator(start
 
 ## Reading the data
 
-- [BENCHMARK_CASES.csv](BENCHMARK_CASES.csv) gives the enhanced result in `scored_status` and the paired baseline result in `baseline_status`. The replay scores `published_commit` against `published_parent`, so `scored_commit` equals `published_commit`. The first evaluation’s hash is retained in `original_scored_commit`.
+- [BENCHMARK_CASES.csv](BENCHMARK_CASES.csv) gives the enhanced result in `enhanced_status` and the paired baseline result in `baseline_status`. The replay scores `published_commit` against `published_parent`, so `scored_commit` equals `published_commit`. The first evaluation’s hash is retained in `original_scored_commit`.
 - The target fields `path`, `entity` and `detail` identify the file and helper for extraction or inlining, the old and new names for renames, or the variable and annotation for type changes. File renames and moves use the old and new paths, with the moved symbol in `detail`. Extension and type extraction cases use the destination path, type and member.
 - [Per-case comparison](Benchmarks/extraction-inlining-followup.csv) gives counts from both builds. `target_fp` is the subset of `false_positive` within the 14 tested types. The matching, secondary, false-positive and unresolved counts sum to the total emitted for each build.
 - [Metrics](Evaluation/metrics.csv) lists both builds by type. Precision is undefined if a build emitted no predictions of a type.

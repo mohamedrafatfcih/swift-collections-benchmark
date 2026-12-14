@@ -168,7 +168,7 @@ def run(args):
                 hit, fp, count = score(findings, row)
                 totals[label].update(tp=hit, fp=fp, findings=count)
                 prefix = "baseline" if label == "baseline" else "updated"
-                status = row["baseline_status" if label == "baseline" else "scored_status"]
+                status = row["baseline_status" if label == "baseline" else "enhanced_status"]
                 if status != ("detected" if hit else "missed"):
                     differences.append((case, label, "status", status, hit))
                 measured = hit, fp, count
