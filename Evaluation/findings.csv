@@ -1,0 +1,343 @@
+case,finding_type,verdict,baseline_count,enhanced_count,reason
+SC-001,Add function call refactoring,false_positive,1,1,The guard and root call already existed in the same overload.
+SC-001,Add statement refactoring,false_positive,1,1,The guard and root call already existed in the same overload.
+SC-001,Inline function refactoring,target,0,1,"Expected type, path and affected entity match."
+SC-001,Remove function refactoring,secondary,1,0,The helper declaration was removed.
+SC-001,Replace function call refactoring,secondary,1,0,The caller gained the inlined constructor or precondition.
+SC-002,Add Extension refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-002,Add variable refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-002,Remove Extension refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-002,Remove variable refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-003,Add statement refactoring,false_positive,1,1,The while loop persists with a modified body.
+SC-003,Remove function refactoring,secondary,1,1,The helper declaration was removed.
+SC-003,Remove statement refactoring,false_positive,1,1,The while loop persists with a modified body.
+SC-004,Add function call refactoring,secondary,1,0,The caller gained the inlined constructor or precondition.
+SC-004,Inline function refactoring,target,0,1,"Expected type, path and affected entity match."
+SC-004,Remove function refactoring,secondary,1,0,The helper declaration was removed.
+SC-004,Replace function call refactoring,secondary,1,0,The caller gained the inlined constructor or precondition.
+SC-005,Inline function refactoring,target,0,1,"Expected type, path and affected entity match."
+SC-005,Remove function refactoring,secondary,1,0,The helper declaration was removed.
+SC-005,Replace function call refactoring,false_positive,1,0,The reported replacement covers just one branch of the new conditional.
+SC-006,Add statement refactoring,secondary,4,2,A helper call was replaced by a loop in this caller.
+SC-006,Inline function refactoring,target,0,1,"Expected type, path and affected entity match."
+SC-006,Remove function refactoring,secondary,1,0,The helper declaration was removed.
+SC-006,Remove statement refactoring,secondary,4,2,A helper call was replaced by a loop in this caller.
+SC-007,Add variable refactoring,secondary,1,1,The split introduced a standalone value declaration.
+SC-007,Name replacement refactoring.,false_positive,1,1,Splitting the tuple preserved both variable names.
+SC-007,Remove function refactoring,secondary,1,1,The helper declaration was removed.
+SC-007,Replace function call refactoring,unresolved,1,1,The new call supplies only the iterator part of the previous tuple.
+SC-008,Add function call refactoring,secondary,1,0,The caller gained the inlined constructor or precondition.
+SC-008,Inline function refactoring,target,0,1,"Expected type, path and affected entity match."
+SC-008,Remove function refactoring,secondary,1,0,The helper declaration was removed.
+SC-008,Replace function call refactoring,secondary,1,0,The caller gained the inlined constructor or precondition.
+SC-009,Remove function refactoring,secondary,1,1,The helper declaration was removed.
+SC-010,Remove function refactoring,secondary,1,1,The helper declaration was removed.
+SC-010,Replace initializer clause refactoring,secondary,1,1,The interpolation changed in the string initializer.
+SC-011,Add function refactoring,secondary,1,0,The helper declaration was added.
+SC-011,Extract function refactoring,target,0,1,"Expected type, path and affected entity match."
+SC-011,Remove statement refactoring,secondary,1,0,The caller changed to invoke the extracted helper.
+SC-011,Return expression refactoring,secondary,1,0,The caller changed to invoke the extracted helper.
+SC-012,Add function refactoring,secondary,1,0,The helper declaration was added.
+SC-012,Extract function refactoring,target,0,1,"Expected type, path and affected entity match."
+SC-012,Return expression refactoring,secondary,1,0,The caller changed to invoke the extracted helper.
+SC-013,Add function call refactoring,secondary,1,0,The caller changed to invoke the extracted helper.
+SC-013,Extract function refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-014,Extract function refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-014,Replace function call refactoring,secondary,1,0,The caller changed to invoke the extracted helper.
+SC-015,Extract function refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-015,Replace function call refactoring,secondary,1,0,The caller changed to invoke the extracted helper.
+SC-016,Add function refactoring,secondary,1,0,The helper declaration was added.
+SC-016,Extract function refactoring,target,0,1,"Expected type, path and affected entity match."
+SC-016,Replace function call refactoring,secondary,1,0,The caller changed to invoke the extracted helper.
+SC-017,Add function refactoring,secondary,1,0,The helper declaration was added.
+SC-017,Extract function refactoring,target,0,1,"Expected type, path and affected entity match."
+SC-017,Return expression refactoring,secondary,1,0,The caller changed to invoke the extracted helper.
+SC-018,Add function refactoring,secondary,1,0,The helper declaration was added.
+SC-018,Extract function refactoring,target,0,1,"Expected type, path and affected entity match."
+SC-018,Replace function call refactoring,secondary,1,0,The caller changed to invoke the extracted helper.
+SC-019,Add function refactoring,secondary,1,0,The helper declaration was added.
+SC-019,Extract function refactoring,target,0,1,"Expected type, path and affected entity match."
+SC-019,Replace function call refactoring,secondary,1,0,The caller changed to invoke the extracted helper.
+SC-020,Add function refactoring,secondary,1,0,The helper declaration was added.
+SC-020,Extract function refactoring,target,0,1,"Expected type, path and affected entity match."
+SC-020,Function call name refactoring,secondary,1,0,The caller changed to invoke the extracted helper.
+SC-020,Remove member access refactoring,secondary,1,0,The caller changed to invoke the extracted helper.
+SC-020,Remove statement refactoring,secondary,1,0,The caller changed to invoke the extracted helper.
+SC-021,Remove datatype refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-022,Remove datatype refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-023,Remove datatype refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-024,Remove datatype refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-025,Remove datatype refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-026,Remove datatype refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-027,Add statement refactoring,false_positive,1,1,The for loop persists after the nested type annotation was removed.
+SC-027,Remove statement refactoring,false_positive,1,1,The for loop persists after the nested type annotation was removed.
+SC-028,Remove datatype refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-029,Remove datatype refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-030,Add variable refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-030,Remove variable refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-031,Change Return Type Refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-031,Change parameter datatype refactoring,secondary,2,2,The reference or declaration reflects the expected rename.
+SC-031,Function call name refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-031,Rename Type Alias Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-031,Replace datatype refactoring.,secondary,2,2,The reference or declaration reflects the expected rename.
+SC-031,Replace function call arguments refactoring,secondary,3,3,The reference or declaration reflects the expected rename.
+SC-032,Rename Type Alias Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-033,Add Extension refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-033,Change Return Type Refactoring,secondary,4,4,The reference or declaration reflects the expected rename.
+SC-033,Change parameter datatype refactoring,secondary,8,8,The reference or declaration reflects the expected rename.
+SC-033,Function call name refactoring,secondary,9,9,The reference or declaration reflects the expected rename.
+SC-033,Remove Extension refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-033,Rename Type Alias Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-033,Replace datatype refactoring.,secondary,3,3,The reference or declaration reflects the expected rename.
+SC-033,Replace function call arguments refactoring,secondary,5,5,The reference or declaration reflects the expected rename.
+SC-034,Add Extension refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-034,Remove Extension refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-034,Rename Type Alias Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-034,replace member access refactoring,secondary,9,9,The reference or declaration reflects the expected rename.
+SC-035,Rename Type Alias Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-035,replace member access refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-036,Rename Type Alias Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-036,replace member access refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-037,Change Type Alias Refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-037,Rename Type Alias Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-038,Add Confromed Type Refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-038,Change parameter datatype refactoring,secondary,6,6,The reference or declaration reflects the expected rename.
+SC-038,Remove Conformed Type Refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-038,Rename Type Alias Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-038,Replace datatype refactoring.,secondary,4,4,The reference or declaration reflects the expected rename.
+SC-038,replace member access refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-039,Add Extension refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-039,Change extension datatype refactoring,secondary,9,9,The reference or declaration reflects the expected rename.
+SC-039,Change parameter datatype refactoring,secondary,4,4,The reference or declaration reflects the expected rename.
+SC-039,Remove Extension refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-039,Rename Type Alias Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-039,Replace datatype refactoring.,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-040,Change parameter datatype refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-040,Function call name refactoring,secondary,4,4,The reference or declaration reflects the expected rename.
+SC-040,Rename Type Alias Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-040,Replace datatype refactoring.,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-041,Add Extension refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-041,Add function call refactoring,false_positive,3,3,The reported addition or removal has a counterpart across the edit.
+SC-041,Change Type Alias Refactoring,secondary,2,2,The reference or declaration reflects the expected rename.
+SC-041,Change extension datatype refactoring,secondary,4,4,The reference or declaration reflects the expected rename.
+SC-041,Change parameter datatype refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-041,Remove Extension refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-041,Rename Struct Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-041,Replace datatype refactoring.,secondary,2,2,The reference or declaration reflects the expected rename.
+SC-042,Add Extension refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-042,Change Return Type Refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-042,Change extension datatype refactoring,secondary,3,3,The reference or declaration reflects the expected rename.
+SC-042,Function call name refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-042,Remove Extension refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-042,Rename Struct Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-042,Replace datatype refactoring.,secondary,3,3,The reference or declaration reflects the expected rename.
+SC-043,Function call name refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-043,Rename Struct Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-044,Change Return Type Refactoring,secondary,2,2,The reference or declaration reflects the expected rename.
+SC-044,Change parameter datatype refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-044,Rename Struct Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-045,Add function call refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-045,Add statement refactoring,false_positive,4,4,The reported addition or removal has a counterpart across the edit.
+SC-045,Add variable refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-045,Change Type Alias Refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-045,Change extension datatype refactoring,secondary,4,4,The reference or declaration reflects the expected rename.
+SC-045,Change parameter datatype refactoring,secondary,2,2,The reference or declaration reflects the expected rename.
+SC-045,Remove variable refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-045,Rename Struct Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-045,Replace datatype refactoring.,secondary,2,2,The reference or declaration reflects the expected rename.
+SC-045,Replace function call arguments refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-046,Function call name refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-046,Rename Struct Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-047,Function call name refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-047,Rename Struct Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-047,Replace datatype refactoring.,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-048,Add Extension refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-048,Change Return Type Refactoring,secondary,4,4,The reference or declaration reflects the expected rename.
+SC-048,Change extension datatype refactoring,secondary,2,2,The reference or declaration reflects the expected rename.
+SC-048,Remove Extension refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-048,Rename Struct Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-049,Change extension datatype refactoring,secondary,2,2,The reference or declaration reflects the expected rename.
+SC-049,Function call name refactoring,secondary,2,2,The reference or declaration reflects the expected rename.
+SC-049,Rename Struct Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-049,Replace datatype refactoring.,secondary,2,2,The reference or declaration reflects the expected rename.
+SC-050,Add Extension refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-050,Change Type Alias Refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-050,Change extension datatype refactoring,secondary,8,8,The reference or declaration reflects the expected rename.
+SC-050,Change parameter datatype refactoring,secondary,8,8,The reference or declaration reflects the expected rename.
+SC-050,Function call name refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-050,Remove Extension refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-050,Rename Struct Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-050,Replace datatype refactoring.,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-050,Replace function call arguments refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-051,Function call name refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-051,Rename Function Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-052,Function call name refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-052,Rename Function Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-053,Add statement refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-053,Remove statement refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-053,Rename Function Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-054,Function call name refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-054,Rename Function Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-055,Add statement refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-055,Function call name refactoring,secondary,8,8,The reference or declaration reflects the expected rename.
+SC-055,Remove statement refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-055,Rename Function Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-055,Replace function call arguments refactoring,secondary,2,2,The reference or declaration reflects the expected rename.
+SC-056,Rename Function Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-057,Function call name refactoring,secondary,2,2,The reference or declaration reflects the expected rename.
+SC-057,Rename Function Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-058,Rename Function Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-059,Function call name refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-059,Rename Function Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-060,Function call name refactoring,secondary,3,3,The reference or declaration reflects the expected rename.
+SC-060,Rename Function Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-061,Add statement refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-061,Infix right operand refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-061,Remove statement refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-061,Rename Parameter Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-062,Rename Parameter Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-062,replace member access refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-063,Add statement refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-063,Remove statement refactoring,false_positive,1,1,The reported addition or removal has a counterpart across the edit.
+SC-063,Rename Parameter Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-063,Replace function call arguments refactoring,secondary,3,3,The reference or declaration reflects the expected rename.
+SC-064,Rename Parameter Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-064,Replace function call arguments refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-065,Infix right operand refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-065,Rename Parameter Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-066,Infix left operand refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-066,Rename Parameter Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-067,Rename Parameter Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-068,Rename Parameter Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-068,replace member access refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-069,Infix right operand refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-069,Rename Parameter Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-070,Rename Parameter Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-070,Replace function call arguments refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-071,Name replacement refactoring.,target,1,1,"Expected type, path and affected entity match."
+SC-071,Return expression refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-072,Name replacement refactoring.,target,1,1,"Expected type, path and affected entity match."
+SC-072,replace member access refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-073,Name replacement refactoring.,target,1,1,"Expected type, path and affected entity match."
+SC-073,Replace function call arguments refactoring,secondary,2,2,The reference or declaration reflects the expected rename.
+SC-074,Name replacement refactoring.,target,1,1,"Expected type, path and affected entity match."
+SC-074,Return expression refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-075,Name replacement refactoring.,target,1,1,"Expected type, path and affected entity match."
+SC-076,Name replacement refactoring.,target,1,1,"Expected type, path and affected entity match."
+SC-077,Name replacement refactoring.,target,1,1,"Expected type, path and affected entity match."
+SC-077,Return expression refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-078,Name replacement refactoring.,target,1,1,"Expected type, path and affected entity match."
+SC-078,Replace function call arguments refactoring,secondary,1,1,The reference or declaration reflects the expected rename.
+SC-079,Name replacement refactoring.,target,1,1,"Expected type, path and affected entity match."
+SC-081,Add datatype refactoring.,target,1,1,"Expected type, path and affected entity match."
+SC-082,Add datatype refactoring.,target,1,1,"Expected type, path and affected entity match."
+SC-083,Add datatype refactoring.,target,1,1,"Expected type, path and affected entity match."
+SC-084,Add datatype refactoring.,target,1,1,"Expected type, path and affected entity match."
+SC-085,Add datatype refactoring.,target,1,1,"Expected type, path and affected entity match."
+SC-086,Add datatype refactoring.,target,1,1,"Expected type, path and affected entity match."
+SC-087,Add datatype refactoring.,target,1,1,"Expected type, path and affected entity match."
+SC-088,Add datatype refactoring.,target,1,1,"Expected type, path and affected entity match."
+SC-089,Add datatype refactoring.,target,1,1,"Expected type, path and affected entity match."
+SC-090,Add datatype refactoring.,target,1,1,"Expected type, path and affected entity match."
+SC-091,Rename File Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-092,Rename File Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-093,Rename File Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-094,Rename File Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-095,Rename File Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-096,Rename File Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-097,Rename File Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-098,Rename File Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-099,Rename File Refactoring,target,1,1,"Expected type, path and affected entity match."
+SC-100,Rename File Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-001,Add Extension refactoring,secondary,1,1,An extension block was introduced.
+EX-001,Refactor To Type Extension,target,1,1,"Expected type, path and affected entity match."
+EX-001,Remove variable refactoring,false_positive,1,1,The member remains on the same type in an extension.
+EX-002,Add Extension refactoring,secondary,1,1,An extension block was introduced.
+EX-002,Refactor To Type Extension,target,1,1,"Expected type, path and affected entity match."
+EX-002,Remove function refactoring,false_positive,1,1,The member remains on the same type in an extension.
+EX-003,Add Extension refactoring,secondary,1,1,An extension block was introduced.
+EX-003,Refactor To Type Extension,target,1,1,"Expected type, path and affected entity match."
+EX-003,Remove function refactoring,false_positive,1,1,The member remains on the same type in an extension.
+EX-004,Add Extension refactoring,secondary,1,1,An extension block was introduced.
+EX-004,Refactor To Type Extension,target,1,1,"Expected type, path and affected entity match."
+EX-004,Remove function refactoring,false_positive,1,1,The member remains on the same type in an extension.
+EX-005,Add Extension refactoring,secondary,1,1,An extension block was introduced.
+EX-005,Refactor To Type Extension,target,1,1,"Expected type, path and affected entity match."
+EX-005,Remove variable refactoring,false_positive,1,1,The member remains on the same type in an extension.
+EX-006,Add Extension refactoring,secondary,1,1,An extension block was introduced.
+EX-006,Refactor To Type Extension,target,1,1,"Expected type, path and affected entity match."
+EX-006,Remove variable refactoring,false_positive,1,1,The member remains on the same type in an extension.
+EX-007,Add Extension refactoring,secondary,1,1,An extension block was introduced.
+EX-007,Refactor To Type Extension,target,1,1,"Expected type, path and affected entity match."
+EX-007,Remove variable refactoring,false_positive,1,1,The member remains on the same type in an extension.
+EX-008,Add Extension refactoring,secondary,1,1,An extension block was introduced.
+EX-008,Refactor To Type Extension,target,1,1,"Expected type, path and affected entity match."
+EX-008,Remove variable refactoring,false_positive,1,1,The member remains on the same type in an extension.
+EX-009,Add Extension refactoring,secondary,1,1,An extension block was introduced.
+EX-009,Refactor To Type Extension,target,1,1,"Expected type, path and affected entity match."
+EX-009,Remove variable refactoring,false_positive,1,1,The member remains on the same type in an extension.
+EX-010,Add Extension refactoring,secondary,1,1,An extension block was introduced.
+EX-010,Refactor To Type Extension,target,1,1,"Expected type, path and affected entity match."
+EX-010,Remove variable refactoring,false_positive,1,1,The member remains on the same type in an extension.
+EX-011,Move Struct Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-012,Move Struct Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-013,Move Struct Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-014,Add Import refactoring,secondary,1,1,The destination file gained an import.
+EX-014,Move Struct Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-015,Move Struct Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-016,Move Struct Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-017,Move Struct Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-018,Move Struct Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-019,Move Struct Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-020,Add Import refactoring,secondary,1,1,The destination file gained an import.
+EX-020,Move Struct Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-021,Move Function Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-021,replace member access refactoring,secondary,1,1,The receiver changed to the destination type.
+EX-022,Move Function Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-022,replace member access refactoring,secondary,1,1,The receiver changed to the destination type.
+EX-023,Move Function Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-023,Replace function call arguments refactoring,secondary,1,1,The argument now uses a different qualification.
+EX-024,Move Function Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-024,Replace function call arguments refactoring,secondary,1,1,The argument now uses a different qualification.
+EX-025,Move Function Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-025,Replace function call arguments refactoring,secondary,1,1,The argument now uses a different qualification.
+EX-026,Move Function Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-026,Replace function call arguments refactoring,secondary,1,1,The argument now uses a different qualification.
+EX-027,Move Function Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-027,Replace function call arguments refactoring,secondary,1,1,The argument now uses a different qualification.
+EX-028,Move Function Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-028,Replace function call arguments refactoring,secondary,1,1,The argument now uses a different qualification.
+EX-029,Move Function Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-029,Replace function call arguments refactoring,secondary,1,1,The argument now uses a different qualification.
+EX-030,Move Function Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-030,Replace function call arguments refactoring,secondary,1,1,The argument now uses a different qualification.
+EX-031,Add Type Alias Refactoring,secondary,1,1,A new type alias refers to the extracted enum.
+EX-031,Extract Type Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-031,Replace function call arguments refactoring,secondary,1,1,The argument now uses a different qualification.
+EX-032,Add Type Alias Refactoring,secondary,1,1,A new type alias refers to the extracted enum.
+EX-032,Extract Type Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-032,Replace function call arguments refactoring,secondary,1,1,The argument now uses a different qualification.
+EX-033,Add Type Alias Refactoring,secondary,1,1,A new type alias refers to the extracted enum.
+EX-033,Extract Type Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-033,Replace function call arguments refactoring,secondary,1,1,The argument now uses a different qualification.
+EX-034,Add Type Alias Refactoring,secondary,1,1,A new type alias refers to the extracted enum.
+EX-034,Extract Type Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-034,Replace function call arguments refactoring,secondary,1,1,The argument now uses a different qualification.
+EX-035,Add Type Alias Refactoring,secondary,1,1,A new type alias refers to the extracted enum.
+EX-035,Extract Type Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-035,Replace function call arguments refactoring,secondary,1,1,The argument now uses a different qualification.
+EX-036,Add Type Alias Refactoring,secondary,1,1,A new type alias refers to the extracted enum.
+EX-036,Extract Type Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-036,Replace function call arguments refactoring,secondary,1,1,The argument now uses a different qualification.
+EX-037,Add Type Alias Refactoring,secondary,1,1,A new type alias refers to the extracted enum.
+EX-037,Add member access refactoring,secondary,1,1,The member chain gained a type alias.
+EX-037,Extract Type Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-038,Add Type Alias Refactoring,secondary,1,1,A new type alias refers to the extracted enum.
+EX-038,Add member access refactoring,secondary,1,1,The member chain gained a type alias.
+EX-038,Extract Type Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-039,Add Type Alias Refactoring,secondary,1,1,A new type alias refers to the extracted enum.
+EX-039,Add member access refactoring,secondary,1,1,The member chain gained a type alias.
+EX-039,Extract Type Refactoring,target,1,1,"Expected type, path and affected entity match."
+EX-040,Add Type Alias Refactoring,secondary,1,1,A new type alias refers to the extracted enum.
+EX-040,Add member access refactoring,secondary,1,1,The member chain gained a type alias.
+EX-040,Extract Type Refactoring,target,1,1,"Expected type, path and affected entity match."

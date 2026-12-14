@@ -1,10 +1,12 @@
 # Swift Collections
 
-> **SwiftMiner research fork · Extraction and inlining follow-up**
+> **SwiftMiner research fork · Enhanced evaluation**
 >
-> SwiftMiner detected **12 additional cases** on the same 140 published commit pairs. Extraction improved from 3/10 to 10/10 and inlining from 0/10 to 5/10.
+> SwiftMiner detected **132 of 140** refactorings in Swift Collections 1.1.6. Across the 14 targeted types, recall was **94.29%**, precision was **99.25%** and F1 was **96.70%**.
 >
-> [Compare results](BENCHMARK.md) · [See how detection changed](ExtractionInliningFollowup.md) · [View case results](Benchmarks/extraction-inlining-followup.csv)
+> The enhanced build found seven more extractions and five more inlinings. It retained all 120 baseline matches.
+>
+> [Results summary](SWIFTMINER_RESULTS_SUMMARY.md) · [Full evaluation](BENCHMARK.md) · [Case results](BENCHMARK_CASES.csv) · [Detector changes](ExtractionInliningFollowup.md)
 
 **Swift Collections** is an open-source package of data structure implementations for the Swift programming language.
 

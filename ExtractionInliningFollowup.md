@@ -1,90 +1,56 @@
-# Extraction and inlining follow-up
+# Function extraction and inlining
 
-Validated on 14 December 2026 against baseline SwiftMiner revision
-`8667253311697eb042091e3e17abd1151fee8e3e`.
+The enhanced SwiftMiner build found **15 of 20** intended refactorings in these two groups. It detected all ten extractions and five inlinings. Each match identified the expected helper in its source file exactly once.
 
-## Results
+[Full evaluation](BENCHMARK.md) · [Case manifest](BENCHMARK_CASES.csv) · [Comparison CSV](Benchmarks/extraction-inlining-followup.csv)
 
-| Type | Fresh baseline | Updated miner | Follow-up target |
-| --- | ---: | ---: | ---: |
-| `extractFunction` | 3/10 | **10/10** | 5/10 |
-| `inlineFunction` | 0/10 | **5/10** | 5/10 |
+![Extraction retained 3 matches and recovered 7. Inlining recovered 5 and missed 5.](Evaluation/function-cases.svg)
 
-Extraction/inlining matches require the published case pair, expected type, and
-expected helper name. Each successful case emits one matching finding.
-The three previous extraction hits, SC-013 through SC-015, remain detected.
+| Type | Baseline | Enhanced | Goal | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `extractFunction` | 3/10 | 10/10 | 5/10 | 100% | 100% | 100% |
+| `inlineFunction` | 0/10 | 5/10 | 5/10 | 100% | 50% | 66.67% |
 
-All 140 published case pairs were replayed with both executables. The other 120
-cases have identical complete findings after ignoring output ordering. There are
-120 cases with an expected-type finding in the fresh baseline and 132 in the
-updated miner. Total emitted findings decrease from 449 to 426 as explained body
-edits and helper additions/removals are consumed by extraction/inlining.
-These counts do not constitute a new precision audit of all emitted findings.
+## What changed in SwiftMiner
 
-The published report gives 119/140 for its earlier run. The fresh baseline here
-processes SC-023 successfully, giving 120/140; this difference also occurs without
-the patch and is not credited to these changes.
+SwiftMiner now resolves helper calls before comparing declarations locally. It checks the owner, argument labels and argument count across files and extension blocks. It also uses type aliases visible in the changed files and explicit receiver types.
 
-See [per-case results](Benchmarks/extraction-inlining-followup.csv), the public
-[benchmark description](https://github.com/mohamedrafatfcih/swift-collections-benchmark/blob/swiftminer-benchmark/BENCHMARK.md), and
-[published manifest](https://github.com/mohamedrafatfcih/swift-collections-benchmark/blob/swiftminer-benchmark/BENCHMARK_CASES.csv).
+The detector expands candidate calls with SwiftSyntax and compares the entire changed caller body. This handles expression-only extractions, explicit and implicit returns, assignments, initializers, nested calls and a specific two-return rewrite to a conditional expression. When the transformation explains the body edits, SwiftMiner suppresses the individual edits and reports the refactoring.
 
-## Implementation
+The detector checks all affected callers before consuming a helper. It rejects ambiguous overloads, inaccessible helpers, unresolved receivers and substitutions that would require shadowing analysis. Syntax matching alone cannot establish semantic equivalence for arbitrary code.
 
-- Add a version-level pass before local declaration detection. It resolves helpers
-  across files and extension blocks by owner, argument labels, and arity, with
-  available file-level type aliases and explicitly typed receivers.
-- Expand candidate calls using SwiftSyntax and require agreement with the entire
-  changed caller body. This handles expression-only and call-name-only extraction,
-  explicit/implicit returns, initializers, assignments, and nested call sites.
-- Handle the exact `if condition { return a }; return b` to ternary rewrite.
-- Reject ambiguous overloads, unrelated bodies, inaccessible file-scoped helpers,
-  unknown receivers, and parameter substitutions that need shadowing analysis.
-- Resolve all affected callers before consuming an accepted helper, and suppress
-  the body edits fully explained by the transformation.
-- Tighten the existing local helper lookup to check labels, arity, and ambiguity.
+## Extraction cases
 
-The comparison deliberately requires concrete matching syntax. It does not perform
-general type inference or establish semantic equivalence of arbitrary expressions.
+| Case | Helper | Baseline | Enhanced |
+| --- | --- | --- | --- |
+| SC-011 | `hasDataBelowImplementation` | Missed | Detected |
+| SC-012 | `_isReachableImplementation` | Missed | Detected |
+| SC-013 | `advanceToNextUnoccupiedBucketImplementation` | Detected | Detected |
+| SC-014 | `grandParentImplementation` | Detected | Detected |
+| SC-015 | `ascendImplementation` | Detected | Detected |
+| SC-016 | `idealBucketImplementation` | Missed | Detected |
+| SC-017 | `hasFreeSpaceImplementation` | Missed | Detected |
+| SC-018 | `firstGrandchildImplementation` | Missed | Detected |
+| SC-019 | `lastGrandchildImplementation` | Missed | Detected |
+| SC-020 | `childBucketImplementation` | Missed | Detected |
 
 ## Inlining cases
 
-| Case | Helper | Result / remaining evidence |
-| --- | --- | --- |
-| SC-001 | `rightChild` | Detected: typed receiver, member qualification, and `Self` result. |
-| SC-002 | `_emptySuffix` | Missed: call is inside a closure whose shorthand receiver becomes a named receiver. Closure bodies are skipped by this pass. |
-| SC-003 | `findNext` | Missed: receiver comes from a tuple binding; its type is inferred rather than explicitly declared. |
-| SC-004 | `firstNode` | Detected: terminal result becomes a variable initializer. |
-| SC-005 | `_growCapacity` | Detected: return branches become a ternary. |
-| SC-006 | `descendToLeftMostItem` | Detected in the changed function, including both nested call sites. Computed-property callers with inferred receiver types remain outside this pass. |
-| SC-007 | `startFind` | Missed: tuple result is split into separate variable bindings. |
-| SC-008 | `lastNode` | Detected: helper prefix and terminal result become statements plus an initializer. |
-| SC-009 | `_finalizeModify` | Missed: affected call is in a subscript's `_modify` accessor, outside the parsed getter and function caller pool. |
-| SC-010 | `debugLoadFactor` | Missed: the alias connecting the two extension owners is in an unchanged file outside the analyzed source set. Injecting that alias into an analyzed file makes the interpolation case detect. |
+| Case | Helper | Baseline | Enhanced | Evidence |
+| --- | --- | --- | --- | --- |
+| SC-001 | `rightChild` | Missed | Detected | The explicit receiver type and the `Self` result identify the helper. |
+| SC-002 | `_emptySuffix` | Missed | Missed | The call is inside a closure that changes from a shorthand argument to a named parameter. The detector skips closure bodies. |
+| SC-003 | `findNext` | Missed | Missed | The iterator comes from a tuple binding with an inferred type. |
+| SC-004 | `firstNode` | Missed | Detected | The helper’s return value becomes a variable initializer. |
+| SC-005 | `_growCapacity` | Missed | Detected | Two return branches become a conditional expression. |
+| SC-006 | `descendToLeftMostItem` | Missed | Detected | The detector matched both nested calls in the changed function. Two computed properties still produce separate statement edits. |
+| SC-007 | `startFind` | Missed | Missed | The tuple result splits into separate variable bindings. |
+| SC-008 | `lastNode` | Missed | Detected | The helper’s assertion moves into the caller and its return value becomes an initializer. |
+| SC-009 | `_finalizeModify` | Missed | Missed | The call is in a subscript’s `_modify` accessor, outside the analyzed callers. |
+| SC-010 | `debugLoadFactor` | Missed | Missed | The alias connecting the extension owners is in an unchanged file outside the snapshot. |
 
-## Validation and replay
+## Validation
 
-- All **170 tests** pass, including **13 new regression tests** and the existing
-  extraction/inlining catalog fixtures.
-- Ten regenerated comment/whitespace controls produce **zero findings** with both
-  builds. The original ten control commits were not included in the published
-  manifest; these are replacement controls, not a replay of those exact commits.
-- All 140 published parent/commit pairs complete without a mining error.
-- Input reconstruction used published changed Swift files and exact reverse
-  patches. All 226 resulting changed-file blobs were verified against their Git
-  blob hashes. Renamed paths were preserved.
-- Extracted/inlined helper names were checked against the functions introduced or
-  removed in each published patch. Other types were checked for expected-type
-  presence and compared against the baseline's complete findings.
+Across the [140 published cases](BENCHMARK_CASES.csv), matches rose from 120 to 132. None of the 120 cases outside extraction and inlining changed its findings. The enhanced build emitted 426 findings, down from 449. Both builds processed every case and produced zero findings on ten regenerated comment and whitespace controls.
 
-For a case in the CSV, materialize its changed Swift files at `published_parent`
-and `published_commit` into separate directories, preserving repository-relative
-paths, then run each executable with:
-
-```sh
-swift-miner directories /path/to/before /path/to/after --output result.json
-```
-
-Tests were run using the installed Xcode toolchain, Swift 6.4.2, and SwiftPM's
-native build system. Build caches were redirected to writable temporary paths in
-the restricted execution environment.
+The SwiftMiner test run passed 170 tests, including 13 new regression tests. The benchmark replay checked 226 changed Swift file blobs against the published Git hashes, preserved renamed paths and matched the target entities against the original case manifests. See [scoring and reproduction details](BENCHMARK.md#reproducing-the-evaluation).

@@ -1,47 +1,32 @@
-# SwiftMiner benchmark results
+# SwiftMiner results on Swift Collections
 
-## Extraction and inlining follow-up
+SwiftMiner detected **132 of 140** refactorings in Swift Collections 1.1.6. Across the 14 targeted types, recall was **94.29%**, precision was **99.25%** and F1 was **96.70%**.
 
-The [replay of all 140 cases](BENCHMARK.md) found **132 matches (94.29%)**, up from **120 (85.71%)** with the baseline build. Extraction improved from 3/10 to 10/10 and inlining from 0/10 to 5/10. SC-023 succeeded with both builds after a mining error in the original run. The precision and F1 scores below apply only to that first evaluation.
+SwiftMiner recovered **seven extractions and five inlinings**. All 120 cases outside those two groups produced identical findings in both builds after ignoring output order.
 
-[Detector changes and remaining misses](ExtractionInliningFollowup.md) · [Per-case comparison](Benchmarks/extraction-inlining-followup.csv)
+![Extraction retained 3 matches and recovered 7. Inlining recovered 5 and missed 5.](Evaluation/function-cases.svg)
 
-## Original evaluation
+| Measure | Baseline replay | Enhanced build |
+| --- | ---: | ---: |
+| Function extraction | 3/10 | **10/10** |
+| Function inlining | 0/10 | **5/10** |
+| Other 12 types | 117/120 | 117/120 |
+| Recall | 120/140 (85.71%) | **132/140 (94.29%)** |
+| Precision for the 14 types | 120/121 (99.17%) | **132/133 (99.25%)** |
+| Micro F1 | 91.95% | **96.70%** |
+| Missed cases | 20 | **8** |
+| Types with at least one match | 13/14 | **14/14** |
+| Cases processed without errors | 140/140 | 140/140 |
+| Regenerated controls with findings | 0/10 | 0/10 |
+| Findings across all types | 449 | 426 |
+| Precision across all findings | 86.86–87.08% | 86.38–86.62% |
 
-SwiftMiner detected **119 of 140** injected refactorings in Swift Collections 1.1.6. Across the 14 targeted types, it achieved **85.00% recall**, **99.17% precision**, and **91.54% F1**. The benchmark uses one intended refactoring per scored commit and ten cases per type. A detection had to match the commit, refactoring type, and affected source entity.
+The [first evaluation](https://github.com/mohamedrafatfcih/swift-collections-benchmark/blob/9635b5e928a12f167f92a6593f01d0fbf4eb4e72/BENCHMARK.md) recorded 119 matches. SC-023 failed during that run and succeeded with both builds on replay. The detector changes account for **12 additional matches** relative to the replay baseline, a gain of **8.57 percentage points** calculated from the unrounded counts.
 
-| Measure | Result |
-| --- | ---: |
-| Recall | **85.00%** (119/140 expected cases) |
-| Precision for targeted types | **99.17%** (119/120 emitted findings of those types) |
-| F1 for targeted types | **91.54%** (micro-averaged) |
-| Precision across all emitted findings | **86.83–87.05%** (389 confirmed correct, 58 false positives, 1 unresolved out of 448) |
-| Catalog coverage | **8.75%** (14/160 types tested) |
-| Types with at least one correct detection | **13/14** |
-| Commits with a mining record | **99.29%** (139/140) |
-| Negative controls with any finding | **0/10** |
+## What remains
 
-### Results by refactoring type
+Five inlinings, two type annotation removals and one local rename remain undetected. In SC-007, both builds also reported a name replacement when a tuple split into two bindings. Both names stayed the same. This was the only false positive among the 14 targeted types.
 
-| Type | Detected | Precision | Recall | F1 |
-| --- | ---: | ---: | ---: | ---: |
-| `addDataType` | 10/10 | 100% | 100% | 100% |
-| `extractFunction` | 3/10 | 100% | 30% | 46.15% |
-| `extractType` | 10/10 | 100% | 100% | 100% |
-| `fileRename` | 10/10 | 100% | 100% | 100% |
-| `functionRename` | 10/10 | 100% | 100% | 100% |
-| `inlineFunction` | 0/10 | Undefined | 0% | 0% |
-| `moveFunction` | 10/10 | 100% | 100% | 100% |
-| `moveStruct` | 10/10 | 100% | 100% | 100% |
-| `nameReplacement` | 9/10 | 90% | 90% | 90% |
-| `refactorToTypeExtension` | 10/10 | 100% | 100% | 100% |
-| `removeDataType` | 7/10 | 100% | 70% | 82.35% |
-| `renameParameter` | 10/10 | 100% | 100% | 100% |
-| `renameTypeAlias` | 10/10 | 100% | 100% | 100% |
-| `structRename` | 10/10 | 100% | 100% | 100% |
+Precision across all findings fell slightly. The enhanced build emitted 34 fewer correct secondary findings as it grouped edits into extraction and inlining results. Across all types, 368 findings were confirmed correct and one call replacement was ambiguous. The precision range reflects the two possible outcomes for that finding.
 
-Of the 21 expected detections without a match, 20 occurred on processed commits and one `removeDataType` case ended in a CLI crash. Precision for `inlineFunction` is undefined because SwiftMiner emitted zero findings of that type. The one false positive among the targeted types was a `nameReplacement` finding on a tuple binding split.
-
-The scores describe controlled edits in one repository using SwiftMiner revision `8667253`. The 10 whitespace and comment controls are separate from the scored cases. Conventional classification accuracy requires an enumerated set of true negatives. The benchmark reports recall as the overall detection rate.
-
-[Benchmark methods and results](BENCHMARK.md) · [Case manifest](BENCHMARK_CASES.csv)
+[Full evaluation and scoring](BENCHMARK.md) · [All 140 cases](BENCHMARK_CASES.csv) · [Per-type results](Evaluation/metrics.csv) · [Detector changes](ExtractionInliningFollowup.md)
