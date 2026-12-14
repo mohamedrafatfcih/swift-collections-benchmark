@@ -1,5 +1,24 @@
 # SwiftMiner benchmark on Swift Collections
 
+## Extraction and inlining follow-up · 14 December 2026
+
+The updated detector matched **12 additional cases** across the same 140 published parent and commit pairs. It retained every previous match. The gains came from seven extractions and five inlinings.
+
+| Cases with a match | Baseline replay | Updated miner | Change |
+| --- | ---: | ---: | ---: |
+| `extractFunction` | 3/10 | **10/10** | +7 |
+| `inlineFunction` | 0/10 | **5/10** | +5 |
+| Other 12 types | 117/120 | 117/120 | 0 |
+| **All cases** | **120/140 (85.71%)** | **132/140 (94.29%)** | **+12** |
+
+SwiftMiner now resolves helper calls across files and extensions, expands each candidate call and compares the result with the full changed caller body. It also suppresses edits that the extraction or inlining fully explains. Total findings fell from 449 to 426.
+
+The original evaluation recorded 119 matches. The baseline replay reached 120 because it processed SC-023 successfully after a mining error in the first run. The replay checked the helper name and refactoring type for extraction and inlining, and the expected type for other cases. The precision and F1 scores below apply only to the original evaluation.
+
+[Implementation, validation and remaining misses](ExtractionInliningFollowup.md) · [Per-case comparison](Benchmarks/extraction-inlining-followup.csv) · [Case manifest](BENCHMARK_CASES.csv)
+
+## Original evaluation
+
 [One-page results summary](SWIFTMINER_RESULTS_SUMMARY.md)
 
 This public research fork uses [Swift Collections 1.1.6](https://github.com/apple/swift-collections/tree/1.1.6). Upstream source and attribution are retained under the [Apache License 2.0 with the Runtime Library Exception](LICENSE.txt). Files touched for the benchmark carry a modification notice.

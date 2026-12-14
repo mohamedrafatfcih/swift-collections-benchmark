@@ -1,5 +1,13 @@
 # SwiftMiner benchmark results
 
+## Extraction and inlining follow-up
+
+The [replay of all 140 cases](BENCHMARK.md) found **132 matches (94.29%)**, up from **120 (85.71%)** with the baseline build. Extraction improved from 3/10 to 10/10 and inlining from 0/10 to 5/10. SC-023 succeeded with both builds after a mining error in the original run. The precision and F1 scores below apply only to that first evaluation.
+
+[Detector changes and remaining misses](ExtractionInliningFollowup.md) · [Per-case comparison](Benchmarks/extraction-inlining-followup.csv)
+
+## Original evaluation
+
 SwiftMiner detected **119 of 140** injected refactorings in Swift Collections 1.1.6. Across the 14 targeted types, it achieved **85.00% recall**, **99.17% precision**, and **91.54% F1**. The benchmark uses one intended refactoring per scored commit and ten cases per type. A detection had to match the commit, refactoring type, and affected source entity.
 
 | Measure | Result |
@@ -13,7 +21,7 @@ SwiftMiner detected **119 of 140** injected refactorings in Swift Collections 1.
 | Commits with a mining record | **99.29%** (139/140) |
 | Negative controls with any finding | **0/10** |
 
-## Results by refactoring type
+### Results by refactoring type
 
 | Type | Detected | Precision | Recall | F1 |
 | --- | ---: | ---: | ---: | ---: |

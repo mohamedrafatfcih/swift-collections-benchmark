@@ -1,6 +1,10 @@
 # Swift Collections
 
-> **SwiftMiner research fork.** This README was updated for the benchmark. See the [SwiftMiner benchmark results](BENCHMARK.md).
+> **SwiftMiner research fork · Extraction and inlining follow-up**
+>
+> SwiftMiner detected **12 additional cases** on the same 140 published commit pairs. Extraction improved from 3/10 to 10/10 and inlining from 0/10 to 5/10.
+>
+> [Compare results](BENCHMARK.md) · [See how detection changed](ExtractionInliningFollowup.md) · [View case results](Benchmarks/extraction-inlining-followup.csv)
 
 **Swift Collections** is an open-source package of data structure implementations for the Swift programming language.
 
